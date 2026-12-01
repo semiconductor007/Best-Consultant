@@ -72,6 +72,24 @@ python -m training.fit --base HuggingFaceTB/SmolLM2-360M-Instruct --revision a10
 
 三人分别负责模型训练、网页与业务工具、独立评测。云端运行环境、模型版本和开发任务记录保存在 [4090 实验目录](evidence/qwen3-4090)。正式评测的材料与分工见[小组项目规划](docs/项目规划与资料审计.md)。
 
+### 正式评测怎么跑
+
+1. **本地准备。** 用下面的 `export` 命令导出评测材料。将 `runs/public-redacted/customers.jsonl` 按原路径复制到 GPU 项目目录。参考回复和盲评抽样表留在本机。
+2. **GPU 集中运行。** 在训练时的 Python 环境和模型缓存下进入本次评测代码的根目录，执行以下命令。两版模型依次使用同一张显卡，做相同的 36 道封存业务题，各自回放 371 段客户对话。原训练实例已有第 163 步的适配器，新服务器可按[部署说明](docs/队友部署.md)下载发布包，并把参数换成解压目录。
+
+   ```bash
+   bash scripts/final_eval.sh --customers runs/public-redacted/customers.jsonl --adapter /root/autodl-tmp/finservice/runs/14b-sft
+   ```
+
+3. **取回结果。** 在 `runs/final-eval/status.json` 看到 `complete` 后，把整个 `runs/final-eval/` 复制回本机的同一位置。核对 `sealed-paired.json` 的 36 道题和 `public-paired.json` 的 371 段、4,945 个配对轮。确认文件齐全即可关机。中断后，在原目录用相同命令续跑。
+4. **本地制表。** 用以下命令生成 128 条匿名记录（64 个客户轮 × 两版回复）。两位评审各自收到一份 `rating.jsonl`，独立打分后再由汇总人解盲。实际对话、评分表和解盲键保存在本地 `runs/`。
+
+   ```bash
+   python -m evaluation.public blind --sample runs/public-redacted/blind_sample.jsonl --refs runs/public-redacted/offline_references.jsonl --first runs/final-eval/public-base --second runs/final-eval/public-fit --out runs/rating
+   ```
+
+### 各项指标和单独运行方式
+
 - **开发评测。** `python -m evaluation.run --out runs/dev-rules` 检查业务流程。传入 `--base`、`--revision`，以及可选的 `--adapter`、`--four-bit` 即可比较模型。每题重置数据库，检查预期动作、证据、实际新增工单、重复办理、虚报和被拦截的办理提议。36 个封存任务在模型、代码和评分口径冻结后用 `--split sealed` 执行。
 - **公开对话。** 在仓库根目录运行 `python -m evaluation.public export --course "../大语言模型课程大作业" --out runs/public-redacted`。课程数据放在别处时，替换 `--course` 路径。导出时，同一对话中的邮箱、手机号、长号码及有明确标记的验证码等统一换成代号，保留模拟交易号、工单号和金额。将 `customers.jsonl` 用于模型回放，`offline_references.jsonl` 和 `blind_sample.jsonl` 留给离线评审。原版使用 `python -m evaluation.public replay --file runs/public-redacted/customers.jsonl --out runs/public-base --base MODEL --revision REV --four-bit --history-turns 12`。微调版使用同一输入，另加 `--adapter` 和适配器路径，输出到 `runs/public-fit`。中断后可在原目录继续回放。
 - **配对比较。** `bash scripts/server_round.sh 14b select` 在选择权重后自动比较 24 道题。`runs/14b-selection.json` 记录选中的权重和评测目录，`runs/14b-paired.json` 列出改善、退步和结果相同的题号。原版与微调版使用同一基础权重、4 位量化和 12 轮历史。Qwen3 原版公开回放也传入 `--four-bit --history-turns 12`。
