@@ -69,6 +69,42 @@ class ServiceTest(unittest.TestCase):
         with self.assertRaises(Conflict):
             self.send("D", "换个内容", "ok", sid)
 
+    def test_failed_submission_handoff_persists(self):
+        sid = self.store.new(start=4700, failure=True)
+        rules = Rules()
+        trade = "T4701"
+        lookup = turn(self.store, rules, sid, f"查 {trade} 的扣费明细", "lookup")
+        self.assertEqual([t["id"] for t in lookup["receipt"]["transactions"]], [trade])
+        pending = turn(self.store, rules, sid, "请为这笔扣费申请核查", "request")
+        self.assertEqual(
+            (pending["event"], pending["pending"]), ("await_confirmation", trade)
+        )
+        failed = turn(self.store, rules, sid, "确认提交", "confirm")
+        self.assertEqual(failed["event"], "tool_failed")
+        self.assertIn("没有创建工单", failed["reply"])
+
+        request = "刚才没有建单，请人工继续核查这笔扣费。"
+        handoff = turn(self.store, rules, sid, request, "handoff")
+        self.assertEqual(handoff["event"], "handoff")
+        self.assertIn("已记录人工交接", handoff["reply"])
+        self.assertIn(trade, handoff["reply"])
+        summary = handoff["receipt"]
+        self.assertEqual(summary["用户诉求"], request)
+        self.assertEqual(summary["涉及交易"], trade)
+        for previous in (lookup, pending, failed):
+            self.assertIn(previous["reply"], summary["已查情况"])
+        self.assertIn("核对", summary["待办"])
+        self.assertIn("联系用户", summary["待办"])
+
+        reopened = Store(self.store.path)
+        self.assertEqual(reopened.view(sid)["tickets"], [])
+        with reopened.connection() as db:
+            rows = db.execute("SELECT session, n, summary FROM handoffs").fetchall()
+        self.assertEqual(
+            [(r["session"], r["n"]) for r in rows], [(sid, handoff["turn"])]
+        )
+        self.assertEqual(json.loads(rows[0]["summary"]), summary)
+
     def test_browser_revision_race(self):
         self.send("C", "请为 T1002 申请", "first")
         gate = threading.Barrier(2)

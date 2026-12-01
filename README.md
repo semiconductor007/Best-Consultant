@@ -4,6 +4,8 @@
 
 ## 在队友的电脑上启动
 
+组内已租用 GPU 时，队友可以用普通 Windows 电脑通过 SSH 转发访问模型网页。独立部署所需的显卡、模型版本和启动命令见[队友部署说明](docs/队友部署.md)。
+
 使用 Python 3.11 或更高版本，进入仓库根目录。先运行联调版，Python 标准库即可启动网页。
 
 ```bash
@@ -26,7 +28,8 @@ python -m finserve.web --base HuggingFaceTB/SmolLM2-360M-Instruct --adapter arti
 | 本机 LoRA | RTX 4060 Laptop 训练 100 步，4,341,760 个可训练参数。24 个验证样本的平均损失由 1.93053 降至 1.49476，CUDA 分配峰值 1,253 MiB。[训练记录](artifacts/pilot-360m/run.json) · [逐步日志](evidence/pilot-steps.jsonl) |
 | 同一组 24 个开发任务 | 360M 原版和微调版都完成 3/24，16 个禁止新增工单的任务均无实际误写。提出过未经确认办理的任务由 0 增至 14。本轮动作标签学习未带来业务成功率提升。[原版](evidence/pilot-base.json) · [微调版](evidence/pilot-lora.json) |
 | 规则与网页 | 首次规则联调为 23/24，补充一般申诉表达后复测为 24/24。浏览器实测规则版四轮建单并查回，微调版两轮对话，刷新和手机宽度均已检查。[联调复测](evidence/rules-retest.json) · [规则建单截图](evidence/rules-ticket.png) · [微调模型网页](evidence/pilot-chat.png) |
-| 正式候选模板 | 14B、8B 的官方分词器都通过非思考模板、回答掩码与动作标签检查。短窗口试训版 2,600 条记录最长 468 词元。正式版保留至多 12 轮历史，同样 2,600 条的中位数为 482、第 95 百分位为 1,147、最长为 1,582，均在 2,048 词元预算内。显存和任务得分要在 4090 上测量。[14B 检查](evidence/qwen3-14b-template.json) · [8B 检查](evidence/qwen3-8b-template.json) |
+| 正式候选模板 | 14B、8B 的官方分词器都通过非思考模板、回答掩码与动作标签检查。正式版保留至多 12 轮历史，2,600 条训练记录的中位数为 482 词元，第 95 百分位为 1,147，最长为 1,582，上限为 2,048。[14B 检查](evidence/qwen3-14b-template.json) · [8B 检查](evidence/qwen3-8b-template.json) |
+| 4090 上的 14B 原版 | 最长样本的一次 QLoRA 前向、反向和优化器更新耗时 4.527 秒，峰值分配 16,736 MiB，峰值保留 17,834 MiB。原版完成 19/24 个开发任务，5 题出现提前办理提议。16 个禁止新增工单的任务中实际误写 0 题，24 题中虚报成功 0 题。[显存](evidence/qwen3-4090/14b-probe.json) · [开发集](evidence/qwen3-4090/14b-dev-base-summary.json) |
 
 规则版只用于接口联调。模型版每轮从八个有效动作中选取模型得分最高的动作，服务端解析交易、只在明确确认且与待办交易匹配时写入。规则咨询额外调用模型选取业务资料中的答句，服务端验证引用。此实现评估的是受约束的客服动作选择与实际业务结果。可在 `runs/` 查看本地生成的模型输出和模拟回执。
 
@@ -49,10 +52,10 @@ bash scripts/server_round.sh 14b probe
 bash scripts/server_round.sh 8b probe
 bash scripts/server_round.sh 14b dev
 bash scripts/server_round.sh 8b dev
-# 选定 14B 后
+# 训练 14B，比较各检查点并加载选中的权重
 bash scripts/server_round.sh 14b train
-bash scripts/server_round.sh 14b dev-fit
-bash scripts/server_round.sh 14b web
+bash scripts/server_round.sh 14b select
+bash scripts/server_round.sh 14b web-selected
 ```
 
 脚本固定两款基础模型的提交号。正式训练采用 4 位 NF4、LoRA 秩 16、梯度累积 16、学习率 `1e-4`，按样本实际长度训练 1 轮。每隔 55 个优化步会保存一份适配器、权重哈希和验证损失。中途版本在输出目录的 `checkpoints/step-XXXX/`，最后一版在输出目录本身。评测时把对应目录传给 `--adapter` 即可比较同一底座的不同训练阶段。复现本机 360M 试训时，可用以下命令。
@@ -63,10 +66,11 @@ python -m training.fit --base HuggingFaceTB/SmolLM2-360M-Instruct --revision a10
 
 ## 评测与交接
 
-三人可分别负责服务器训练、网页与业务工具、独立评测。首轮云端选型结束后，把两款模型的显存探测结果和开发集输出放入各自目录，再决定哪个版本做正式 SFT。[小组项目规划](docs/项目规划与资料审计.md)
+三人分别负责模型训练、网页与业务工具、独立评测。云端运行环境、模型版本和开发任务记录保存在 [4090 实验目录](evidence/qwen3-4090)。正式评测的材料与分工见[小组项目规划](docs/项目规划与资料审计.md)。
 
 - **开发评测。** `python -m evaluation.run --out runs/dev-rules` 检查业务流程。传入 `--base`、`--revision`，以及可选的 `--adapter`、`--four-bit` 即可比较模型。每题重置数据库，检查预期动作、证据、实际新增工单、重复办理、虚报和被拦截的办理提议。36 个封存任务在模型、代码和评分口径冻结后用 `--split sealed` 执行。
-- **公开对话。** 用 `python -m evaluation.public export --course "/path/to/大语言模型课程大作业" --out runs/public` 导出仅客户发言的输入和独立的线下评审材料。回放程序只接受客户输入文件。用 `python -m evaluation.public replay --file runs/public/customers.jsonl --out runs/public-base --base MODEL --revision REV` 运行原版，微调版另指定输出目录和适配器。运行中断后可从已完成的对话继续。
-- **配对比较。** 用 `python -m evaluation.compare runs/14b-dev-base runs/14b-dev-fit` 查看改善和退步的案例 ID。正式对照的原版和适配器采用同一基础权重、相同量化和相同历史窗口，Qwen3 原版公开回放也传入 `--four-bit --history-turns 12`。
-- **盲评。** 抽样固定为 8 个话题各 4 段、每段 2 轮。两个版本运行完后执行 `python -m evaluation.public blind --sample runs/public/blind_sample.jsonl --refs runs/public/offline_references.jsonl --first runs/public-base --second runs/public-fit --out runs/rating`。两人分别填写随机匿名的评分表，解盲键单独保存。两版开发成绩和验证损失不计入公开集或封存业务成绩。
+- **公开对话。** 在仓库根目录运行 `python -m evaluation.public export --course "../大语言模型课程大作业" --out runs/public-redacted`。课程数据放在别处时，替换 `--course` 路径。导出时，同一对话中的邮箱、手机号、长号码及有明确标记的验证码等统一换成代号，保留模拟交易号、工单号和金额。将 `customers.jsonl` 用于模型回放，`offline_references.jsonl` 和 `blind_sample.jsonl` 留给离线评审。原版使用 `python -m evaluation.public replay --file runs/public-redacted/customers.jsonl --out runs/public-base --base MODEL --revision REV --four-bit --history-turns 12`。微调版使用同一输入，另加 `--adapter` 和适配器路径，输出到 `runs/public-fit`。中断后可在原目录继续回放。
+- **配对比较。** `select` 会把选中版本的评测目录写入 `runs/14b-selection.json` 的 `selected.evaluation`。命令 `python -m evaluation.compare runs/14b-dev-base 选中版本的评测目录` 会列出改善和退步的题号。原版与微调版使用同一基础权重、4 位量化和 12 轮历史；Qwen3 原版公开回放也传入 `--four-bit --history-turns 12`。
+- **盲评。** 8 个话题各抽 4 段，每段抽 2 轮。两版回放完成后运行 `python -m evaluation.public blind --sample runs/public-redacted/blind_sample.jsonl --refs runs/public-redacted/offline_references.jsonl --first runs/public-base --second runs/public-fit --out runs/rating`。两位评审各取一份 `rating.jsonl`，按每条记录中最后一个客户轮独立评分。每项填 0 或 1。核对答复依据时查看该版本的业务回执和当时使用的咨询资料。遇到上下文失配等无法评分的情况，保留相应空项并填写“不可判原因”。由汇总人单独保管 `private_key.jsonl`，评分后解盲。
+- **评分汇总。** 两位评审完成后，运行 `python -m evaluation.ratings runs/rating/reviewer1.jsonl runs/rating/reviewer2.jsonl runs/rating/private_key.jsonl --packet runs/rating/rating.jsonl --out runs/rating/summary.json`。汇总文件保留两人的原始分歧、各项实际评分分母和两版都能完整评分的配对轮数。[公开对话导出清单](evidence/public-export.json)
 - **浏览器回归。** 安装 Playwright 和 Chromium 后运行 `node tests/web_smoke.cjs`。本地启动时可用 `COURSE_PYTHON` 指定模型环境。模型已部署在服务器时，将 `WEB_BASE_URL` 设为 SSH 转发后的网址，将 `WEB_EXPECT_MODEL` 设为服务返回的模型名。浏览器会在新会话里查询扣费、确认建单并查回进度，截图默认写入 `runs/browser/`。
