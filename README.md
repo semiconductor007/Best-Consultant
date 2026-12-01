@@ -37,6 +37,8 @@ python -m finserve.web --base HuggingFaceTB/SmolLM2-360M-Instruct --adapter arti
 
 ## 数据、训练与服务器
 
+课程数据来自苏州大学与阿里云通义点金团队的客服对话研究。我们核对了课程清单指定的作者数据版本：RoleCS 的 66,224,718 字节与上游文件匹配；课程 CSConv 的 371 段按完整对话逐条比对，全部出自上游的 1,855 段。原论文先预测本轮客服策略，再生成回复。项目沿用 RoleCS 训练、CSConv 评回复的分工，另在模拟业务库核对查单、确认和实际写入。[论文 §3.4](https://arxiv.org/html/2508.04423v1#S3.SS4) · [课程对应的作者数据版本](https://huggingface.co/datasets/DianJin/DianJin-CSC-Data/tree/fc4694c66d4426c480d3b420e11862edbfe8787c)
+
 把老师发的原始资料解压到任意目录，传入同时含 `manifest.json` 和 `data/` 的目录。仓库保留数据摘要、使用方法和模拟示范生成器。课程原始对话、客户发言回放文件、运行数据库和缓存保存在仓库追踪范围之外。
 
 ```bash
