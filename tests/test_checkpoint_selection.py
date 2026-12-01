@@ -86,3 +86,11 @@ class CheckpointSelectionTest(unittest.TestCase):
         for candidate in bad:
             with self.subTest(candidate=candidate), self.assertRaises(ValueError):
                 select(self.base, [candidate])
+
+    def test_requires_formal_quantization_and_window_for_both_runs(self):
+        for changes in ({"four_bit": False}, {"history_turns": 3}):
+            config = {**self.config, **changes}
+            self.save(self.base, "summary.json", {**self.metrics, "model_config": config})
+            candidate = self.candidate(55, 0.2, config=changes)
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                select(self.base, [candidate])

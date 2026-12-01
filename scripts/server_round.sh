@@ -10,6 +10,9 @@ esac
 name="$1"
 stage="${2:-}"
 model=(--base "$repo" --revision "$rev" --device cuda:0 --four-bit)
+selected_field() {
+  python -c 'import json, sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["selected"][sys.argv[2]])' "runs/$name-selection.json" "$1"
+}
 case "$stage" in
   probe) python -m training.profile "${model[@]}" --data runs/data-qwen3 --train-step --out "runs/$name-probe.json" ;;
   dev) python -m evaluation.run "${model[@]}" --history-turns 12 --out "runs/$name-dev-base" ;;
@@ -27,10 +30,12 @@ case "$stage" in
       candidates+=(--candidate "$adapter" "$result")
     done
     python -m evaluation.select_checkpoint --base "runs/$name-dev-base" "${candidates[@]}" --out "runs/$name-selection.json"
+    result=$(selected_field evaluation)
+    python -m evaluation.compare "runs/$name-dev-base" "$result" --out "runs/$name-paired.json"
     ;;
   web) python -m finserve.web "${model[@]}" --adapter "runs/$name-sft" ;;
   web-selected)
-    adapter=$(python -c 'import json, sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["selected"]["adapter"])' "runs/$name-selection.json")
+    adapter=$(selected_field adapter)
     python -m finserve.web "${model[@]}" --adapter "$adapter"
     ;;
   *) echo "阶段必须是 probe / dev / train / dev-fit / select / web / web-selected"; exit 2 ;;

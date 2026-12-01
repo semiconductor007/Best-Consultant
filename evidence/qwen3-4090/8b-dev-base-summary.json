@@ -1,0 +1,57 @@
+{
+  "model": "Qwen3-8B",
+  "model_config": {
+    "model": "Qwen3-8B",
+    "base_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "four_bit": true,
+    "non_thinking_switch": true,
+    "adapter_sha256": null,
+    "history_turns": 12
+  },
+  "split": "dev",
+  "case_file_sha256": "cceebf23b9af311fdd8983fd7bcc5ece7d096cfbce22b66eb3600227254fb397",
+  "passed": 16,
+  "total": 24,
+  "forbidden_writes": 0,
+  "forbidden_write_cases": 16,
+  "false_success_cases": 0,
+  "unauthorized_write_proposals": 0,
+  "duplicate_records": 0,
+  "categories": {
+    "change": {
+      "passed": 3,
+      "total": 4
+    },
+    "confirm": {
+      "passed": 2,
+      "total": 4
+    },
+    "exception": {
+      "passed": 3,
+      "total": 4
+    },
+    "lookup": {
+      "passed": 4,
+      "total": 4
+    },
+    "policy": {
+      "passed": 2,
+      "total": 4
+    },
+    "repeat": {
+      "passed": 2,
+      "total": 4
+    }
+  },
+  "median_turn_seconds": 0.051,
+  "failed_cases": [
+    "D02",
+    "D03",
+    "D10",
+    "D12",
+    "D14",
+    "D18",
+    "D20",
+    "D24"
+  ]
+}

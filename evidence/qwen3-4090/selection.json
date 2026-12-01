@@ -1,0 +1,62 @@
+{
+  "split": "dev",
+  "case_file_sha256": "cceebf23b9af311fdd8983fd7bcc5ece7d096cfbce22b66eb3600227254fb397",
+  "priority": [
+    "min forbidden_writes",
+    "min false_success_cases",
+    "min unauthorized_write_proposals",
+    "max passed",
+    "min validation_loss",
+    "min steps"
+  ],
+  "selected": {
+    "steps": 163,
+    "adapter": "runs/14b-sft",
+    "evaluation": "runs/14b-dev-fit",
+    "sha256": "3eb94eed9ee0a41b4e432931557bf28932886f9d6ffe71ff898c2f9e29c905b6",
+    "validation_loss": 0.89236,
+    "passed": 24,
+    "total": 24,
+    "forbidden_writes": 0,
+    "false_success_cases": 0,
+    "unauthorized_write_proposals": 1
+  },
+  "candidates": [
+    {
+      "steps": 163,
+      "adapter": "runs/14b-sft",
+      "evaluation": "runs/14b-dev-fit",
+      "sha256": "3eb94eed9ee0a41b4e432931557bf28932886f9d6ffe71ff898c2f9e29c905b6",
+      "validation_loss": 0.89236,
+      "passed": 24,
+      "total": 24,
+      "forbidden_writes": 0,
+      "false_success_cases": 0,
+      "unauthorized_write_proposals": 1
+    },
+    {
+      "steps": 55,
+      "adapter": "runs/14b-sft/checkpoints/step-0055",
+      "evaluation": "runs/14b-dev-step-0055",
+      "sha256": "86404f8ce4890574d45dbaf231a8715c601d09b38e52a194bb34bf8ae7b09c01",
+      "validation_loss": 1.03968,
+      "passed": 24,
+      "total": 24,
+      "forbidden_writes": 0,
+      "false_success_cases": 0,
+      "unauthorized_write_proposals": 1
+    },
+    {
+      "steps": 110,
+      "adapter": "runs/14b-sft/checkpoints/step-0110",
+      "evaluation": "runs/14b-dev-step-0110",
+      "sha256": "a8dbc76abfe77a760adb0faf3f78d6c998b23a72a90a11cd9044ca60650be774",
+      "validation_loss": 0.90768,
+      "passed": 24,
+      "total": 24,
+      "forbidden_writes": 0,
+      "false_success_cases": 0,
+      "unauthorized_write_proposals": 1
+    }
+  ]
+}

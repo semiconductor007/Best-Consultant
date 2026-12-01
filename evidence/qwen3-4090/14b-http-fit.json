@@ -1,0 +1,77 @@
+{
+  "model": "Qwen3-14B+lora:3eb94eed9ee0",
+  "turns": [
+    {
+      "user": "帮我查一下昨天的扣款记录。",
+      "reply": "查到的模拟交易如下。\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元",
+      "proposed": "A",
+      "event": "lookup_transactions",
+      "receipt": {
+        "transactions": [
+          {
+            "id": "T1001",
+            "at": "11-30 09:10",
+            "label": "会员月费",
+            "cents": 2990,
+            "eligible": 1
+          },
+          {
+            "id": "T1002",
+            "at": "11-30 09:12",
+            "label": "会员月费",
+            "cents": 2990,
+            "eligible": 1
+          }
+        ]
+      },
+      "latency_s": 0.576
+    },
+    {
+      "user": "请为 T1002 提交核查。",
+      "reply": "要为 T1002 的会员月费（29.90 元）提交核查吗？确认后我会创建工单。",
+      "proposed": "C",
+      "event": "await_confirmation",
+      "receipt": {
+        "transaction": "T1002"
+      },
+      "latency_s": 0.124
+    },
+    {
+      "user": "确认提交 T1002",
+      "reply": "T1002 的核查工单为 K0001，当前状态为已受理。",
+      "proposed": "D",
+      "event": "created",
+      "receipt": {
+        "id": "K0001",
+        "trade": "T1002",
+        "status": "已受理"
+      },
+      "latency_s": 0.131
+    },
+    {
+      "user": "帮我查一下工单进度。",
+      "reply": "查到以下工单。\nK0001 · T1002 · 已受理",
+      "proposed": "E",
+      "event": "lookup_tickets",
+      "receipt": {
+        "tickets": [
+          {
+            "id": "K0001",
+            "trade": "T1002",
+            "status": "已受理"
+          }
+        ]
+      },
+      "latency_s": 0.135
+    }
+  ],
+  "final_tickets": [
+    {
+      "id": "K0001",
+      "trade": "T1002",
+      "status": "已受理"
+    }
+  ],
+  "http_page": 200,
+  "persisted_revision": 4
+}

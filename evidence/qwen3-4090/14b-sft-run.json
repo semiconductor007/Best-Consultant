@@ -1,0 +1,37 @@
+{
+  "base": "Qwen/Qwen3-14B",
+  "base_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "history_turns": 12,
+  "base_config_fingerprint": "1a55a855650708c36068075d0bf51e7fb21a7e6a56196aa36506d8497ecbb112",
+  "rank": 16,
+  "learning_rate": 0.0001,
+  "length": 2048,
+  "accumulation": 16,
+  "seed": 2413,
+  "four_bit": true,
+  "trainable_parameters": 64225280,
+  "model_parameters": 14832532480,
+  "train_pool": {
+    "dialogue": 2000,
+    "decision": 600
+  },
+  "validation_examples": 32,
+  "validation_loss_before": 2.86504,
+  "device": "NVIDIA GeForce RTX 4090",
+  "software": {
+    "python": "3.11.18",
+    "torch": "2.6.0+cu124",
+    "transformers": "4.51.3",
+    "peft": "0.15.2",
+    "accelerate": "1.6.0"
+  },
+  "train_sha256": "e19f76ee27efa8a595b61ea18e16141d2b79522fba36add56e9b0a3061b8636b",
+  "valid_sha256": "a3a1c4a8f5b5e536edbb6a97487690c46bbcd8bff6248cde2a3984f7c2c8f39b",
+  "steps": 163,
+  "planned_steps": 163,
+  "adapter_sha256": "3eb94eed9ee0a41b4e432931557bf28932886f9d6ffe71ff898c2f9e29c905b6",
+  "validation_loss_after": 0.89236,
+  "processed_tokens": 1427298,
+  "wall_seconds": 4684.08,
+  "peak_gpu_mib": 17506
+}

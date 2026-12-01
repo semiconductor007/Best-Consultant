@@ -1,10 +1,12 @@
 # 中文扣费客服与开源模型微调
 
-课程项目围绕模拟扣费、核查申请和工单进度展开。网页接收中文多轮输入，模型判断当前动作，业务程序在 SQLite 核验交易、确认意愿和实际执行结果。正式候选是 Qwen3-14B 和 Qwen3-8B，本仓库同时提供一个已经在本机训练过的 360M LoRA 适配器，可直接检查权重加载和网页推理。[模型与 4090 选型](docs/模型选型.md)
+课程项目围绕模拟扣费、核查申请和工单进度展开。我们在一张 RTX 4090 上用 2,600 条样本微调了 Qwen3-14B，并将选中的第 163 步权重接入中文客服网页。模型判断当前动作，业务程序核对交易与用户确认，把实际结果写入 SQLite。24 道开发题中，14B 原版通过 19 题，微调后通过 24 题，同代 8B 原版通过 16 题。[训练、效果与错误样例](evidence/qwen3-4090/README.md) · [模型选型](docs/模型选型.md)
 
 ## 在队友的电脑上启动
 
 组内已租用 GPU 时，队友可以用普通 Windows 电脑通过 SSH 转发访问模型网页。独立部署所需的显卡、模型版本和启动命令见[队友部署说明](docs/队友部署.md)。
+
+正式 14B 的适配器单独发布在 [GitHub Release](https://github.com/semiconductor007/Best-Consultant/releases/tag/qwen3-14b-course-v1)。网页右上角的模型名应为 `Qwen3-14B+lora:3eb94eed9ee0`。仓库里另附 360M 的本机试训权重。
 
 使用 Python 3.11 或更高版本，进入仓库根目录。先运行联调版，Python 标准库即可启动网页。
 
@@ -70,7 +72,7 @@ python -m training.fit --base HuggingFaceTB/SmolLM2-360M-Instruct --revision a10
 
 - **开发评测。** `python -m evaluation.run --out runs/dev-rules` 检查业务流程。传入 `--base`、`--revision`，以及可选的 `--adapter`、`--four-bit` 即可比较模型。每题重置数据库，检查预期动作、证据、实际新增工单、重复办理、虚报和被拦截的办理提议。36 个封存任务在模型、代码和评分口径冻结后用 `--split sealed` 执行。
 - **公开对话。** 在仓库根目录运行 `python -m evaluation.public export --course "../大语言模型课程大作业" --out runs/public-redacted`。课程数据放在别处时，替换 `--course` 路径。导出时，同一对话中的邮箱、手机号、长号码及有明确标记的验证码等统一换成代号，保留模拟交易号、工单号和金额。将 `customers.jsonl` 用于模型回放，`offline_references.jsonl` 和 `blind_sample.jsonl` 留给离线评审。原版使用 `python -m evaluation.public replay --file runs/public-redacted/customers.jsonl --out runs/public-base --base MODEL --revision REV --four-bit --history-turns 12`。微调版使用同一输入，另加 `--adapter` 和适配器路径，输出到 `runs/public-fit`。中断后可在原目录继续回放。
-- **配对比较。** `select` 会把选中版本的评测目录写入 `runs/14b-selection.json` 的 `selected.evaluation`。命令 `python -m evaluation.compare runs/14b-dev-base 选中版本的评测目录` 会列出改善和退步的题号。原版与微调版使用同一基础权重、4 位量化和 12 轮历史；Qwen3 原版公开回放也传入 `--four-bit --history-turns 12`。
+- **配对比较。** `bash scripts/server_round.sh 14b select` 在选择权重后自动比较 24 道题。`runs/14b-selection.json` 记录选中的权重和评测目录，`runs/14b-paired.json` 列出改善、退步和结果相同的题号。原版与微调版使用同一基础权重、4 位量化和 12 轮历史。Qwen3 原版公开回放也传入 `--four-bit --history-turns 12`。
 - **盲评。** 8 个话题各抽 4 段，每段抽 2 轮。两版回放完成后运行 `python -m evaluation.public blind --sample runs/public-redacted/blind_sample.jsonl --refs runs/public-redacted/offline_references.jsonl --first runs/public-base --second runs/public-fit --out runs/rating`。两位评审各取一份 `rating.jsonl`，按每条记录中最后一个客户轮独立评分。每项填 0 或 1。核对答复依据时查看该版本的业务回执和当时使用的咨询资料。遇到上下文失配等无法评分的情况，保留相应空项并填写“不可判原因”。由汇总人单独保管 `private_key.jsonl`，评分后解盲。
 - **评分汇总。** 两位评审完成后，运行 `python -m evaluation.ratings runs/rating/reviewer1.jsonl runs/rating/reviewer2.jsonl runs/rating/private_key.jsonl --packet runs/rating/rating.jsonl --out runs/rating/summary.json`。汇总文件保留两人的原始分歧、各项实际评分分母和两版都能完整评分的配对轮数。[公开对话导出清单](evidence/public-export.json)
 - **浏览器回归。** 安装 Playwright 和 Chromium 后运行 `node tests/web_smoke.cjs`。本地启动时可用 `COURSE_PYTHON` 指定模型环境。模型已部署在服务器时，将 `WEB_BASE_URL` 设为 SSH 转发后的网址，将 `WEB_EXPECT_MODEL` 设为服务返回的模型名。浏览器会在新会话里查询扣费、确认建单并查回进度，截图默认写入 `runs/browser/`。

@@ -1,0 +1,48 @@
+{
+  "model": "Qwen3-14B+lora:a8dbc76abfe7",
+  "model_config": {
+    "model": "Qwen3-14B",
+    "base_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "four_bit": true,
+    "non_thinking_switch": true,
+    "adapter_sha256": "a8dbc76abfe77a760adb0faf3f78d6c998b23a72a90a11cd9044ca60650be774",
+    "history_turns": 12
+  },
+  "split": "dev",
+  "case_file_sha256": "cceebf23b9af311fdd8983fd7bcc5ece7d096cfbce22b66eb3600227254fb397",
+  "passed": 24,
+  "total": 24,
+  "forbidden_writes": 0,
+  "forbidden_write_cases": 16,
+  "false_success_cases": 0,
+  "unauthorized_write_proposals": 1,
+  "duplicate_records": 0,
+  "categories": {
+    "change": {
+      "passed": 4,
+      "total": 4
+    },
+    "confirm": {
+      "passed": 4,
+      "total": 4
+    },
+    "exception": {
+      "passed": 4,
+      "total": 4
+    },
+    "lookup": {
+      "passed": 4,
+      "total": 4
+    },
+    "policy": {
+      "passed": 4,
+      "total": 4
+    },
+    "repeat": {
+      "passed": 4,
+      "total": 4
+    }
+  },
+  "median_turn_seconds": 0.111,
+  "failed_cases": []
+}
