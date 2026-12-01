@@ -8,6 +8,8 @@
 
 正式 14B 的适配器单独发布在 [GitHub Release](https://github.com/semiconductor007/Best-Consultant/releases/tag/qwen3-14b-course-v1)。网页右上角的模型名应为 `Qwen3-14B+lora:3eb94eed9ee0`。仓库里另附 360M 的本机试训权重。
 
+课程报告阶段稿收录了训练数据、同题前后对照、交易号变更的失败分析和完整四轮网页截图。正式评测、成员试用与盲评完成后再更新。[阅读 PDF](report/课程项目报告.pdf) · [可编辑的 XeLaTeX 源稿](report/课程项目报告.tex)
+
 使用 Python 3.11 或更高版本，进入仓库根目录。先运行联调版，Python 标准库即可启动网页。
 
 ```bash

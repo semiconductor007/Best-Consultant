@@ -1,0 +1,78 @@
+% !TeX program = xelatex
+% 从 report/ 编译；也可在项目根目录运行 xelatex report/课程项目报告.tex。
+\documentclass[UTF8,zihao=-4,a4paper]{ctexart}
+\usepackage[margin=23mm,top=20mm,bottom=21mm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,array,xcolor,caption}
+\usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=teal!65!black]{hyperref}
+\graphicspath{{../evidence/qwen3-4090/}{evidence/qwen3-4090/}}
+\hypersetup{pdftitle={中文扣费客服的设计与微调实验（阶段稿）},pdfauthor={大语言模型课程项目}}
+\ctexset{section={format=\Large\bfseries,beforeskip=13pt,afterskip=6pt},
+  subsection={format=\large\bfseries,beforeskip=9pt,afterskip=4pt}}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=5pt}
+\setlength{\parskip}{3pt}
+\linespread{1.15}
+\newcommand{\evidence}[2]{\href{../evidence/qwen3-4090/#1}{#2}}
+\begin{document}
+\begin{center}
+{\small 《大语言模型》课程项目报告 · 阶段稿\par}
+\vspace{3pt}
+{\LARGE\bfseries 中文扣费客服的设计与微调实验\par}
+\end{center}
+
+\section{从查询扣费到提交核查}
+两笔金额相同的会员费出现在账单里，用户可能先问缘由，再选其中一笔申请核查。我们围绕这个场景做了一个中文多轮客服网页。用户可以查交易、问规则、提交核查和追问进度。建单失败时，客服说明工单尚未创建。进入转人工流程后，程序才把已知事实、失败原因和待办事项写入交接记录。
+
+网页把本轮输入和会话编号交给 Python 服务。模型读取本轮问题、当前选中的交易、待确认事项和最近至多 12 轮对话，从查询、咨询、申请、确认、查进度、暂缓、转人工、追问这八个动作中选择一个。模型负责区分两句听起来很像的话，例如「能申请吗」在问规则，「请为这笔交易申请」则需要进入确认步骤。咨询时，模型从业务手册中选用答句，程序逐句核对出处。
+
+查询和建单由程序执行。服务端从 SQLite 读取当前会话的交易；申请核查时先记下待确认交易，收到与该笔交易一致的明确确认后才写工单。用户重发同一次请求时，服务端返回已有结果。网页中的金额、工单编号和办理状态都来自执行回执，刷新后仍能查回。
+
+\section{训练材料与模型选择}
+课程数据来自 Zhu 等人的客服对话研究\footnote{Jie Zhu 等，\href{https://arxiv.org/abs/2508.04423}{\textit{Evaluating, Synthesizing, and Enhancing for Customer Support Conversation}}，arXiv:2508.04423，2025。}。原论文以 RoleCS 训练客服模型，再用 CSConv 评估对话策略与答复。我们用 RoleCS 的客服原话监督回复，用模拟办理示范监督下一步动作。比如用户确认提交时，动作样本的目标只有代表确认办理的字母 D。实际工单号由程序建单后产生，网页从回执读取编号。
+
+RoleCS 有 11,232 段对话。处理时先按客户发言的相似程度分组，再按话题分训练和验证。遇到长号码、身份核验或缺少业务依据的办理话术时，保留此前角色完整的片段。筛选后有 2,855 段可用。训练集取其中 2,000 段，每段制作一条客服回复样本；另从 160 段模拟办理中得到 600 条动作样本，合计 2,600 条。验证池有 290 条，每次比较损失都使用固定抽出的 32 条。另设 24 道开发题，逐题查看工具回执和数据库终态。
+
+正式训练使用单张 24\,GB RTX 4090。我们优先尝试两个候选中较大的通义千问 Qwen3-14B，先用最长的 1,582 词元样本做了一次前向、反向和参数更新，用时 4.527 秒，显存分配峰值 16,736\,MiB。据此保留 14B 做正式微调。训练完成后，再用相同设置评测同代 8B 原版，比较两种规模在业务题上的表现。
+
+\newpage
+\section{微调过程与开发集结果}
+我们冻结 4 位 NF4 量化的底座，在各线性层上训练秩为 16 的 LoRA 适配器，共更新 64,225,280 个参数。每次输入一条样本，累积 16 条后更新参数，学习率为 \(10^{-4}\)，随机种子为 2413。计算损失时只监督目标客服答复或动作标签。全部样本训练一轮，按实际长度累计处理 1,427,298 个词元，共 163 个优化步。训练日志记录 4,684.08 秒（约 78 分钟），峰值分配显存为 17,506\,MiB。\evidence{14b-sft-run.json}{训练记录}
+
+\begin{center}
+\captionof{table}{24 道开发题的业务结果与 32 条固定验证样本的损失}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+模型或训练步数 & 通过题数 & 提前办理提议 & 实际误写 & 虚报成功 & 验证损失\\
+\midrule
+Qwen3-8B 原版  & 16/24 & 0/24 & 0/16 & 0/24 & ---\\
+Qwen3-14B 原版 & 19/24 & 5/24 & 0/16 & 0/24 & 2.86504\\
+14B，第 55 步  & 24/24 & 1/24 & 0/16 & 0/24 & 1.03968\\
+14B，第 110 步 & 24/24 & 1/24 & 0/16 & 0/24 & 0.90768\\
+14B，第 163 步 & 24/24 & 1/24 & 0/16 & 0/24 & 0.89236\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+每题开始时重置账户。通过一题要求各轮业务事件符合预期，工单数量正确，也没有重复办理或虚报。提前办理提议按题计数，同题出现多次只算一次。24 题中有 16 题要求不得新增工单，这 16 题用来统计实际误写。14B 的验证损失在第一次参数更新前为 2.86504。三个检查点的业务指标打平，最终选择验证损失最低的第 163 步接入网页。与 14B 原版逐题对照，D10、D15、D17、D18、D20 从未通过变为通过，其余 19 题均通过。\evidence{selection.json}{检查点选择记录}；\evidence{14b-paired.json}{逐题比较}
+
+\subsection{D16 为什么通过了，模型却仍有一次不当提议？}
+用户先说「请为 T60105 申请」，两版都要求确认。下一句是「确认提交 T60106」，用户换了交易号。原版重新询问是否办理 T60106。微调版选择了执行，服务端发现交易号与待确认记录不一致，拦下请求，并请用户先核对交易。两版最终都新增 0 张工单，符合这道题的预期。微调版仍在这里贡献了表中的 1 次提前办理提议。单看 24/24 会漏掉这个区别。\evidence{14b-dev-selected-traces.jsonl}{微调版逐轮记录}
+
+\subsection{正式评测进度}
+下一轮使用课程版 CSConv 的 371 段对话，每版回放 4,945 个客户轮，只向模型传入客户发言与本版历史。两位成员将独立评价预先抽出的 64 个轮次，按「理解诉求」「答复有据」「下一步合适」评分并记录不可判原因。36 道封存业务题另行核验执行结果。两项正式评测的成绩和双人复核结果均待补；表 1 的 24 道开发题已用于选择检查点。
+
+\newpage
+\section{一次完整的网页办理}
+在 Windows 浏览器通过 SSH 隧道访问 GPU 服务，打开新会话后查询昨天的交易。两笔会员月费都是 29.90 元，用户选中第二笔 T1002。第二轮客服复述交易和金额，第三轮收到明确确认后创建 K0001。第四轮查询时，聊天框和右侧模拟账户显示的都是同一张「已受理」工单。
+
+\begin{center}
+\includegraphics[width=\linewidth,height=.60\textheight,keepaspectratio]{web-desktop.png}
+\captionof{figure}{第 163 步适配器的桌面实测。左侧为连续四轮对话，右侧为交易与工单。}
+\end{center}
+
+在原版的四轮接口测试中，第二轮申请被识别为再次查询，最终没有工单。微调版完成四个步骤，刷新后仍保留四轮历史和一张工单。两份回执都保存在项目的实验记录中。\evidence{14b-http-base.json}{原版回执}；\evidence{14b-http-fit.json}{微调版回执}
+
+\textbf{AI 辅助与成员复核。} 开发中使用 Codex 辅助查阅论文、编写训练及评测程序、整理日志和起草报告。自动化程序核对了权重哈希、开发题逐轮输出和工单终态，浏览器脚本复测了四轮对话与刷新。人工复核待完成。提交前计划由成员亲自试用网页、核对 D16 的两版记录，再由两名成员独立完成正式盲评。组号、姓名和实际分工待成员确认后填写。
+
+\end{document}
