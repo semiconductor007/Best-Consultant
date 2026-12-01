@@ -95,6 +95,9 @@ def run(a):
                 bias="none",
             ),
         )
+        # The PEFT wrapper can report training while the loaded transformer is still in eval mode.
+        # Recursively enable training so checkpointing matches the real optimizer run.
+        model.train()
         params = [p for p in model.parameters() if p.requires_grad]
         optimizer = torch.optim.AdamW(params, lr=1e-4)
         dev = model.device
