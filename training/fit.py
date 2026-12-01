@@ -31,7 +31,12 @@ def fit(a):
     import transformers
     from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 
-    if a.steps < 0 or min(a.accumulate, a.epochs, a.length, a.rank) < 1 or a.lr <= 0:
+    if (
+        a.steps < 0
+        or a.checkpoint_every < 0
+        or min(a.accumulate, a.epochs, a.length, a.rank) < 1
+        or a.lr <= 0
+    ):
         raise ValueError("训练参数无效")
     out = Path(a.out)
     if out.exists() and any(out.iterdir()):
@@ -119,6 +124,61 @@ def fit(a):
 
     before = evaluate()
     started = time.perf_counter()
+    train_manifest = json.loads(
+        (Path(a.data) / "manifest.json").read_text(encoding="utf-8")
+    )
+    base_info = {
+        "base": a.model_id or Path(a.base).name,
+        "base_revision": base_rev,
+        "history_turns": train_manifest.get("history_turns", 3),
+        "base_config_fingerprint": fingerprint,
+        "rank": a.rank,
+        "learning_rate": a.lr,
+        "length": a.length,
+        "accumulation": a.accumulate,
+        "seed": a.seed,
+        "four_bit": a.four_bit,
+        "trainable_parameters": trainable,
+        "model_parameters": total,
+        "train_pool": dict(Counter(r[0] for r in samples)),
+        "validation_examples": len(validation),
+        "validation_loss_before": before,
+        "device": torch.cuda.get_device_name(device)
+        if device.type == "cuda"
+        else "cpu",
+        "software": {
+            "python": platform.python_version(),
+            "torch": torch.__version__,
+            "transformers": transformers.__version__,
+            "peft": peft.__version__,
+            "accelerate": accelerate.__version__,
+        },
+        "train_sha256": digest(Path(a.data) / "train.jsonl"),
+        "valid_sha256": digest(Path(a.data) / "valid.jsonl"),
+    }
+
+    def save_adapter(destination, step, tokens_seen):
+        valid_loss = evaluate()
+        model.save_pretrained(destination, safe_serialization=True)
+        result = {
+            **base_info,
+            "steps": step,
+            "planned_steps": count,
+            "adapter_sha256": weight_hash(destination / "adapter_model.safetensors"),
+            "validation_loss_after": valid_loss,
+            "processed_tokens": tokens_seen,
+            "wall_seconds": round(time.perf_counter() - started, 2),
+            "peak_gpu_mib": round(torch.cuda.max_memory_allocated(device) / 1048576)
+            if device.type == "cuda"
+            else None,
+        }
+        pending = destination / "run.json.tmp"
+        pending.write_text(
+            json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        pending.replace(destination / "run.json")
+        return result
+
     tokens = 0
     index = 0
     model.train()
@@ -152,50 +212,14 @@ def fit(a):
             log.flush()
             if step == 1 or step % 10 == 0 or step == count:
                 print(point, flush=True)
-    after = evaluate()
-    model.save_pretrained(out, safe_serialization=True)
-    info = {
-        "base": a.model_id or Path(a.base).name,
-        "base_revision": base_rev,
-        "history_turns": json.loads(
-            (Path(a.data) / "manifest.json").read_text(encoding="utf-8")
-        ).get("history_turns", 3),
-        "base_config_fingerprint": fingerprint,
-        "adapter_sha256": weight_hash(out / "adapter_model.safetensors"),
-        "steps": count,
-        "rank": a.rank,
-        "learning_rate": a.lr,
-        "length": a.length,
-        "accumulation": a.accumulate,
-        "seed": a.seed,
-        "four_bit": a.four_bit,
-        "trainable_parameters": trainable,
-        "model_parameters": total,
-        "train_pool": dict(Counter(r[0] for r in samples)),
-        "validation_examples": len(validation),
-        "validation_loss_before": before,
-        "validation_loss_after": after,
-        "processed_tokens": tokens,
-        "wall_seconds": round(time.perf_counter() - started, 2),
-        "peak_gpu_mib": round(torch.cuda.max_memory_allocated(device) / 1048576)
-        if device.type == "cuda"
-        else None,
-        "device": torch.cuda.get_device_name(device)
-        if device.type == "cuda"
-        else "cpu",
-        "software": {
-            "python": platform.python_version(),
-            "torch": torch.__version__,
-            "transformers": transformers.__version__,
-            "peft": peft.__version__,
-            "accelerate": accelerate.__version__,
-        },
-        "train_sha256": digest(Path(a.data) / "train.jsonl"),
-        "valid_sha256": digest(Path(a.data) / "valid.jsonl"),
-    }
-    (out / "run.json").write_text(
-        json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+            if a.checkpoint_every and step < count and step % a.checkpoint_every == 0:
+                checkpoint = out / "checkpoints" / f"step-{step:04d}"
+                info = save_adapter(checkpoint, step, tokens)
+                print(
+                    f"Saved step {step}, validation loss {info['validation_loss_after']}",
+                    flush=True,
+                )
+    info = save_adapter(out, count, tokens)
     print(json.dumps(info, ensure_ascii=False), flush=True)
 
 
@@ -214,6 +238,12 @@ def arguments():
     p.add_argument("--accumulate", type=int, default=16)
     p.add_argument("--epochs", type=int, default=1)
     p.add_argument("--steps", type=int, default=0)
+    p.add_argument(
+        "--checkpoint-every",
+        type=int,
+        default=0,
+        help="每隔指定优化步数保存可独立加载的适配器及验证结果",
+    )
     p.add_argument("--seed", type=int, default=2413)
     p.add_argument("--eval-examples", type=int, default=32)
     return p

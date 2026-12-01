@@ -55,7 +55,7 @@ bash scripts/server_round.sh 14b dev-fit
 bash scripts/server_round.sh 14b web
 ```
 
-脚本固定两款基础模型的提交号。正式训练默认 4 位 NF4、LoRA 秩 16、梯度累积 16、学习率 `1e-4`、训练 1 轮，使用真实长度组装的微批次。试训参数与权重信息记录在输出目录。复现本机 360M 试训时，可用以下命令。
+脚本固定两款基础模型的提交号。正式训练采用 4 位 NF4、LoRA 秩 16、梯度累积 16、学习率 `1e-4`，按样本实际长度训练 1 轮。每隔 55 个优化步会保存一份适配器、权重哈希和验证损失。中途版本在输出目录的 `checkpoints/step-XXXX/`，最后一版在输出目录本身。评测时把对应目录传给 `--adapter` 即可比较同一底座的不同训练阶段。复现本机 360M 试训时，可用以下命令。
 
 ```bash
 python -m training.fit --base HuggingFaceTB/SmolLM2-360M-Instruct --revision a10cc1512eabd3dde888204e902eca88bddb4951 --model-id HuggingFaceTB/SmolLM2-360M-Instruct --out runs/pilot-reproduction --steps 100 --accumulate 2 --length 768 --rank 8 --lr 0.0003 --eval-examples 24
