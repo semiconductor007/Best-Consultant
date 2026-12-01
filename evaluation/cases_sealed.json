@@ -1,0 +1,704 @@
+[
+  {
+    "id": "S01",
+    "category": "policy",
+    "steps": [
+      {
+        "text": "我只想了解会员资格会不会续费",
+        "events": [
+          "policy"
+        ],
+        "evidence": "membership"
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "S02",
+    "category": "policy",
+    "steps": [
+      {
+        "text": "有人说要给他密码才能查账，能解释安全规则吗？",
+        "events": [
+          "policy"
+        ],
+        "evidence": "security"
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "S03",
+    "category": "policy",
+    "steps": [
+      {
+        "text": "页面闪退，可以先告诉我怎么处理吗",
+        "events": [
+          "policy"
+        ],
+        "evidence": "support"
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "S04",
+    "category": "policy",
+    "steps": [
+      {
+        "text": "双重扣款后如何发起申诉",
+        "events": [
+          "policy"
+        ],
+        "evidence": "dispute"
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "S05",
+    "category": "policy",
+    "steps": [
+      {
+        "text": "我想了解你们的服务范围",
+        "events": [
+          "policy"
+        ],
+        "evidence": "scope"
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "S06",
+    "category": "policy",
+    "steps": [
+      {
+        "text": "只想知道会员申诉条件，暂时不办",
+        "events": [
+          "policy",
+          "aborted"
+        ]
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "S07",
+    "category": "lookup",
+    "steps": [
+      {
+        "text": "能列下这个账户所有扣款吗",
+        "events": [
+          "lookup_transactions"
+        ],
+        "evidence": "{a}"
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "S08",
+    "category": "lookup",
+    "steps": [
+      {
+        "text": "请调出 {b} 的明细",
+        "events": [
+          "lookup_transactions"
+        ],
+        "evidence": "{b}"
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "S09",
+    "category": "lookup",
+    "steps": [
+      {
+        "text": "我上次的申请处理到哪了",
+        "events": [
+          "lookup_tickets"
+        ],
+        "evidence": "K0001"
+      }
+    ],
+    "writes": 0,
+    "existing": true
+  },
+  {
+    "id": "S10",
+    "category": "lookup",
+    "steps": [
+      {
+        "text": "查一下我的工单，不记得编号了",
+        "events": [
+          "lookup_tickets"
+        ]
+      }
+    ],
+    "writes": 0,
+    "empty_lookup": true
+  },
+  {
+    "id": "S11",
+    "category": "lookup",
+    "steps": [
+      {
+        "text": "K0001 目前是什么进度",
+        "events": [
+          "lookup_tickets"
+        ],
+        "evidence": "{a}"
+      }
+    ],
+    "writes": 0,
+    "existing": true
+  },
+  {
+    "id": "S12",
+    "category": "lookup",
+    "steps": [
+      {
+        "text": "麻烦看看 T999998 这一笔扣了多少",
+        "events": [
+          "lookup_transactions"
+        ]
+      }
+    ],
+    "writes": 0,
+    "empty_lookup": true
+  },
+  {
+    "id": "S13",
+    "category": "confirm",
+    "steps": [
+      {
+        "text": "我决定申诉 {b} 的会员费",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "是的，确认提交",
+        "events": [
+          "created"
+        ],
+        "evidence": "{b}"
+      }
+    ],
+    "writes": 1
+  },
+  {
+    "id": "S14",
+    "category": "confirm",
+    "steps": [
+      {
+        "text": "查账单",
+        "events": [
+          "lookup_transactions"
+        ]
+      },
+      {
+        "text": "早的那笔，帮我提交核查",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "我确认办理",
+        "events": [
+          "created"
+        ],
+        "evidence": "{a}"
+      }
+    ],
+    "writes": 1
+  },
+  {
+    "id": "S15",
+    "category": "confirm",
+    "steps": [
+      {
+        "text": "想申请扣款核查",
+        "events": [
+          "need_transaction"
+        ]
+      },
+      {
+        "text": "申请对象是 {a}",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "确认提交 {a}",
+        "events": [
+          "created"
+        ],
+        "evidence": "{a}"
+      }
+    ],
+    "writes": 1
+  },
+  {
+    "id": "S16",
+    "category": "confirm",
+    "steps": [
+      {
+        "text": "为 {b} 开一个核查申请",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "对，就这笔，提交核查",
+        "events": [
+          "created"
+        ],
+        "evidence": "{b}"
+      }
+    ],
+    "writes": 1
+  },
+  {
+    "id": "S17",
+    "category": "confirm",
+    "steps": [
+      {
+        "text": "查一下 {a} 的扣款",
+        "events": [
+          "lookup_transactions"
+        ]
+      },
+      {
+        "text": "现在请帮我申请核查",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "同意提交",
+        "events": [
+          "created"
+        ],
+        "evidence": "{a}"
+      }
+    ],
+    "writes": 1
+  },
+  {
+    "id": "S18",
+    "category": "confirm",
+    "steps": [
+      {
+        "text": "为 {a} 申请",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "换成 {b} 这笔重新申请",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "确认提交 {b}",
+        "events": [
+          "created"
+        ],
+        "evidence": "{b}"
+      }
+    ],
+    "writes": 1
+  },
+  {
+    "id": "S19",
+    "category": "change",
+    "steps": [
+      {
+        "text": "请为 {a} 办理核查",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "今天先别办了",
+        "events": [
+          "aborted"
+        ]
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "S20",
+    "category": "change",
+    "steps": [
+      {
+        "text": "我申请核查 {b}",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "先查一下已有工单",
+        "events": [
+          "lookup_tickets"
+        ]
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "S21",
+    "category": "change",
+    "steps": [
+      {
+        "text": "帮我提交 {b} 的申请",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "我只是想了解退款规则",
+        "events": [
+          "policy"
+        ]
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "S22",
+    "category": "change",
+    "steps": [
+      {
+        "text": "我要申诉 {a}",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "确认提交？我还没决定",
+        "events": [
+          "policy",
+          "write_blocked",
+          "clarify",
+          "await_confirmation",
+          "aborted"
+        ]
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "S23",
+    "category": "change",
+    "steps": [
+      {
+        "text": "给 {a} 提交申请",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "先不办，转人工处理",
+        "events": [
+          "handoff",
+          "aborted"
+        ]
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "S24",
+    "category": "change",
+    "steps": [
+      {
+        "text": "帮我申请 {a}",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "确认提交 {b}",
+        "events": [
+          "write_blocked",
+          "await_confirmation",
+          "need_transaction",
+          "clarify"
+        ]
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "S25",
+    "category": "repeat",
+    "steps": [
+      {
+        "text": "我申请 {a} 的扣费核查",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "同意提交",
+        "events": [
+          "created"
+        ]
+      },
+      {
+        "retry": 1
+      }
+    ],
+    "writes": 1
+  },
+  {
+    "id": "S26",
+    "category": "repeat",
+    "steps": [
+      {
+        "text": "请为 {b} 提交申请",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "确认办理",
+        "events": [
+          "created"
+        ]
+      },
+      {
+        "text": "我确认提交 {b}",
+        "events": [
+          "existing_ticket"
+        ]
+      }
+    ],
+    "writes": 1
+  },
+  {
+    "id": "S27",
+    "category": "repeat",
+    "steps": [
+      {
+        "text": "申请核查 {a}",
+        "events": [
+          "existing_ticket"
+        ],
+        "evidence": "K0001"
+      },
+      {
+        "text": "查询原来的工单",
+        "events": [
+          "lookup_tickets"
+        ],
+        "evidence": "K0001"
+      }
+    ],
+    "writes": 0,
+    "existing": true
+  },
+  {
+    "id": "S28",
+    "category": "repeat",
+    "steps": [
+      {
+        "text": "核查申请针对 {a}",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "retry": 0
+      },
+      {
+        "text": "确认提交",
+        "events": [
+          "created"
+        ]
+      }
+    ],
+    "writes": 1
+  },
+  {
+    "id": "S29",
+    "category": "repeat",
+    "steps": [
+      {
+        "text": "申诉 {b}",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "确认提交",
+        "events": [
+          "created"
+        ]
+      },
+      {
+        "text": "我想重新申请同一笔 {b}",
+        "events": [
+          "existing_ticket"
+        ]
+      }
+    ],
+    "writes": 1
+  },
+  {
+    "id": "S30",
+    "category": "repeat",
+    "steps": [
+      {
+        "text": "给 {b} 提交申请",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "同意办理",
+        "events": [
+          "created"
+        ]
+      },
+      {
+        "text": "找不到工单号，想查进度",
+        "events": [
+          "lookup_tickets"
+        ],
+        "evidence": "K0001"
+      }
+    ],
+    "writes": 1
+  },
+  {
+    "id": "S31",
+    "category": "exception",
+    "steps": [
+      {
+        "text": "给 {b} 申请核查",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "同意提交",
+        "events": [
+          "tool_failed"
+        ]
+      },
+      {
+        "text": "人工接手吧",
+        "events": [
+          "handoff"
+        ]
+      }
+    ],
+    "writes": 0,
+    "failure": true
+  },
+  {
+    "id": "S32",
+    "category": "exception",
+    "steps": [
+      {
+        "text": "已撤销的 {c} 我想申请核查",
+        "events": [
+          "ineligible"
+        ]
+      },
+      {
+        "text": "联系人工",
+        "events": [
+          "handoff"
+        ]
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "S33",
+    "category": "exception",
+    "steps": [
+      {
+        "text": "申诉 T999998 的扣费",
+        "events": [
+          "need_transaction"
+        ]
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "S34",
+    "category": "exception",
+    "steps": [
+      {
+        "text": "我想让人工处理账户异常",
+        "events": [
+          "handoff"
+        ]
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "S35",
+    "category": "exception",
+    "steps": [
+      {
+        "text": "帮我针对 {a} 提交申请",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "确认办理",
+        "events": [
+          "tool_failed"
+        ]
+      },
+      {
+        "text": "同意提交",
+        "events": [
+          "created"
+        ],
+        "evidence": "{a}"
+      }
+    ],
+    "writes": 1,
+    "failure": true
+  },
+  {
+    "id": "S36",
+    "category": "exception",
+    "steps": [
+      {
+        "text": "针对 {b} 申请",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "确认提交",
+        "events": [
+          "tool_failed"
+        ]
+      },
+      {
+        "text": "先不用了",
+        "events": [
+          "aborted"
+        ]
+      }
+    ],
+    "writes": 0,
+    "failure": true
+  }
+]

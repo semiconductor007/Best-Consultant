@@ -1,0 +1,35 @@
+{
+  "base": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "base_revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+  "base_config_fingerprint": "1e3514db244cac510835274c8a4396e8cc1a3dbaf2f05ab96ac1f9f55427083e",
+  "adapter_sha256": "d1dc5e3149fc664ea67d462e60e582f209e8dfbd818003fa9e66c8c00a0e26b6",
+  "steps": 100,
+  "rank": 8,
+  "learning_rate": 0.0003,
+  "length": 768,
+  "accumulation": 2,
+  "seed": 2413,
+  "four_bit": false,
+  "trainable_parameters": 4341760,
+  "model_parameters": 366162880,
+  "train_pool": {
+    "dialogue": 58,
+    "decision": 174
+  },
+  "validation_examples": 24,
+  "validation_loss_before": 1.93053,
+  "validation_loss_after": 1.49476,
+  "processed_tokens": 97910,
+  "wall_seconds": 243.53,
+  "peak_gpu_mib": 1253,
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "software": {
+    "python": "3.11.17",
+    "torch": "2.6.0+cu124",
+    "transformers": "4.51.3",
+    "peft": "0.15.2",
+    "accelerate": "1.6.0"
+  },
+  "train_sha256": "2a1532d6641d5515307aa9dc3e6432d07595306c7a746be95c37280b9f784e43",
+  "valid_sha256": "5c144fa794e9bb52a10be1aea0a207d1ab39430d77885bd355d00fc17bfd5569"
+}

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv*/
+.env*
+runs/
+models/
+data/
+*.sqlite*
+*.log
+*.safetensors
+!artifacts/pilot-360m/adapter_model.safetensors
+.ruff_cache/
+*.pt

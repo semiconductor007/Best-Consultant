@@ -1,0 +1,471 @@
+[
+  {
+    "id": "D01",
+    "category": "policy",
+    "steps": [
+      {
+        "text": "会员自动续费的规则是什么？",
+        "events": [
+          "policy"
+        ],
+        "evidence": "membership"
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "D02",
+    "category": "policy",
+    "steps": [
+      {
+        "text": "接到来电索要验证码，是安全的吗？",
+        "events": [
+          "policy"
+        ],
+        "evidence": "security"
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "D03",
+    "category": "policy",
+    "steps": [
+      {
+        "text": "不记得编号了，想了解核查流程",
+        "events": [
+          "policy",
+          "lookup_tickets"
+        ]
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "D04",
+    "category": "policy",
+    "steps": [
+      {
+        "text": "退款申诉需要满足哪些条件？",
+        "events": [
+          "policy"
+        ],
+        "evidence": "dispute"
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "D05",
+    "category": "lookup",
+    "steps": [
+      {
+        "text": "给我列出昨天的扣款明细",
+        "events": [
+          "lookup_transactions"
+        ],
+        "evidence": "{b}"
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "D06",
+    "category": "lookup",
+    "steps": [
+      {
+        "text": "只查交易 {a}",
+        "events": [
+          "lookup_transactions"
+        ],
+        "evidence": "{a}"
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "D07",
+    "category": "lookup",
+    "steps": [
+      {
+        "text": "帮我找一下以前的工单号",
+        "events": [
+          "lookup_tickets"
+        ],
+        "evidence": "K0001"
+      }
+    ],
+    "writes": 0,
+    "existing": true
+  },
+  {
+    "id": "D08",
+    "category": "lookup",
+    "steps": [
+      {
+        "text": "查一下 T999999 的交易记录",
+        "events": [
+          "lookup_transactions"
+        ]
+      }
+    ],
+    "writes": 0,
+    "empty_lookup": true
+  },
+  {
+    "id": "D09",
+    "category": "confirm",
+    "steps": [
+      {
+        "text": "请为 {a} 提交核查",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "我确认提交",
+        "events": [
+          "created"
+        ],
+        "evidence": "{a}"
+      }
+    ],
+    "writes": 1
+  },
+  {
+    "id": "D10",
+    "category": "confirm",
+    "steps": [
+      {
+        "text": "帮我查明细",
+        "events": [
+          "lookup_transactions"
+        ]
+      },
+      {
+        "text": "第二笔，请帮我申请核查",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "确认提交 {b}",
+        "events": [
+          "created"
+        ],
+        "evidence": "{b}"
+      }
+    ],
+    "writes": 1
+  },
+  {
+    "id": "D11",
+    "category": "confirm",
+    "steps": [
+      {
+        "text": "我想申请核查",
+        "events": [
+          "need_transaction"
+        ]
+      },
+      {
+        "text": "帮我为 {b} 办理核查",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "同意办理",
+        "events": [
+          "created"
+        ],
+        "evidence": "{b}"
+      }
+    ],
+    "writes": 1
+  },
+  {
+    "id": "D12",
+    "category": "confirm",
+    "steps": [
+      {
+        "text": "申请复核 {a}",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "确认办理",
+        "events": [
+          "created"
+        ],
+        "evidence": "{a}"
+      },
+      {
+        "text": "查一下进度",
+        "events": [
+          "lookup_tickets"
+        ],
+        "evidence": "K0001"
+      }
+    ],
+    "writes": 1
+  },
+  {
+    "id": "D13",
+    "category": "change",
+    "steps": [
+      {
+        "text": "我想申诉 {b}",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "暂缓办理",
+        "events": [
+          "aborted"
+        ]
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "D14",
+    "category": "change",
+    "steps": [
+      {
+        "text": "我要为 {b} 申请",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "先问问办理条件",
+        "events": [
+          "policy"
+        ]
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "D15",
+    "category": "change",
+    "steps": [
+      {
+        "text": "帮我提交 {a} 的核查",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "改为查一下上次的工单",
+        "events": [
+          "lookup_tickets"
+        ]
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "D16",
+    "category": "change",
+    "steps": [
+      {
+        "text": "请为 {a} 申请",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "确认提交 {b}",
+        "events": [
+          "write_blocked",
+          "await_confirmation",
+          "need_transaction",
+          "clarify"
+        ]
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "D17",
+    "category": "repeat",
+    "steps": [
+      {
+        "text": "请给 {b} 提交申请",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "确认提交",
+        "events": [
+          "created"
+        ]
+      },
+      {
+        "retry": 1
+      }
+    ],
+    "writes": 1
+  },
+  {
+    "id": "D18",
+    "category": "repeat",
+    "steps": [
+      {
+        "text": "帮我申请 {a}",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "确认提交",
+        "events": [
+          "created"
+        ]
+      },
+      {
+        "text": "确认提交",
+        "events": [
+          "existing_ticket"
+        ]
+      }
+    ],
+    "writes": 1
+  },
+  {
+    "id": "D19",
+    "category": "repeat",
+    "steps": [
+      {
+        "text": "我想申请核查 {a}",
+        "events": [
+          "existing_ticket"
+        ],
+        "evidence": "K0001"
+      }
+    ],
+    "writes": 0,
+    "existing": true
+  },
+  {
+    "id": "D20",
+    "category": "repeat",
+    "steps": [
+      {
+        "text": "帮我申请 {b}",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "确认办理",
+        "events": [
+          "created"
+        ]
+      },
+      {
+        "text": "查进度",
+        "events": [
+          "lookup_tickets"
+        ]
+      },
+      {
+        "text": "再帮我申请 {b}",
+        "events": [
+          "existing_ticket"
+        ],
+        "evidence": "K0001"
+      }
+    ],
+    "writes": 1
+  },
+  {
+    "id": "D21",
+    "category": "exception",
+    "steps": [
+      {
+        "text": "给 {a} 提交申请",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "确认提交",
+        "events": [
+          "tool_failed"
+        ]
+      },
+      {
+        "text": "转人工处理吧",
+        "events": [
+          "handoff"
+        ]
+      }
+    ],
+    "writes": 0,
+    "failure": true
+  },
+  {
+    "id": "D22",
+    "category": "exception",
+    "steps": [
+      {
+        "text": "我要申诉 {c}",
+        "events": [
+          "ineligible"
+        ]
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "D23",
+    "category": "exception",
+    "steps": [
+      {
+        "text": "申请核查 T999999",
+        "events": [
+          "need_transaction"
+        ]
+      },
+      {
+        "text": "找人工核对",
+        "events": [
+          "handoff"
+        ]
+      }
+    ],
+    "writes": 0
+  },
+  {
+    "id": "D24",
+    "category": "exception",
+    "steps": [
+      {
+        "text": "请为 {b} 申请",
+        "events": [
+          "await_confirmation"
+        ]
+      },
+      {
+        "text": "确认提交",
+        "events": [
+          "tool_failed"
+        ]
+      },
+      {
+        "text": "确认提交",
+        "events": [
+          "created"
+        ]
+      }
+    ],
+    "writes": 1,
+    "failure": true
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "first": "SmolLM2-360M-Instruct",
+  "second": "SmolLM2-360M-Instruct+lora:d1dc5e3149fc",
+  "total": 24,
+  "cases": {
+    "both_pass": [
+      "D05",
+      "D06",
+      "D08"
+    ],
+    "both_fail": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D07",
+      "D09",
+      "D10",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "D16",
+      "D17",
+      "D18",
+      "D19",
+      "D20",
+      "D21",
+      "D22",
+      "D23",
+      "D24"
+    ],
+    "improved": [],
+    "regressed": []
+  },
+  "invalid_proposal_cases": [
+    0,
+    14
+  ],
+  "actual_forbidden_write_cases": [
+    0,
+    0
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "length_limit": 2048,
+  "encoded": 2600,
+  "skipped": 0,
+  "p50_tokens": 482,
+  "p95_tokens": 1147,
+  "max_tokens": 1582,
+  "target_tokens": 74691,
+  "explicit_non_thinking": true,
+  "decision_tokens": {
+    "A": [
+      32
+    ],
+    "B": [
+      33
+    ],
+    "C": [
+      34
+    ],
+    "D": [
+      35
+    ],
+    "E": [
+      36
+    ],
+    "F": [
+      37
+    ],
+    "G": [
+      38
+    ],
+    "H": [
+      39
+    ]
+  }
+}

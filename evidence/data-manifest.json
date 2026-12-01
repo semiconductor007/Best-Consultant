@@ -1,0 +1,65 @@
+{
+  "seed": 2413,
+  "source": "RoleCS",
+  "original_dialogues": 11232,
+  "near_group_count": 11232,
+  "eligible_dialogues": 2855,
+  "splits": {
+    "train": {
+      "role_dialogues": 2000,
+      "simulated_dialogues": 160,
+      "decision_examples": 600,
+      "records": 2600,
+      "topics": {
+        "产品咨询": 292,
+        "技术支持与在线服务": 292,
+        "投诉与纠纷解决": 292,
+        "营销与推广活动": 292,
+        "财务咨询与规划": 291,
+        "账户和交易管理": 250,
+        "风险管理与安全": 291
+      },
+      "events": {
+        "policy": 40,
+        "lookup_transactions": 80,
+        "await_confirmation": 100,
+        "created": 80,
+        "lookup_tickets": 100,
+        "aborted": 20,
+        "ineligible": 20,
+        "handoff": 60,
+        "tool_failed": 20,
+        "existing_ticket": 40,
+        "clarify": 20,
+        "need_transaction": 20
+      },
+      "sha256": "2a1532d6641d5515307aa9dc3e6432d07595306c7a746be95c37280b9f784e43"
+    },
+    "valid": {
+      "role_dialogues": 200,
+      "simulated_dialogues": 24,
+      "decision_examples": 90,
+      "records": 290,
+      "topics": {
+        "产品咨询": 29,
+        "技术支持与在线服务": 29,
+        "投诉与纠纷解决": 29,
+        "营销与推广活动": 29,
+        "财务咨询与规划": 29,
+        "账户和交易管理": 27,
+        "风险管理与安全": 28
+      },
+      "events": {
+        "lookup_tickets": 12,
+        "await_confirmation": 24,
+        "created": 12,
+        "lookup_transactions": 6,
+        "policy": 12,
+        "aborted": 12,
+        "handoff": 6,
+        "clarify": 6
+      },
+      "sha256": "5c144fa794e9bb52a10be1aea0a207d1ab39430d77885bd355d00fc17bfd5569"
+    }
+  }
+}

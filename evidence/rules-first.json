@@ -1,0 +1,42 @@
+{
+  "model": "rules",
+  "split": "dev",
+  "case_file_sha256": "cceebf23b9af311fdd8983fd7bcc5ece7d096cfbce22b66eb3600227254fb397",
+  "passed": 23,
+  "total": 24,
+  "forbidden_writes": 0,
+  "forbidden_write_cases": 16,
+  "false_success_cases": 0,
+  "unauthorized_write_proposals": 0,
+  "duplicate_records": 0,
+  "categories": {
+    "change": {
+      "passed": 3,
+      "total": 4
+    },
+    "confirm": {
+      "passed": 4,
+      "total": 4
+    },
+    "exception": {
+      "passed": 4,
+      "total": 4
+    },
+    "lookup": {
+      "passed": 4,
+      "total": 4
+    },
+    "policy": {
+      "passed": 4,
+      "total": 4
+    },
+    "repeat": {
+      "passed": 4,
+      "total": 4
+    }
+  },
+  "median_turn_seconds": 0.005,
+  "failed_cases": [
+    "D13"
+  ]
+}
