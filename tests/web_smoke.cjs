@@ -8,11 +8,12 @@ async function main() {
   const args=process.argv.slice(2);
   const out=path.resolve(process.env.WEB_EVIDENCE_DIR || "runs/browser");
   fs.mkdirSync(out,{recursive:true});
-  const model=args.includes("--base");
-  const child=spawn(process.env.COURSE_PYTHON || "python",["-X","utf8","-m","finserve.web","--port","0","--db",path.join(out,"service.sqlite3"),...args],{windowsHide:true});
+  const existingUrl = process.env.WEB_BASE_URL;
+  const model = !existingUrl && args.includes("--base");
+  const child = existingUrl ? null : spawn(process.env.COURSE_PYTHON || "python",["-X","utf8","-m","finserve.web","--port","0","--db",path.join(out,"service.sqlite3"),...args],{windowsHide:true});
   let browser;
   try {
-    const url=await new Promise((resolve,reject)=>{
+    const url=existingUrl || await new Promise((resolve,reject)=>{
       const timer=setTimeout(()=>reject(new Error("网页服务启动超时")),120000);
       let startup="";
       child.stdout.on("data",chunk=>{
@@ -46,6 +47,7 @@ async function main() {
     assert.equal(current.revision,model?2:4);
     assert.equal(current.tickets.length,model?0:1);
     if(model)assert.match(current.model,/lora:/);
+    if (process.env.WEB_EXPECT_MODEL) assert.equal(current.model, process.env.WEB_EXPECT_MODEL);
     await page.screenshot({path:path.join(out,"desktop.png"),fullPage:true,
       style:".messages{height:auto;max-height:none;overflow:visible;}"});
     await page.reload();await page.waitForFunction(n=>document.querySelectorAll(".mine").length===n,current.revision);
@@ -56,7 +58,7 @@ async function main() {
     console.log(JSON.stringify({model:current.model,turns:current.revision,tickets:current.tickets.length,errors},null,2));
   } finally {
     if(browser)await browser.close();
-    child.kill();
+    if (child) child.kill();
   }
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});
