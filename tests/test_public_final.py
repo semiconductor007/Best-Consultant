@@ -136,6 +136,42 @@ class PublicFinalTest(unittest.TestCase):
         self.assertIsNone(status["response_seconds"]["p95_nearest_rank"])
         self.assertEqual(model.calls, [])
 
+    def test_four_digit_trace_resumes_without_replaying_a_completed_dialogue(self):
+        rows = [
+            dict(row, id=ident)
+            for row, ident in zip(self.rows, ("P999", "P1000", "P1855"))
+        ]
+        jsonl(self.source, rows)
+        model = TestModel()
+        partial = replay(self.source, self.base, model, 2)
+        self.assertEqual(partial["pending_ids"], ["P1855"])
+        trace = self.base / "P1000.json"
+        original = trace.read_bytes()
+        self.assertEqual(json.loads(original)["id"], "P1000")
+        model.calls.clear()
+        self.assertTrue(replay(self.source, self.base, model, None)["complete"])
+        self.assertEqual(model.calls, rows[2]["customers"])
+        self.assertEqual(trace.read_bytes(), original)
+        self.assertEqual(summarize(self.source, self.base)["completed_turns"], 4)
+
+    def test_four_digit_orphan_requires_an_input_manifest_before_replay(self):
+        self.base.mkdir()
+        trace = self.base / "P1000.json"
+        trace.write_bytes(b"{}")
+        model = TestModel()
+        with self.assertRaisesRegex(ValueError, "input.json"):
+            replay(self.source, self.base, model, None)
+        self.assertFalse((self.base / "input.json").exists())
+        self.assertEqual(trace.read_bytes(), b"{}")
+        self.assertEqual(model.calls, [])
+
+    def test_rejects_noncanonical_dialogue_ids(self):
+        for ident in ("P01", "P0001", "P0999", "p1000", "P１０００"):
+            with self.subTest(ident=ident):
+                jsonl(self.source, [dict(self.rows[0], id=ident)])
+                with self.assertRaisesRegex(ValueError, "ID 无效"):
+                    replay(self.source, self.base, TestModel(), 0)
+
     def test_existing_trace_latency_statistics(self):
         model = TestModel()
         replay(self.source, self.base, model, None)
@@ -177,7 +213,9 @@ class PublicFinalTest(unittest.TestCase):
             self.assertTrue(replay(self.source, folder, model, None)["complete"])
 
     def test_cli_summary_protects_inputs_and_writes_a_separate_report(self):
-        replay(self.source, self.base, TestModel(), 1)
+        self.rows[1]["id"] = "P1000"
+        jsonl(self.source, self.rows)
+        replay(self.source, self.base, TestModel(), 2)
         args = [
             sys.executable,
             "-B",
@@ -194,6 +232,7 @@ class PublicFinalTest(unittest.TestCase):
             self.source,
             self.base / "input.json",
             self.base / "P001.json",
+            self.base / "P1000.json",
         ):
             before = protected.read_bytes()
             result = subprocess.run(args + [str(protected)], capture_output=True)
@@ -204,7 +243,7 @@ class PublicFinalTest(unittest.TestCase):
             args + [str(target), "--require-complete"], capture_output=True
         )
         self.assertEqual(result.returncode, 1)
-        self.assertEqual(json.loads(target.read_bytes())["completed_turns"], 2)
+        self.assertEqual(json.loads(target.read_bytes())["completed_turns"], 3)
 
     def test_pair_checks_input_model_settings_and_each_record(self):
         replay(self.source, self.base, TestModel(), None)

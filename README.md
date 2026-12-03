@@ -4,6 +4,8 @@
 
 **第一轮正式测试（2026-12-03）**　36 道封存业务题从原版的 **30/36** 提升至微调版的 **34/36**，补充边界场景从 **6/9** 提升至 **8/9**。两版各完成 371 段 CSConv 对话、4,945 个客户轮，回复质量待双人盲评。[测试结果、失败案例与网页实测](evidence/round1-final/README.md)
 
+完整 CSConv 扩展测试集已收录 1,855 段，其中 371 段来自本次课程评估包，另有 1,484 段可单独下载。两种范围均支持导出脱敏回放输入。[完整数据、补充数据与使用说明](datasets/csconv/README.md)
+
 ## 在队友的电脑上启动
 
 组内已租用 GPU 时，队友可以用普通 Windows 电脑通过 SSH 转发访问模型网页。独立部署所需的显卡、模型版本和启动命令见[队友部署说明](docs/队友部署.md)。
@@ -43,7 +45,7 @@ python -m finserve.web --base HuggingFaceTB/SmolLM2-360M-Instruct --adapter arti
 
 课程数据来自苏州大学与阿里云通义点金团队的客服对话研究。我们核对了课程清单指定的作者数据版本：RoleCS 的 66,224,718 字节与上游文件匹配；课程 CSConv 的 371 段按完整对话逐条比对，全部出自上游的 1,855 段。原论文先预测本轮客服策略，再生成回复。项目沿用 RoleCS 训练、CSConv 评回复的分工，另在模拟业务库核对查单、确认和实际写入。[论文 §3.4](https://arxiv.org/html/2508.04423v1#S3.SS4) · [课程对应的作者数据版本](https://huggingface.co/datasets/DianJin/DianJin-CSC-Data/tree/fc4694c66d4426c480d3b420e11862edbfe8787c)
 
-把老师发的原始资料解压到任意目录，传入同时含 `manifest.json` 和 `data/` 的目录。仓库保留数据摘要、使用方法和模拟示范生成器。课程原始对话、客户发言回放文件、运行数据库和缓存保存在仓库追踪范围之外。
+把老师发的原始资料解压到任意目录，传入同时含 `manifest.json` 和 `data/` 的目录。仓库保留数据摘要、使用方法和模拟示范生成器。课程训练原文、客户发言回放文件、运行数据库和缓存保存在仓库追踪范围之外。CSConv 的作者公开版本存放在 [扩展测试集目录](datasets/csconv/README.md)。
 
 ```bash
 python -m training.prepare --course "/path/to/大语言模型课程大作业" --out runs/data

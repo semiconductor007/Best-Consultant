@@ -1,0 +1,31 @@
+{
+  "dataset": "DianJin/DianJin-CSC-Data",
+  "revision": "fc4694c66d4426c480d3b420e11862edbfe8787c",
+  "split": "extra-1484",
+  "source_file": "data/CSConv.json",
+  "source_sha256": "6f99edead55084986eb8bc7da31f6be0e7a0a8fa82cadb4c7209567fb215a8c9",
+  "course_subset_sha256": "b069e911eee8b1712e1576176e8109469a11b036220c6f6f19bdec5b4d1d49a5",
+  "order": "upstream",
+  "files": {
+    "data/CSConv.json": {
+      "bytes": 7232683,
+      "sha256": "37d64a5228f27b60dfdd904d85d178f58ff70ac213c079e67e7b9b8589a7e95c"
+    }
+  },
+  "counts": {
+    "dialogues": 1484,
+    "utterances": 40492,
+    "customer_turns": 19832,
+    "supporter_turns": 20660,
+    "topics": {
+      "产品咨询": 194,
+      "其它": 40,
+      "技术支持与在线服务": 236,
+      "投诉与纠纷解决": 210,
+      "营销与推广活动": 169,
+      "财务咨询与规划": 210,
+      "账户和交易管理": 212,
+      "风险管理与安全": 213
+    }
+  }
+}

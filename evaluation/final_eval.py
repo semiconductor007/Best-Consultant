@@ -182,8 +182,7 @@ def evaluate_variant(label, adapter, customers, out, frozen, case_ids, stage):
         complete = public.summarize(customers, replay_dir)["complete"]
     else:
         require(
-            not any(replay_dir.glob("P[0-9][0-9][0-9].json"))
-            and not (replay_dir / "errors.json").exists(),
+            not public.has_replay_results(replay_dir),
             "已有公开回放缺少输入与模型身份记录",
         )
     if sealed.exists() and complete:

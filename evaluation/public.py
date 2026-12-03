@@ -19,6 +19,11 @@ from finserve.web import make_model, model_args
 from training.data import digest, jsonl, read_file, read_lines
 
 
+# Preserve existing three-digit IDs and accept longer numbers emitted by export().
+DIALOGUE_ID = re.compile(r"P(?:[0-9]{3}|[1-9][0-9]{3,})")
+# Protect numeric trace filenames even if the spelling is noncanonical.
+TRACE_FILENAME = re.compile(r"P[0-9]{3,}\.json", re.I)
+
 # Match against a width-folded copy, but preserve the original surrounding text.
 WIDTH = str.maketrans({chr(c + 0xFEE0): chr(c) for c in range(33, 127)})
 IDENTIFIERS = re.compile(
@@ -147,7 +152,7 @@ def customer_records(file):
     ids = [r["id"] for r in records]
     if (
         not records
-        or any(not isinstance(k, str) or not re.fullmatch(r"P[0-9]{3}", k) for k in ids)
+        or any(not isinstance(k, str) or not DIALOGUE_ID.fullmatch(k) for k in ids)
         or len(set(ids)) != len(ids)
     ):
         raise ValueError("客户输入为空、对话 ID 无效或重复")
@@ -307,12 +312,18 @@ def replay(file, out, model, limit):
         return replay_records(records, out, model, sig, limit)
 
 
+def has_replay_results(folder):
+    return (folder / "errors.json").exists() or any(
+        TRACE_FILENAME.fullmatch(path.name) for path in folder.glob("*")
+    )
+
+
 def replay_records(records, out, model, sig, limit):
     meta = out / "input.json"
     if meta.exists():
         if load_json(meta) != sig:
             raise ValueError("输出目录已有其它数据或模型的回放")
-    elif any(out.glob("P[0-9][0-9][0-9].json")) or (out / "errors.json").exists():
+    elif has_replay_results(out):
         raise ValueError("回放目录缺少 input.json，无法核实已有结果的身份")
     else:
         atomic_json(meta, sig)
@@ -488,7 +499,7 @@ if __name__ == "__main__":
             if (
                 target == Path(a.file).resolve()
                 or target.name.lower() in reserved
-                or re.fullmatch(r"P[0-9]{3}\.json", target.name, flags=re.I)
+                or TRACE_FILENAME.fullmatch(target.name)
                 or (
                     a.paired_with
                     and target.name.lower() == "summary.json"
