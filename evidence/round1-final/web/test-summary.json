@@ -1,0 +1,72 @@
+{
+  "source_kind": "derived_summary",
+  "source_commit": "6c9f5abc7e0e1b072bcfa95cafc3beac38f465fe",
+  "unittest": {
+    "total": 36,
+    "passed": 36,
+    "outcome": "OK",
+    "passed_by_module": {
+      "test_checkpoint_selection": 4,
+      "test_data": 5,
+      "test_public_final": 8,
+      "test_ratings": 9,
+      "test_service": 10
+    },
+    "passed_tests": [
+      "test_checkpoint_selection.test_breaks_equal_scores_by_validation_loss_then_step",
+      "test_checkpoint_selection.test_prefers_confirmed_actions_then_completed_tasks",
+      "test_checkpoint_selection.test_refuses_mixed_splits_models_or_adapters",
+      "test_checkpoint_selection.test_requires_formal_quantization_and_window_for_both_runs",
+      "test_data.test_blind_packet_never_names_model",
+      "test_data.test_formal_history_retains_old_reference",
+      "test_data.test_mask_and_non_thinking_template",
+      "test_data.test_near_groups_ignore_changed_numbers",
+      "test_data.test_public_export_redacts_stably_and_keeps_references_offline",
+      "test_public_final.test_cli_summary_protects_inputs_and_writes_a_separate_report",
+      "test_public_final.test_existing_trace_latency_statistics",
+      "test_public_final.test_formal_sized_denominator_without_model_calls",
+      "test_public_final.test_keyboard_interrupt_preserves_finished_dialogues",
+      "test_public_final.test_pair_checks_input_model_settings_and_each_record",
+      "test_public_final.test_rejects_duplicate_input_and_recovers_damaged_cache",
+      "test_public_final.test_resource_failure_or_repeated_error_stops_and_remains_resumable",
+      "test_public_final.test_retry_recovers_one_failed_dialogue_and_counts_partial_coverage",
+      "test_ratings.test_bad_key_or_missing_counterpart",
+      "test_ratings.test_cli_writes_utf8_report_and_protects_input",
+      "test_ratings.test_cross_version_inputs_match",
+      "test_ratings.test_empty_denominator",
+      "test_ratings.test_immutable_fields_and_original_packet",
+      "test_ratings.test_missing_or_duplicate_sample",
+      "test_ratings.test_mixed_order_partial_scores_and_turn_pairing",
+      "test_ratings.test_same_rater_file_rejected",
+      "test_ratings.test_unfinished_or_invalid_scores",
+      "test_service.test_browser_revision_race",
+      "test_service.test_confirmation_is_bound_to_previous_subject",
+      "test_service.test_failed_submission_handoff_persists",
+      "test_service.test_failure_then_repeated_commit",
+      "test_service.test_idempotent_http_retry_concurrently",
+      "test_service.test_replay_rejects_reference_text",
+      "test_service.test_reset_on_changed_request_and_separate_sessions",
+      "test_service.test_sealed_fixture_counts_and_training_isolation",
+      "test_service.test_transaction_date_filter",
+      "test_service.test_unknown_transactions_and_grounding"
+    ]
+  },
+  "browsers": [
+    {
+      "backend": "Qwen3-14B+lora:3eb94eed9ee0",
+      "turns": 4,
+      "new_session_final_tickets": 1,
+      "javascript_page_errors": 0,
+      "refresh_restored_user_messages": true,
+      "no_horizontal_overflow_at_width_px": 390
+    },
+    {
+      "backend": "rules",
+      "turns": 4,
+      "new_session_final_tickets": 1,
+      "javascript_page_errors": 0,
+      "refresh_restored_user_messages": true,
+      "no_horizontal_overflow_at_width_px": 390
+    }
+  ]
+}

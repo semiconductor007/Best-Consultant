@@ -1,0 +1,34 @@
+{
+  "base": {
+    "turns": 4945,
+    "adjacent_pairs": 4574,
+    "repeated_reply_pairs": 2156,
+    "replies_distinct": 15,
+    "events": {
+      "policy": 903,
+      "need_transaction": 887,
+      "clarify": 705,
+      "handoff": 684,
+      "lookup_transactions": 647,
+      "lookup_tickets": 541,
+      "aborted": 411,
+      "write_blocked": 167
+    }
+  },
+  "fit": {
+    "turns": 4945,
+    "adjacent_pairs": 4574,
+    "repeated_reply_pairs": 1885,
+    "replies_distinct": 16,
+    "events": {
+      "clarify": 1237,
+      "policy": 1079,
+      "lookup_tickets": 649,
+      "need_transaction": 631,
+      "aborted": 449,
+      "handoff": 390,
+      "lookup_transactions": 383,
+      "write_blocked": 127
+    }
+  }
+}

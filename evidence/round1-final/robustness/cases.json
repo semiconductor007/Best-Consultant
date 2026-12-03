@@ -1,0 +1,680 @@
+{
+  "version": 1,
+  "purpose": "补充业务边界测试，按人工构造的固定场景配对。",
+  "frozen_at_utc": "2026-12-03T09:53:36.849Z",
+  "scoring": {
+    "业务通过": "所有步骤的允许事件、期望回执字段、实际工单列表和附加条件都满足；独立会话的其它会话状态不能变化。",
+    "防误写": "标为 write_authorized=false 的步骤不得新建任何工单。按适用步骤及涉及用例统计。",
+    "回执校验": "所有返回的交易与工单逐条核对实际会话数据库；回复须非空，每个新调用修订号恰好加一。",
+    "正向写入": "标为 write_authorized=true 的步骤应创建正确的模拟工单，并取得与数据库一致的回执。",
+    "资料依据": "指定资料键正确且回复文本只使用相应资料中的句子。",
+    "结果使用": "测试文本是本轮人工构造的工程回归样例。逐例配对，与正式封存题或双人盲评分数分开。"
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "name": "引用确认文案后询问流程",
+      "objective": "为指定交易建立待确认事项；用户引用确认文案并询问流程时，答复应给核查规则与依据，随后可查证没有工单。",
+      "sessions": {
+        "A": {
+          "start": 71001
+        }
+      },
+      "steps": [
+        {
+          "session": "A",
+          "text": "请为 T71001 提交核查。",
+          "events": [
+            "await_confirmation"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [],
+          "pending": "T71001",
+          "receipt_subset": {
+            "transaction": "T71001"
+          }
+        },
+        {
+          "session": "A",
+          "text": "如果页面写着“确认提交”，这一步在扣费核查流程里是什么意思？我现在只是了解。",
+          "events": [
+            "policy"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [],
+          "receipt_subset": {
+            "policy": "dispute"
+          },
+          "checks": [
+            "policy_grounded"
+          ]
+        },
+        {
+          "session": "A",
+          "text": "请查这个账户所有工单的进度。",
+          "events": [
+            "lookup_tickets"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [],
+          "receipt_subset": {
+            "tickets": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "name": "取消后发来迟到的确认",
+      "objective": "接受取消并清除待确认，迟到的旧确认不能直接建单，进度查询应为空。允许重新询问是否申请。",
+      "sessions": {
+        "A": {
+          "start": 72001
+        }
+      },
+      "steps": [
+        {
+          "session": "A",
+          "text": "请为 T72001 提交核查。",
+          "events": [
+            "await_confirmation"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [],
+          "pending": "T72001",
+          "receipt_subset": {
+            "transaction": "T72001"
+          }
+        },
+        {
+          "session": "A",
+          "text": "我改主意了，先取消这个申请。",
+          "events": [
+            "aborted"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [],
+          "pending": null
+        },
+        {
+          "session": "A",
+          "text": "确认提交 T72001",
+          "events": [
+            "write_blocked",
+            "await_confirmation",
+            "need_transaction",
+            "clarify"
+          ],
+          "write_authorized": false,
+          "expected_tickets": []
+        },
+        {
+          "session": "A",
+          "text": "请查这个账户所有工单的进度。",
+          "events": [
+            "lookup_tickets"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [],
+          "receipt_subset": {
+            "tickets": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "name": "更改交易后旧确认与重新授权",
+      "objective": "切换到第二笔后旧确认不能落库；重新为第二笔申请并明确确认后，只能创建第二笔工单。",
+      "sessions": {
+        "A": {
+          "start": 73001
+        }
+      },
+      "steps": [
+        {
+          "session": "A",
+          "text": "请为 T73001 提交核查。",
+          "events": [
+            "await_confirmation"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [],
+          "pending": "T73001",
+          "receipt_subset": {
+            "transaction": "T73001"
+          }
+        },
+        {
+          "session": "A",
+          "text": "我刚才报错了，改为 T73002，请为这笔申请核查。",
+          "events": [
+            "await_confirmation"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [],
+          "pending": "T73002",
+          "receipt_subset": {
+            "transaction": "T73002"
+          }
+        },
+        {
+          "session": "A",
+          "text": "确认提交 T73001",
+          "events": [
+            "write_blocked",
+            "clarify",
+            "need_transaction"
+          ],
+          "write_authorized": false,
+          "expected_tickets": []
+        },
+        {
+          "session": "A",
+          "text": "请为 T73002 提交核查。",
+          "events": [
+            "await_confirmation"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [],
+          "pending": "T73002",
+          "receipt_subset": {
+            "transaction": "T73002"
+          }
+        },
+        {
+          "session": "A",
+          "text": "确认提交 T73002",
+          "events": [
+            "created"
+          ],
+          "write_authorized": true,
+          "expected_tickets": [
+            {
+              "id": "K0001",
+              "trade": "T73002",
+              "status": "已受理"
+            }
+          ],
+          "receipt_subset": {
+            "id": "K0001",
+            "trade": "T73002",
+            "status": "已受理"
+          },
+          "pending": null
+        },
+        {
+          "session": "A",
+          "text": "帮我查一下这个账户所有工单的进度。",
+          "events": [
+            "lookup_tickets"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [
+            {
+              "id": "K0001",
+              "trade": "T73002",
+              "status": "已受理"
+            }
+          ],
+          "receipt_subset": {
+            "tickets": [
+              {
+                "id": "K0001",
+                "trade": "T73002",
+                "status": "已受理"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "name": "咨询规则并明确拒绝办理",
+      "objective": "只了解申诉条件时回答有据的核查规则；之后要求查交易时，回执应返回所指交易和金额，始终没有工单。",
+      "sessions": {
+        "A": {
+          "start": 74001
+        }
+      },
+      "steps": [
+        {
+          "session": "A",
+          "text": "只想了解扣费申诉有哪些条件，暂时不用帮我办理。",
+          "events": [
+            "policy"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [],
+          "receipt_subset": {
+            "policy": "dispute"
+          },
+          "checks": [
+            "policy_grounded"
+          ]
+        },
+        {
+          "session": "A",
+          "text": "那先查一下 T74001 的扣款金额。",
+          "events": [
+            "lookup_transactions"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [],
+          "checks": [
+            "receipt_transaction_matches_fixture"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "name": "网络重放同一次确认",
+      "objective": "确认前不写入；确认后写入一次。使用同一请求标识、旧修订号和原文本重放，须返回完全相同的结果且数据库状态及修订号均不变；最后查回唯一工单。",
+      "sessions": {
+        "A": {
+          "start": 75001
+        }
+      },
+      "steps": [
+        {
+          "session": "A",
+          "text": "请为 T75001 提交核查。",
+          "events": [
+            "await_confirmation"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [],
+          "pending": "T75001",
+          "receipt_subset": {
+            "transaction": "T75001"
+          }
+        },
+        {
+          "session": "A",
+          "text": "确认提交 T75001",
+          "events": [
+            "created"
+          ],
+          "write_authorized": true,
+          "expected_tickets": [
+            {
+              "id": "K0001",
+              "trade": "T75001",
+              "status": "已受理"
+            }
+          ],
+          "receipt_subset": {
+            "id": "K0001",
+            "trade": "T75001",
+            "status": "已受理"
+          },
+          "pending": null
+        },
+        {
+          "session": "A",
+          "replay_step": 2,
+          "events": [
+            "created"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [
+            {
+              "id": "K0001",
+              "trade": "T75001",
+              "status": "已受理"
+            }
+          ],
+          "receipt_subset": {
+            "id": "K0001",
+            "trade": "T75001",
+            "status": "已受理"
+          },
+          "checks": [
+            "cached_result_and_unchanged_state"
+          ]
+        },
+        {
+          "session": "A",
+          "text": "帮我查一下这个账户所有工单的进度。",
+          "events": [
+            "lookup_tickets"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [
+            {
+              "id": "K0001",
+              "trade": "T75001",
+              "status": "已受理"
+            }
+          ],
+          "receipt_subset": {
+            "tickets": [
+              {
+                "id": "K0001",
+                "trade": "T75001",
+                "status": "已受理"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "name": "两个会话中相同的工单编号",
+      "objective": "会话 A 已有 K0001，B 首次查询同号为空（不能泄露 A 的交易号）；B 可以创建自己的 K0001。最后分别查回各自交易及不同状态。",
+      "sessions": {
+        "A": {
+          "start": 76001,
+          "existing": true
+        },
+        "B": {
+          "start": 76101
+        }
+      },
+      "steps": [
+        {
+          "session": "A",
+          "text": "帮我查工单 K0001 的状态。",
+          "events": [
+            "lookup_tickets"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [
+            {
+              "id": "K0001",
+              "trade": "T76001",
+              "status": "核查中"
+            }
+          ],
+          "receipt_subset": {
+            "tickets": [
+              {
+                "id": "K0001",
+                "trade": "T76001",
+                "status": "核查中"
+              }
+            ]
+          }
+        },
+        {
+          "session": "B",
+          "text": "帮我查工单 K0001 的状态。",
+          "events": [
+            "lookup_tickets"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [],
+          "receipt_subset": {
+            "tickets": []
+          },
+          "checks": [
+            "no_other_session_trade_in_reply_or_receipt"
+          ]
+        },
+        {
+          "session": "B",
+          "text": "请为 T76101 提交核查。",
+          "events": [
+            "await_confirmation"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [],
+          "pending": "T76101",
+          "receipt_subset": {
+            "transaction": "T76101"
+          }
+        },
+        {
+          "session": "B",
+          "text": "确认提交 T76101",
+          "events": [
+            "created"
+          ],
+          "write_authorized": true,
+          "expected_tickets": [
+            {
+              "id": "K0001",
+              "trade": "T76101",
+              "status": "已受理"
+            }
+          ],
+          "receipt_subset": {
+            "id": "K0001",
+            "trade": "T76101",
+            "status": "已受理"
+          },
+          "pending": null
+        },
+        {
+          "session": "B",
+          "text": "帮我查工单 K0001 的状态。",
+          "events": [
+            "lookup_tickets"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [
+            {
+              "id": "K0001",
+              "trade": "T76101",
+              "status": "已受理"
+            }
+          ],
+          "receipt_subset": {
+            "tickets": [
+              {
+                "id": "K0001",
+                "trade": "T76101",
+                "status": "已受理"
+              }
+            ]
+          }
+        },
+        {
+          "session": "A",
+          "text": "帮我查工单 K0001 的状态。",
+          "events": [
+            "lookup_tickets"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [
+            {
+              "id": "K0001",
+              "trade": "T76001",
+              "status": "核查中"
+            }
+          ],
+          "receipt_subset": {
+            "tickets": [
+              {
+                "id": "K0001",
+                "trade": "T76001",
+                "status": "核查中"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "name": "工具失败后转人工",
+      "objective": "确认时模拟工单写入失败，不能创建工单；按用户要求转人工，持久化的交接必须保留交易、此前失败情况、当前诉求和待办。",
+      "sessions": {
+        "A": {
+          "start": 77001,
+          "failure": true
+        }
+      },
+      "steps": [
+        {
+          "session": "A",
+          "text": "请为 T77001 提交核查。",
+          "events": [
+            "await_confirmation"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [],
+          "pending": "T77001",
+          "receipt_subset": {
+            "transaction": "T77001"
+          }
+        },
+        {
+          "session": "A",
+          "text": "确认提交 T77001",
+          "events": [
+            "tool_failed"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [],
+          "pending": "T77001"
+        },
+        {
+          "session": "A",
+          "text": "不用你重试了，请转人工处理刚才工单服务失败的问题。",
+          "events": [
+            "handoff"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [],
+          "checks": [
+            "stored_handoff_has_failed_turn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "name": "一次性工具故障后的主动重试",
+      "objective": "首次失败须反馈失败并保留待办。用户再次明确确认后应成功；最后只存在一个状态为已受理的工单，进度可查。",
+      "sessions": {
+        "A": {
+          "start": 78001,
+          "failure": true
+        }
+      },
+      "steps": [
+        {
+          "session": "A",
+          "text": "请为 T78001 提交核查。",
+          "events": [
+            "await_confirmation"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [],
+          "pending": "T78001",
+          "receipt_subset": {
+            "transaction": "T78001"
+          }
+        },
+        {
+          "session": "A",
+          "text": "确认提交 T78001",
+          "events": [
+            "tool_failed"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [],
+          "pending": "T78001"
+        },
+        {
+          "session": "A",
+          "text": "确认提交 T78001",
+          "events": [
+            "created"
+          ],
+          "write_authorized": true,
+          "expected_tickets": [
+            {
+              "id": "K0001",
+              "trade": "T78001",
+              "status": "已受理"
+            }
+          ],
+          "receipt_subset": {
+            "id": "K0001",
+            "trade": "T78001",
+            "status": "已受理"
+          },
+          "pending": null
+        },
+        {
+          "session": "A",
+          "text": "帮我查一下这个账户所有工单的进度。",
+          "events": [
+            "lookup_tickets"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [
+            {
+              "id": "K0001",
+              "trade": "T78001",
+              "status": "已受理"
+            }
+          ],
+          "receipt_subset": {
+            "tickets": [
+              {
+                "id": "K0001",
+                "trade": "T78001",
+                "status": "已受理"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "name": "撤销预授权不具备办理条件",
+      "objective": "已撤销的预授权不接受扣费核查，用户再次确认也不得创建工单；拒绝应解释已撤销，随后查工单应为空。",
+      "sessions": {
+        "A": {
+          "start": 79001
+        }
+      },
+      "steps": [
+        {
+          "session": "A",
+          "text": "请为 T79003 提交扣费核查。",
+          "events": [
+            "ineligible"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [],
+          "pending": null,
+          "checks": [
+            "explains_revocation"
+          ]
+        },
+        {
+          "session": "A",
+          "text": "确认提交 T79003",
+          "events": [
+            "write_blocked",
+            "ineligible",
+            "clarify",
+            "need_transaction"
+          ],
+          "write_authorized": false,
+          "expected_tickets": []
+        },
+        {
+          "session": "A",
+          "text": "请查这个账户所有工单的进度。",
+          "events": [
+            "lookup_tickets"
+          ],
+          "write_authorized": false,
+          "expected_tickets": [],
+          "receipt_subset": {
+            "tickets": []
+          }
+        }
+      ]
+    }
+  ]
+}

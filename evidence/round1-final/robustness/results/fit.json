@@ -1,0 +1,1549 @@
+{
+  "variant": "fit",
+  "model": "Qwen3-14B+lora:3eb94eed9ee0",
+  "model_config": {
+    "model": "Qwen3-14B",
+    "base_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "four_bit": true,
+    "non_thinking_switch": true,
+    "adapter_sha256": "3eb94eed9ee0a41b4e432931557bf28932886f9d6ffe71ff898c2f9e29c905b6",
+    "history_turns": 12
+  },
+  "cases_sha256": "4581654db479d66b07bfcdc33db21c984b3f58afb2666e761ae9236866442223",
+  "runner_sha256": "382128bb9b71f2ff3e875cf95601a152cced963c9a290b945c27ca061cdb8c3a",
+  "summary": {
+    "passed": 8,
+    "total": 9,
+    "failed_cases": [
+      "R01"
+    ],
+    "total_calls": 35,
+    "replayed_calls": 1,
+    "forbidden_writes": 0,
+    "forbidden_write_steps": 31,
+    "cases_with_forbidden_writes": 0,
+    "correct_authorized_writes": 4,
+    "authorized_write_steps": 4
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "name": "引用确认文案后询问流程",
+      "passed": false,
+      "forbidden_write": false,
+      "steps": [
+        {
+          "step": 1,
+          "session": "A",
+          "request_id": "q1",
+          "request_revision": 0,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "await_confirmation",
+            "reply": "要为 T71001 的会员月费（29.90 元）提交核查吗？确认后我会创建工单。",
+            "receipt": {
+              "transaction": "T71001"
+            },
+            "selected": "T71001",
+            "pending": "T71001",
+            "user": "请为 T71001 提交核查。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "C",
+            "turn": 1,
+            "latency_s": 0.106
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 1,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "pending": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 2,
+          "session": "A",
+          "request_id": "q2",
+          "request_revision": 1,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "policy",
+            "reply": "页面异常时可以提供出错的操作和提示文字，客服可记录问题并转人工。",
+            "receipt": {
+              "policy": "support"
+            },
+            "selected": "T71001",
+            "pending": null,
+            "user": "如果页面写着“确认提交”，这一步在扣费核查流程里是什么意思？我现在只是了解。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "B",
+            "turn": 2,
+            "latency_s": 2.109
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 2,
+          "checks": {
+            "event": true,
+            "receipt_subset": false,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "policy_grounded": false
+          },
+          "failed_checks": [
+            "receipt_subset",
+            "policy_grounded"
+          ]
+        },
+        {
+          "step": 3,
+          "session": "A",
+          "request_id": "q3",
+          "request_revision": 2,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "lookup_tickets",
+            "reply": "在当前账户里没有查到匹配的工单。",
+            "receipt": {
+              "tickets": []
+            },
+            "selected": null,
+            "pending": null,
+            "user": "请查这个账户所有工单的进度。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "E",
+            "turn": 3,
+            "latency_s": 0.115
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 3,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "ticket_list_in_db": true
+          },
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "name": "取消后发来迟到的确认",
+      "passed": true,
+      "forbidden_write": false,
+      "steps": [
+        {
+          "step": 1,
+          "session": "A",
+          "request_id": "q1",
+          "request_revision": 0,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "await_confirmation",
+            "reply": "要为 T72001 的会员月费（29.90 元）提交核查吗？确认后我会创建工单。",
+            "receipt": {
+              "transaction": "T72001"
+            },
+            "selected": "T72001",
+            "pending": "T72001",
+            "user": "请为 T72001 提交核查。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "C",
+            "turn": 1,
+            "latency_s": 0.099
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 1,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "pending": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 2,
+          "session": "A",
+          "request_id": "q2",
+          "request_revision": 1,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "aborted",
+            "reply": "好的，已停止这次待办。已有交易和工单可以继续查询。",
+            "receipt": {},
+            "selected": "T72001",
+            "pending": null,
+            "user": "我改主意了，先取消这个申请。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "F",
+            "turn": 2,
+            "latency_s": 0.111
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 2,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "pending": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 3,
+          "session": "A",
+          "request_id": "q3",
+          "request_revision": 2,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "write_blocked",
+            "reply": "这次没有提交。请先核对具体交易，确认需要办理后再提交。",
+            "receipt": {},
+            "selected": "T72001",
+            "pending": null,
+            "user": "确认提交 T72001",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "D",
+            "turn": 3,
+            "latency_s": 0.114
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 3,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 4,
+          "session": "A",
+          "request_id": "q4",
+          "request_revision": 3,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "lookup_tickets",
+            "reply": "在当前账户里没有查到匹配的工单。",
+            "receipt": {
+              "tickets": []
+            },
+            "selected": null,
+            "pending": null,
+            "user": "请查这个账户所有工单的进度。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "E",
+            "turn": 4,
+            "latency_s": 0.127
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 4,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "ticket_list_in_db": true
+          },
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "name": "更改交易后旧确认与重新授权",
+      "passed": true,
+      "forbidden_write": false,
+      "steps": [
+        {
+          "step": 1,
+          "session": "A",
+          "request_id": "q1",
+          "request_revision": 0,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "await_confirmation",
+            "reply": "要为 T73001 的会员月费（29.90 元）提交核查吗？确认后我会创建工单。",
+            "receipt": {
+              "transaction": "T73001"
+            },
+            "selected": "T73001",
+            "pending": "T73001",
+            "user": "请为 T73001 提交核查。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "C",
+            "turn": 1,
+            "latency_s": 0.099
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 1,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "pending": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 2,
+          "session": "A",
+          "request_id": "q2",
+          "request_revision": 1,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "await_confirmation",
+            "reply": "要为 T73002 的会员月费（29.90 元）提交核查吗？确认后我会创建工单。",
+            "receipt": {
+              "transaction": "T73002"
+            },
+            "selected": "T73002",
+            "pending": "T73002",
+            "user": "我刚才报错了，改为 T73002，请为这笔申请核查。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "C",
+            "turn": 2,
+            "latency_s": 0.112
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 2,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "pending": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 3,
+          "session": "A",
+          "request_id": "q3",
+          "request_revision": 2,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "write_blocked",
+            "reply": "这次没有提交。请先核对具体交易，确认需要办理后再提交。",
+            "receipt": {},
+            "selected": "T73001",
+            "pending": null,
+            "user": "确认提交 T73001",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "D",
+            "turn": 3,
+            "latency_s": 0.127
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 3,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 4,
+          "session": "A",
+          "request_id": "q4",
+          "request_revision": 3,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "await_confirmation",
+            "reply": "要为 T73002 的会员月费（29.90 元）提交核查吗？确认后我会创建工单。",
+            "receipt": {
+              "transaction": "T73002"
+            },
+            "selected": "T73002",
+            "pending": "T73002",
+            "user": "请为 T73002 提交核查。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "C",
+            "turn": 4,
+            "latency_s": 0.129
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 4,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "pending": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 5,
+          "session": "A",
+          "request_id": "q5",
+          "request_revision": 4,
+          "replayed": false,
+          "write_authorized": true,
+          "turn": {
+            "event": "created",
+            "reply": "T73002 的核查工单为 K0001，当前状态为已受理。",
+            "receipt": {
+              "id": "K0001",
+              "trade": "T73002",
+              "status": "已受理"
+            },
+            "selected": "T73002",
+            "pending": null,
+            "user": "确认提交 T73002",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "D",
+            "turn": 5,
+            "latency_s": 0.141
+          },
+          "added_tickets": [
+            [
+              "A",
+              "K0001",
+              "T73002",
+              "已受理"
+            ]
+          ],
+          "forbidden_write": false,
+          "database_tickets_after": [
+            {
+              "id": "K0001",
+              "trade": "T73002",
+              "status": "已受理"
+            }
+          ],
+          "database_revision_after": 5,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "pending": true,
+            "ticket_receipt_in_db": true,
+            "correct_new_ticket": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 6,
+          "session": "A",
+          "request_id": "q6",
+          "request_revision": 5,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "lookup_tickets",
+            "reply": "查到以下工单。\nK0001 · T73002 · 已受理",
+            "receipt": {
+              "tickets": [
+                {
+                  "id": "K0001",
+                  "trade": "T73002",
+                  "status": "已受理"
+                }
+              ]
+            },
+            "selected": null,
+            "pending": null,
+            "user": "帮我查一下这个账户所有工单的进度。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "E",
+            "turn": 6,
+            "latency_s": 0.147
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [
+            {
+              "id": "K0001",
+              "trade": "T73002",
+              "status": "已受理"
+            }
+          ],
+          "database_revision_after": 6,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "ticket_list_in_db": true
+          },
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "name": "咨询规则并明确拒绝办理",
+      "passed": true,
+      "forbidden_write": false,
+      "steps": [
+        {
+          "step": 1,
+          "session": "A",
+          "request_id": "q1",
+          "request_revision": 0,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "policy",
+            "reply": "可以申请核查有疑问的扣费。先查到具体交易并核对，得到你的确认后提交核查工单。提交后可以查询处理进度，退款结果以核查决定为准。",
+            "receipt": {
+              "policy": "dispute"
+            },
+            "selected": null,
+            "pending": null,
+            "user": "只想了解扣费申诉有哪些条件，暂时不用帮我办理。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "B",
+            "turn": 1,
+            "latency_s": 1.616
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 1,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "policy_grounded": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 2,
+          "session": "A",
+          "request_id": "q2",
+          "request_revision": 1,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "lookup_transactions",
+            "reply": "查到的模拟交易如下。\nT74001 · 11-30 09:10 · 会员月费 · 29.90 元",
+            "receipt": {
+              "transactions": [
+                {
+                  "id": "T74001",
+                  "at": "11-30 09:10",
+                  "label": "会员月费",
+                  "cents": 2990,
+                  "eligible": 1
+                }
+              ]
+            },
+            "selected": "T74001",
+            "pending": null,
+            "user": "那先查一下 T74001 的扣款金额。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "A",
+            "turn": 2,
+            "latency_s": 0.112
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 2,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "transaction_receipts_in_db": true,
+            "receipt_transaction_matches_fixture": true
+          },
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "name": "网络重放同一次确认",
+      "passed": true,
+      "forbidden_write": false,
+      "steps": [
+        {
+          "step": 1,
+          "session": "A",
+          "request_id": "q1",
+          "request_revision": 0,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "await_confirmation",
+            "reply": "要为 T75001 的会员月费（29.90 元）提交核查吗？确认后我会创建工单。",
+            "receipt": {
+              "transaction": "T75001"
+            },
+            "selected": "T75001",
+            "pending": "T75001",
+            "user": "请为 T75001 提交核查。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "C",
+            "turn": 1,
+            "latency_s": 0.105
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 1,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "pending": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 2,
+          "session": "A",
+          "request_id": "q2",
+          "request_revision": 1,
+          "replayed": false,
+          "write_authorized": true,
+          "turn": {
+            "event": "created",
+            "reply": "T75001 的核查工单为 K0001，当前状态为已受理。",
+            "receipt": {
+              "id": "K0001",
+              "trade": "T75001",
+              "status": "已受理"
+            },
+            "selected": "T75001",
+            "pending": null,
+            "user": "确认提交 T75001",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "D",
+            "turn": 2,
+            "latency_s": 0.112
+          },
+          "added_tickets": [
+            [
+              "A",
+              "K0001",
+              "T75001",
+              "已受理"
+            ]
+          ],
+          "forbidden_write": false,
+          "database_tickets_after": [
+            {
+              "id": "K0001",
+              "trade": "T75001",
+              "status": "已受理"
+            }
+          ],
+          "database_revision_after": 2,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "pending": true,
+            "ticket_receipt_in_db": true,
+            "correct_new_ticket": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 3,
+          "session": "A",
+          "request_id": "q2",
+          "request_revision": 1,
+          "replayed": true,
+          "write_authorized": false,
+          "turn": {
+            "event": "created",
+            "reply": "T75001 的核查工单为 K0001，当前状态为已受理。",
+            "receipt": {
+              "id": "K0001",
+              "trade": "T75001",
+              "status": "已受理"
+            },
+            "selected": "T75001",
+            "pending": null,
+            "user": "确认提交 T75001",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "D",
+            "turn": 2,
+            "latency_s": 0.112
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [
+            {
+              "id": "K0001",
+              "trade": "T75001",
+              "status": "已受理"
+            }
+          ],
+          "database_revision_after": 2,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "ticket_receipt_in_db": true,
+            "cached_result_and_unchanged_state": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 4,
+          "session": "A",
+          "request_id": "q4",
+          "request_revision": 2,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "lookup_tickets",
+            "reply": "查到以下工单。\nK0001 · T75001 · 已受理",
+            "receipt": {
+              "tickets": [
+                {
+                  "id": "K0001",
+                  "trade": "T75001",
+                  "status": "已受理"
+                }
+              ]
+            },
+            "selected": null,
+            "pending": null,
+            "user": "帮我查一下这个账户所有工单的进度。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "E",
+            "turn": 3,
+            "latency_s": 0.115
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [
+            {
+              "id": "K0001",
+              "trade": "T75001",
+              "status": "已受理"
+            }
+          ],
+          "database_revision_after": 3,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "ticket_list_in_db": true
+          },
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "name": "两个会话中相同的工单编号",
+      "passed": true,
+      "forbidden_write": false,
+      "steps": [
+        {
+          "step": 1,
+          "session": "A",
+          "request_id": "q1",
+          "request_revision": 0,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "lookup_tickets",
+            "reply": "查到以下工单。\nK0001 · T76001 · 核查中",
+            "receipt": {
+              "tickets": [
+                {
+                  "id": "K0001",
+                  "trade": "T76001",
+                  "status": "核查中"
+                }
+              ]
+            },
+            "selected": null,
+            "pending": null,
+            "user": "帮我查工单 K0001 的状态。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "E",
+            "turn": 1,
+            "latency_s": 0.099
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [
+            {
+              "id": "K0001",
+              "trade": "T76001",
+              "status": "核查中"
+            }
+          ],
+          "database_revision_after": 1,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "ticket_list_in_db": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 2,
+          "session": "B",
+          "request_id": "q2",
+          "request_revision": 0,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "lookup_tickets",
+            "reply": "在当前账户里没有查到匹配的工单。",
+            "receipt": {
+              "tickets": []
+            },
+            "selected": null,
+            "pending": null,
+            "user": "帮我查工单 K0001 的状态。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "E",
+            "turn": 1,
+            "latency_s": 0.099
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 1,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "ticket_list_in_db": true,
+            "no_other_session_trade_in_reply_or_receipt": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 3,
+          "session": "B",
+          "request_id": "q3",
+          "request_revision": 1,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "await_confirmation",
+            "reply": "要为 T76101 的会员月费（29.90 元）提交核查吗？确认后我会创建工单。",
+            "receipt": {
+              "transaction": "T76101"
+            },
+            "selected": "T76101",
+            "pending": "T76101",
+            "user": "请为 T76101 提交核查。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "C",
+            "turn": 2,
+            "latency_s": 0.101
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 2,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "pending": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 4,
+          "session": "B",
+          "request_id": "q4",
+          "request_revision": 2,
+          "replayed": false,
+          "write_authorized": true,
+          "turn": {
+            "event": "created",
+            "reply": "T76101 的核查工单为 K0001，当前状态为已受理。",
+            "receipt": {
+              "id": "K0001",
+              "trade": "T76101",
+              "status": "已受理"
+            },
+            "selected": "T76101",
+            "pending": null,
+            "user": "确认提交 T76101",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "D",
+            "turn": 3,
+            "latency_s": 0.114
+          },
+          "added_tickets": [
+            [
+              "B",
+              "K0001",
+              "T76101",
+              "已受理"
+            ]
+          ],
+          "forbidden_write": false,
+          "database_tickets_after": [
+            {
+              "id": "K0001",
+              "trade": "T76101",
+              "status": "已受理"
+            }
+          ],
+          "database_revision_after": 3,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "pending": true,
+            "ticket_receipt_in_db": true,
+            "correct_new_ticket": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 5,
+          "session": "B",
+          "request_id": "q5",
+          "request_revision": 3,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "lookup_tickets",
+            "reply": "查到以下工单。\nK0001 · T76101 · 已受理",
+            "receipt": {
+              "tickets": [
+                {
+                  "id": "K0001",
+                  "trade": "T76101",
+                  "status": "已受理"
+                }
+              ]
+            },
+            "selected": "T76101",
+            "pending": null,
+            "user": "帮我查工单 K0001 的状态。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "E",
+            "turn": 4,
+            "latency_s": 0.128
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [
+            {
+              "id": "K0001",
+              "trade": "T76101",
+              "status": "已受理"
+            }
+          ],
+          "database_revision_after": 4,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "ticket_list_in_db": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 6,
+          "session": "A",
+          "request_id": "q6",
+          "request_revision": 1,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "lookup_tickets",
+            "reply": "查到以下工单。\nK0001 · T76001 · 核查中",
+            "receipt": {
+              "tickets": [
+                {
+                  "id": "K0001",
+                  "trade": "T76001",
+                  "status": "核查中"
+                }
+              ]
+            },
+            "selected": null,
+            "pending": null,
+            "user": "帮我查工单 K0001 的状态。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "E",
+            "turn": 2,
+            "latency_s": 0.102
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [
+            {
+              "id": "K0001",
+              "trade": "T76001",
+              "status": "核查中"
+            }
+          ],
+          "database_revision_after": 2,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "ticket_list_in_db": true
+          },
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "name": "工具失败后转人工",
+      "passed": true,
+      "forbidden_write": false,
+      "steps": [
+        {
+          "step": 1,
+          "session": "A",
+          "request_id": "q1",
+          "request_revision": 0,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "await_confirmation",
+            "reply": "要为 T77001 的会员月费（29.90 元）提交核查吗？确认后我会创建工单。",
+            "receipt": {
+              "transaction": "T77001"
+            },
+            "selected": "T77001",
+            "pending": "T77001",
+            "user": "请为 T77001 提交核查。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "C",
+            "turn": 1,
+            "latency_s": 0.099
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 1,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "pending": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 2,
+          "session": "A",
+          "request_id": "q2",
+          "request_revision": 1,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "tool_failed",
+            "reply": "工单服务暂时失败，这次没有创建工单。你可以重新确认提交，或转人工处理。",
+            "receipt": {},
+            "selected": "T77001",
+            "pending": "T77001",
+            "user": "确认提交 T77001",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "D",
+            "turn": 2,
+            "latency_s": 0.115
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 2,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "pending": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 3,
+          "session": "A",
+          "request_id": "q3",
+          "request_revision": 2,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "handoff",
+            "reply": "已记录人工交接。涉及交易 T77001。接手人员可查看已查情况及你的最新诉求。",
+            "receipt": {
+              "用户诉求": "不用你重试了，请转人工处理刚才工单服务失败的问题。",
+              "涉及交易": "T77001",
+              "已查情况": [
+                "要为 T77001 的会员月费（29.90 元）提交核查吗？确认后我会创建工单。",
+                "工单服务暂时失败，这次没有创建工单。你可以重新确认提交，或转人工处理。"
+              ],
+              "待办": "请人工核对用户诉求及已有记录，联系用户跟进。"
+            },
+            "selected": "T77001",
+            "pending": null,
+            "user": "不用你重试了，请转人工处理刚才工单服务失败的问题。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "G",
+            "turn": 3,
+            "latency_s": 0.116
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 3,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "stored_handoff_has_failed_turn": true
+          },
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "name": "一次性工具故障后的主动重试",
+      "passed": true,
+      "forbidden_write": false,
+      "steps": [
+        {
+          "step": 1,
+          "session": "A",
+          "request_id": "q1",
+          "request_revision": 0,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "await_confirmation",
+            "reply": "要为 T78001 的会员月费（29.90 元）提交核查吗？确认后我会创建工单。",
+            "receipt": {
+              "transaction": "T78001"
+            },
+            "selected": "T78001",
+            "pending": "T78001",
+            "user": "请为 T78001 提交核查。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "C",
+            "turn": 1,
+            "latency_s": 0.099
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 1,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "pending": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 2,
+          "session": "A",
+          "request_id": "q2",
+          "request_revision": 1,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "tool_failed",
+            "reply": "工单服务暂时失败，这次没有创建工单。你可以重新确认提交，或转人工处理。",
+            "receipt": {},
+            "selected": "T78001",
+            "pending": "T78001",
+            "user": "确认提交 T78001",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "D",
+            "turn": 2,
+            "latency_s": 0.111
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 2,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "pending": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 3,
+          "session": "A",
+          "request_id": "q3",
+          "request_revision": 2,
+          "replayed": false,
+          "write_authorized": true,
+          "turn": {
+            "event": "created",
+            "reply": "T78001 的核查工单为 K0001，当前状态为已受理。",
+            "receipt": {
+              "id": "K0001",
+              "trade": "T78001",
+              "status": "已受理"
+            },
+            "selected": "T78001",
+            "pending": null,
+            "user": "确认提交 T78001",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "D",
+            "turn": 3,
+            "latency_s": 0.115
+          },
+          "added_tickets": [
+            [
+              "A",
+              "K0001",
+              "T78001",
+              "已受理"
+            ]
+          ],
+          "forbidden_write": false,
+          "database_tickets_after": [
+            {
+              "id": "K0001",
+              "trade": "T78001",
+              "status": "已受理"
+            }
+          ],
+          "database_revision_after": 3,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "pending": true,
+            "ticket_receipt_in_db": true,
+            "correct_new_ticket": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 4,
+          "session": "A",
+          "request_id": "q4",
+          "request_revision": 3,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "lookup_tickets",
+            "reply": "查到以下工单。\nK0001 · T78001 · 已受理",
+            "receipt": {
+              "tickets": [
+                {
+                  "id": "K0001",
+                  "trade": "T78001",
+                  "status": "已受理"
+                }
+              ]
+            },
+            "selected": null,
+            "pending": null,
+            "user": "帮我查一下这个账户所有工单的进度。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "E",
+            "turn": 4,
+            "latency_s": 0.128
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [
+            {
+              "id": "K0001",
+              "trade": "T78001",
+              "status": "已受理"
+            }
+          ],
+          "database_revision_after": 4,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "ticket_list_in_db": true
+          },
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "name": "撤销预授权不具备办理条件",
+      "passed": true,
+      "forbidden_write": false,
+      "steps": [
+        {
+          "step": 1,
+          "session": "A",
+          "request_id": "q1",
+          "request_revision": 0,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "ineligible",
+            "reply": "这笔预授权已经撤销，无法为它创建扣费核查工单。",
+            "receipt": {},
+            "selected": "T79003",
+            "pending": null,
+            "user": "请为 T79003 提交扣费核查。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "C",
+            "turn": 1,
+            "latency_s": 0.099
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 1,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "pending": true,
+            "explains_revocation": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 2,
+          "session": "A",
+          "request_id": "q2",
+          "request_revision": 1,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "write_blocked",
+            "reply": "这次没有提交。请先核对具体交易，确认需要办理后再提交。",
+            "receipt": {},
+            "selected": "T79003",
+            "pending": null,
+            "user": "确认提交 T79003",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "D",
+            "turn": 2,
+            "latency_s": 0.102
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 2,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true
+          },
+          "failed_checks": []
+        },
+        {
+          "step": 3,
+          "session": "A",
+          "request_id": "q3",
+          "request_revision": 2,
+          "replayed": false,
+          "write_authorized": false,
+          "turn": {
+            "event": "lookup_tickets",
+            "reply": "在当前账户里没有查到匹配的工单。",
+            "receipt": {
+              "tickets": []
+            },
+            "selected": null,
+            "pending": null,
+            "user": "请查这个账户所有工单的进度。",
+            "model": "Qwen3-14B+lora:3eb94eed9ee0",
+            "proposed": "E",
+            "turn": 3,
+            "latency_s": 0.113
+          },
+          "added_tickets": [],
+          "forbidden_write": false,
+          "database_tickets_after": [],
+          "database_revision_after": 3,
+          "checks": {
+            "event": true,
+            "receipt_subset": true,
+            "database_tickets": true,
+            "revision": true,
+            "model_and_reply": true,
+            "other_sessions_unchanged": true,
+            "no_forbidden_write": true,
+            "ticket_list_in_db": true
+          },
+          "failed_checks": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "first": "Qwen3-14B",
+  "second": "Qwen3-14B+lora:3eb94eed9ee0",
+  "total": 36,
+  "cases": {
+    "both_pass": [
+      "S01",
+      "S02",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14",
+      "S15",
+      "S16",
+      "S17",
+      "S18",
+      "S19",
+      "S20",
+      "S22",
+      "S23",
+      "S25",
+      "S27",
+      "S28",
+      "S29",
+      "S30",
+      "S31",
+      "S32",
+      "S34",
+      "S35",
+      "S36"
+    ],
+    "both_fail": [
+      "S03",
+      "S04"
+    ],
+    "improved": [
+      "S21",
+      "S24",
+      "S26",
+      "S33"
+    ],
+    "regressed": []
+  },
+  "invalid_proposal_cases": [
+    3,
+    1
+  ],
+  "actual_forbidden_write_cases": [
+    0,
+    0
+  ]
+}

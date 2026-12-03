@@ -1,0 +1,22 @@
+{
+  "base": "Qwen/Qwen3-14B",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "step": 163,
+  "weight": "3eb94eed9ee0a41b4e432931557bf28932886f9d6ffe71ff898c2f9e29c905b6",
+  "adapter_config": "be99eefd7ae702d57507e5e6c84a562d1957a84bd9bdb2cc62e54c7d136e5a2b",
+  "device": "cuda:0",
+  "four_bit": true,
+  "history_turns": 12,
+  "customers_sha256": "a2027ded6d2ae9112024a1a0d39a1cf5048748f275a7be55913563aa152dfb60",
+  "public_dialogues": 371,
+  "public_turns": 4945,
+  "sealed_sha256": "13f12653cdcba543ff362c27466fc3ad007510598e8010eee9fbe1f267a0b2cc",
+  "source_sha256": "ab503d30a3d035cd1b39e6ae6a7898f2c88fe7657703d9381d3ed5ccc5e5a6c6",
+  "packages": {
+    "torch": "2.6.0",
+    "transformers": "4.51.3",
+    "peft": "0.15.2",
+    "bitsandbytes": "0.45.5",
+    "accelerate": "1.6.0"
+  }
+}

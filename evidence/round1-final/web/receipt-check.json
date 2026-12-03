@@ -1,0 +1,15 @@
+{
+  "model": "Qwen3-14B+lora:3eb94eed9ee0",
+  "events": [
+    "lookup_transactions",
+    "await_confirmation",
+    "created",
+    "lookup_tickets"
+  ],
+  "ticket": {
+    "id": "K0001",
+    "trade": "T1002",
+    "status": "已受理"
+  },
+  "turns": 4
+}
