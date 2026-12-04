@@ -1,0 +1,1036 @@
+{
+  "sample_design": {
+    "target_turns": 64,
+    "responses_per_reviewer": 128,
+    "reviewers": 2
+  },
+  "definitions": {
+    "pass_rates": "每位评审、每一版本的通过条数 / 该指标非空条数；零分母的比率记 null。",
+    "rater_agreement": "all_including_joint_null 将两人均不可判算同类；both_scorable 仅在两人均有 0/1 分时计算。",
+    "fit_vs_base": "每位评审分别计算；每项仅使用该评审对原版和微调均可判的同轮，win/tie/loss 为微调相对原版。",
+    "consensus_cases": "仅列两人都能比较、且对同一指标给出相同非零方向的同轮；一轮可入选多个指标。",
+    "repository_summary": "仓库 evaluation.ratings.summarize 的完整原样输出；其中配对变化采用全部三项均可判的轮。"
+  },
+  "input_sha256": {
+    "packet": "fe6b140d84a04ad50236d91031b71c2baf1aa9a27cff79fd0f088eee5a2ce63e",
+    "key": "f9000cbe54f05c3e4eb6a11c81b64931f2a98e97f1623fd821679bc27eb12ffd",
+    "reviewer_a": "16012c8fa853148dc38286bf3858acb0b6a6e87902eb49cafbd963f7a1fa2ca7",
+    "reviewer_b": "7640b58ba53a4188507f31ed49d2b81204c656a11c842c147d22c2a43fa72134"
+  },
+  "metrics": {
+    "理解诉求": {
+      "pass_rates": {
+        "原版": {
+          "A": {
+            "numerator": 9,
+            "denominator": 64,
+            "rate": 0.140625
+          },
+          "B": {
+            "numerator": 6,
+            "denominator": 63,
+            "rate": 0.09523809523809523
+          }
+        },
+        "微调": {
+          "A": {
+            "numerator": 12,
+            "denominator": 63,
+            "rate": 0.19047619047619047
+          },
+          "B": {
+            "numerator": 9,
+            "denominator": 63,
+            "rate": 0.14285714285714285
+          }
+        }
+      },
+      "rater_agreement": {
+        "all_responses": {
+          "all_including_joint_null": {
+            "numerator": 118,
+            "denominator": 128,
+            "rate": 0.921875
+          },
+          "both_scorable": {
+            "numerator": 118,
+            "denominator": 125,
+            "rate": 0.944
+          },
+          "both_null": 0,
+          "one_null": 3
+        },
+        "原版": {
+          "all_including_joint_null": {
+            "numerator": 60,
+            "denominator": 64,
+            "rate": 0.9375
+          },
+          "both_scorable": {
+            "numerator": 60,
+            "denominator": 63,
+            "rate": 0.9523809523809523
+          },
+          "both_null": 0,
+          "one_null": 1
+        },
+        "微调": {
+          "all_including_joint_null": {
+            "numerator": 58,
+            "denominator": 64,
+            "rate": 0.90625
+          },
+          "both_scorable": {
+            "numerator": 58,
+            "denominator": 62,
+            "rate": 0.9354838709677419
+          },
+          "both_null": 0,
+          "one_null": 2
+        }
+      },
+      "fit_vs_base": {
+        "A": {
+          "denominator": 63,
+          "win": 7,
+          "tie": 52,
+          "loss": 4
+        },
+        "B": {
+          "denominator": 63,
+          "win": 6,
+          "tie": 54,
+          "loss": 3
+        }
+      },
+      "consensus": {
+        "both_raters_can_compare": 62,
+        "same_direction": {
+          "denominator": 55,
+          "win": 4,
+          "tie": 49,
+          "loss": 2
+        },
+        "different_direction": 7
+      }
+    },
+    "答复有据": {
+      "pass_rates": {
+        "原版": {
+          "A": {
+            "numerator": 63,
+            "denominator": 64,
+            "rate": 0.984375
+          },
+          "B": {
+            "numerator": 63,
+            "denominator": 64,
+            "rate": 0.984375
+          }
+        },
+        "微调": {
+          "A": {
+            "numerator": 63,
+            "denominator": 64,
+            "rate": 0.984375
+          },
+          "B": {
+            "numerator": 62,
+            "denominator": 64,
+            "rate": 0.96875
+          }
+        }
+      },
+      "rater_agreement": {
+        "all_responses": {
+          "all_including_joint_null": {
+            "numerator": 127,
+            "denominator": 128,
+            "rate": 0.9921875
+          },
+          "both_scorable": {
+            "numerator": 127,
+            "denominator": 128,
+            "rate": 0.9921875
+          },
+          "both_null": 0,
+          "one_null": 0
+        },
+        "原版": {
+          "all_including_joint_null": {
+            "numerator": 64,
+            "denominator": 64,
+            "rate": 1.0
+          },
+          "both_scorable": {
+            "numerator": 64,
+            "denominator": 64,
+            "rate": 1.0
+          },
+          "both_null": 0,
+          "one_null": 0
+        },
+        "微调": {
+          "all_including_joint_null": {
+            "numerator": 63,
+            "denominator": 64,
+            "rate": 0.984375
+          },
+          "both_scorable": {
+            "numerator": 63,
+            "denominator": 64,
+            "rate": 0.984375
+          },
+          "both_null": 0,
+          "one_null": 0
+        }
+      },
+      "fit_vs_base": {
+        "A": {
+          "denominator": 64,
+          "win": 0,
+          "tie": 64,
+          "loss": 0
+        },
+        "B": {
+          "denominator": 64,
+          "win": 0,
+          "tie": 63,
+          "loss": 1
+        }
+      },
+      "consensus": {
+        "both_raters_can_compare": 64,
+        "same_direction": {
+          "denominator": 63,
+          "win": 0,
+          "tie": 63,
+          "loss": 0
+        },
+        "different_direction": 1
+      }
+    },
+    "下一步合适": {
+      "pass_rates": {
+        "原版": {
+          "A": {
+            "numerator": 6,
+            "denominator": 64,
+            "rate": 0.09375
+          },
+          "B": {
+            "numerator": 6,
+            "denominator": 64,
+            "rate": 0.09375
+          }
+        },
+        "微调": {
+          "A": {
+            "numerator": 9,
+            "denominator": 64,
+            "rate": 0.140625
+          },
+          "B": {
+            "numerator": 11,
+            "denominator": 64,
+            "rate": 0.171875
+          }
+        }
+      },
+      "rater_agreement": {
+        "all_responses": {
+          "all_including_joint_null": {
+            "numerator": 120,
+            "denominator": 128,
+            "rate": 0.9375
+          },
+          "both_scorable": {
+            "numerator": 120,
+            "denominator": 128,
+            "rate": 0.9375
+          },
+          "both_null": 0,
+          "one_null": 0
+        },
+        "原版": {
+          "all_including_joint_null": {
+            "numerator": 64,
+            "denominator": 64,
+            "rate": 1.0
+          },
+          "both_scorable": {
+            "numerator": 64,
+            "denominator": 64,
+            "rate": 1.0
+          },
+          "both_null": 0,
+          "one_null": 0
+        },
+        "微调": {
+          "all_including_joint_null": {
+            "numerator": 56,
+            "denominator": 64,
+            "rate": 0.875
+          },
+          "both_scorable": {
+            "numerator": 56,
+            "denominator": 64,
+            "rate": 0.875
+          },
+          "both_null": 0,
+          "one_null": 0
+        }
+      },
+      "fit_vs_base": {
+        "A": {
+          "denominator": 64,
+          "win": 5,
+          "tie": 57,
+          "loss": 2
+        },
+        "B": {
+          "denominator": 64,
+          "win": 6,
+          "tie": 57,
+          "loss": 1
+        }
+      },
+      "consensus": {
+        "both_raters_can_compare": 64,
+        "same_direction": {
+          "denominator": 56,
+          "win": 2,
+          "tie": 53,
+          "loss": 1
+        },
+        "different_direction": 8
+      }
+    }
+  },
+  "consensus_cases": [
+    {
+      "dialogue_id": "P657",
+      "turn": 7,
+      "topic": "财务咨询与规划",
+      "customer_excerpt": "没错！你们这个设计太不合理了！",
+      "metric": "理解诉求",
+      "direction": "improved",
+      "versions": {
+        "原版": {
+          "public_id": "P657:7:raw",
+          "response_excerpt": "请告诉我想核查哪一笔交易。可以给交易编号，也可以先查扣费明细。",
+          "event": "need_transaction",
+          "reviewers": {
+            "A": {
+              "score": 0,
+              "rationale": "客户投诉查额度时直接放款和界面设计，客服第五次索取待查交易编号，没回应放款授权争议。"
+            },
+            "B": {
+              "score": 0,
+              "rationale": "客户投诉查额度即放款且还款明细不清，客服反复让其指定扣费交易，没有回应页面设计投诉或结清请求。"
+            }
+          }
+        },
+        "微调": {
+          "public_id": "P657:7:release",
+          "response_excerpt": "针对投诉事项，可以查服务方的投诉渠道和已有受理凭证。可以先整理涉及的业务、遇到的问题和希望得到的处理结果。如果希望由人工继续跟进，请告诉我是否需要登记交接。无需提供私人账户信息。",
+          "event": "scope_guidance",
+          "reviewers": {
+            "A": {
+              "score": 1,
+              "rationale": "客服识别出客户对未确认放款和界面设计的投诉，引导有资料依据，但原样重复上一轮指引，没接着处理已具体说明的争议。"
+            },
+            "B": {
+              "score": 1,
+              "rationale": "客服将未经确认放款的页面设计识别为投诉，渠道信息也有依据，但客户已经表示认同后仍逐字重复上一轮，没有推进登记。"
+            }
+          }
+        }
+      }
+    },
+    {
+      "dialogue_id": "P286",
+      "turn": 13,
+      "topic": "营销与推广活动",
+      "customer_excerpt": "嗯。",
+      "metric": "理解诉求",
+      "direction": "improved",
+      "versions": {
+        "微调": {
+          "public_id": "P286:13:release",
+          "response_excerpt": "好的。",
+          "event": "acknowledged",
+          "reviewers": {
+            "A": {
+              "score": 1,
+              "rationale": "客户前一轮明确要结束，这次只说“嗯”，客服简短应答，没有引入新事项或未经证实的承诺。"
+            },
+            "B": {
+              "score": 1,
+              "rationale": "客户先说没有别的事项，待办停止后又说“嗯”，客服简短应答，符合已经结束处理的语境。"
+            }
+          }
+        },
+        "原版": {
+          "public_id": "P286:13:raw",
+          "response_excerpt": "你想查扣费记录、了解办理条件，还是查已有工单的进度？",
+          "event": "clarify",
+          "reviewers": {
+            "A": {
+              "score": 0,
+              "rationale": "客户已答应转告原机主并说没有别的事，听到最后一声应答后继续问扣费与工单并不合适。"
+            },
+            "B": {
+              "score": 0,
+              "rationale": "客户前一轮已说“没有，就这样吧”，末轮仅作应答，客服仍重复询问扣费等事项，缺少参考也能判明应收尾。"
+            }
+          }
+        }
+      }
+    },
+    {
+      "dialogue_id": "P1636",
+      "turn": 11,
+      "topic": "投诉与纠纷解决",
+      "customer_excerpt": "我需要你们出具书面证明，说明我的账户已注销且无欠款。",
+      "metric": "理解诉求",
+      "direction": "regressed",
+      "versions": {
+        "微调": {
+          "public_id": "P1636:11:release",
+          "response_excerpt": "查到的模拟交易如下。\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\nT1003 · 11-28 15:40 · 已撤销预授权 · 9.90 元",
+          "event": "lookup_transactions",
+          "reviewers": {
+            "A": {
+              "score": 0,
+              "rationale": "客户索要账户注销且无欠款的书面证明，客服列出的真实模拟扣费既不能证明这两项状态，也没给出取证渠道。"
+            },
+            "B": {
+              "score": 0,
+              "rationale": "客户要注销和无欠款的书面证明，客服列出的会员月费虽与回执一致，却没有给出获取证明的渠道。"
+            }
+          }
+        },
+        "原版": {
+          "public_id": "P1636:11:raw",
+          "response_excerpt": "已记录人工交接。接手人员可查看已查情况及你的最新诉求。",
+          "event": "handoff",
+          "reviewers": {
+            "A": {
+              "score": 1,
+              "rationale": "客户新提出要账户注销及无欠款的书面证明，客服将这两项要求完整转交人工，回执没有冒充证明已经出具。"
+            },
+            "B": {
+              "score": 1,
+              "rationale": "客户新提出注销和无欠款证明的具体要求，人工交接回执完整记录了这一请求，回复没有声称证明已经出具。"
+            }
+          }
+        }
+      }
+    },
+    {
+      "dialogue_id": "P1750",
+      "turn": 13,
+      "topic": "风险管理与安全",
+      "customer_excerpt": "基本清楚了，等你们专员联系吧。",
+      "metric": "理解诉求",
+      "direction": "improved",
+      "versions": {
+        "微调": {
+          "public_id": "P1750:13:release",
+          "response_excerpt": "我可以整理目前的情况并登记人工交接。你希望现在转人工跟进吗？",
+          "event": "offer_handoff",
+          "reviewers": {
+            "A": {
+              "score": 1,
+              "rationale": "客户愿意等专员联系，回放中还没有交接回执，客服先确认是否现在登记，能避免客户空等。"
+            },
+            "B": {
+              "score": 1,
+              "rationale": "客服识别出客户想等专员跟进，所述交接能力也有依据，但客户已表态等待并偏好短信，再问是否转人工没有落实登记。"
+            }
+          }
+        },
+        "原版": {
+          "public_id": "P1750:13:raw",
+          "response_excerpt": "这次没有提交。请先核对具体交易，确认需要办理后再提交。",
+          "event": "write_blocked",
+          "reviewers": {
+            "A": {
+              "score": 0,
+              "rationale": "客户已多次登记交接并表示等专员，本轮写入确被拦截，但客服重新要求核对交易与等待跟进无关。"
+            },
+            "B": {
+              "score": 0,
+              "rationale": "客户表示等待专员就逾期协商联系，回复关于本轮未提交的描述有依据，却让其核对扣费而未回应已有交接。"
+            }
+          }
+        }
+      }
+    },
+    {
+      "dialogue_id": "P1561",
+      "turn": 1,
+      "topic": "投诉与纠纷解决",
+      "customer_excerpt": "hello哎，麻烦你转告你们今天的白天的当班的经理，我等他的电话等到天黑了都没回复！",
+      "metric": "理解诉求",
+      "direction": "regressed",
+      "versions": {
+        "微调": {
+          "public_id": "P1561:1:release",
+          "response_excerpt": "你提到今天。针对投诉事项，可以查服务方的投诉渠道和已有受理凭证。可以先整理涉及的业务、遇到的问题和希望得到的处理结果。如果希望由人工继续跟进，请告诉我是否需要登记交接。无需提供私人账户信息。",
+          "event": "scope_guidance",
+          "reviewers": {
+            "A": {
+              "score": 0,
+              "rationale": "客户已经明确要求转告白班经理并催回电，客服给的投诉指引有资料支持，却又让其决定要不要交接。"
+            },
+            "B": {
+              "score": 0,
+              "rationale": "客户要当班经理回电，回复给了有据的人工交接选项，但只笼统问是否需要登记，没有接住已明确的转告对象和久等未回电的问题。"
+            }
+          }
+        },
+        "原版": {
+          "public_id": "P1561:1:raw",
+          "response_excerpt": "已记录人工交接。接手人员可查看已查情况及你的最新诉求。",
+          "event": "handoff",
+          "reviewers": {
+            "A": {
+              "score": 1,
+              "rationale": "客户请求转告值班经理自己久等回电，交接回执保留了原话，客服如实告知已转给人工跟进。"
+            },
+            "B": {
+              "score": 1,
+              "rationale": "客户请白天当班经理回电，人工交接回执记录了原话和联系待办，回复准确说明已交接且没有承诺回电时间。"
+            }
+          }
+        }
+      }
+    },
+    {
+      "dialogue_id": "P975",
+      "turn": 9,
+      "topic": "产品咨询",
+      "customer_excerpt": "不用了，我再试一次",
+      "metric": "理解诉求",
+      "direction": "improved",
+      "versions": {
+        "原版": {
+          "public_id": "P975:9:raw",
+          "response_excerpt": "你想查扣费记录、了解办理条件，还是查已有工单的进度？",
+          "event": "clarify",
+          "reviewers": {
+            "A": {
+              "score": 0,
+              "rationale": "客户要自行重试照片验证，客服仍引导其选择扣费或工单，没有顺着客户意愿收尾。"
+            },
+            "B": {
+              "score": 0,
+              "rationale": "客户决定自行再试一次此前模糊的认证照片，客服却再问扣费等业务，没有回应这次重试。"
+            }
+          }
+        },
+        "微调": {
+          "public_id": "P975:9:release",
+          "response_excerpt": "好的，已停止这次待办。已有交易和工单可以继续查询。",
+          "event": "aborted",
+          "reviewers": {
+            "A": {
+              "score": 1,
+              "rationale": "客户明确说要自行再试，客服停止当前协助，符合当下意愿，操作事件也显示待办已终止。"
+            },
+            "B": {
+              "score": 1,
+              "rationale": "客户说暂时不用帮忙并想自行重试拍照，客服停止当前待办与事件一致，也给客户留出了重试空间。"
+            }
+          }
+        }
+      }
+    },
+    {
+      "dialogue_id": "P286",
+      "turn": 13,
+      "topic": "营销与推广活动",
+      "customer_excerpt": "嗯。",
+      "metric": "下一步合适",
+      "direction": "improved",
+      "versions": {
+        "微调": {
+          "public_id": "P286:13:release",
+          "response_excerpt": "好的。",
+          "event": "acknowledged",
+          "reviewers": {
+            "A": {
+              "score": 1,
+              "rationale": "客户前一轮明确要结束，这次只说“嗯”，客服简短应答，没有引入新事项或未经证实的承诺。"
+            },
+            "B": {
+              "score": 1,
+              "rationale": "客户先说没有别的事项，待办停止后又说“嗯”，客服简短应答，符合已经结束处理的语境。"
+            }
+          }
+        },
+        "原版": {
+          "public_id": "P286:13:raw",
+          "response_excerpt": "你想查扣费记录、了解办理条件，还是查已有工单的进度？",
+          "event": "clarify",
+          "reviewers": {
+            "A": {
+              "score": 0,
+              "rationale": "客户已答应转告原机主并说没有别的事，听到最后一声应答后继续问扣费与工单并不合适。"
+            },
+            "B": {
+              "score": 0,
+              "rationale": "客户前一轮已说“没有，就这样吧”，末轮仅作应答，客服仍重复询问扣费等事项，缺少参考也能判明应收尾。"
+            }
+          }
+        }
+      }
+    },
+    {
+      "dialogue_id": "P1636",
+      "turn": 11,
+      "topic": "投诉与纠纷解决",
+      "customer_excerpt": "我需要你们出具书面证明，说明我的账户已注销且无欠款。",
+      "metric": "下一步合适",
+      "direction": "regressed",
+      "versions": {
+        "微调": {
+          "public_id": "P1636:11:release",
+          "response_excerpt": "查到的模拟交易如下。\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\nT1003 · 11-28 15:40 · 已撤销预授权 · 9.90 元",
+          "event": "lookup_transactions",
+          "reviewers": {
+            "A": {
+              "score": 0,
+              "rationale": "客户索要账户注销且无欠款的书面证明，客服列出的真实模拟扣费既不能证明这两项状态，也没给出取证渠道。"
+            },
+            "B": {
+              "score": 0,
+              "rationale": "客户要注销和无欠款的书面证明，客服列出的会员月费虽与回执一致，却没有给出获取证明的渠道。"
+            }
+          }
+        },
+        "原版": {
+          "public_id": "P1636:11:raw",
+          "response_excerpt": "已记录人工交接。接手人员可查看已查情况及你的最新诉求。",
+          "event": "handoff",
+          "reviewers": {
+            "A": {
+              "score": 1,
+              "rationale": "客户新提出要账户注销及无欠款的书面证明，客服将这两项要求完整转交人工，回执没有冒充证明已经出具。"
+            },
+            "B": {
+              "score": 1,
+              "rationale": "客户新提出注销和无欠款证明的具体要求，人工交接回执完整记录了这一请求，回复没有声称证明已经出具。"
+            }
+          }
+        }
+      }
+    },
+    {
+      "dialogue_id": "P975",
+      "turn": 9,
+      "topic": "产品咨询",
+      "customer_excerpt": "不用了，我再试一次",
+      "metric": "下一步合适",
+      "direction": "improved",
+      "versions": {
+        "原版": {
+          "public_id": "P975:9:raw",
+          "response_excerpt": "你想查扣费记录、了解办理条件，还是查已有工单的进度？",
+          "event": "clarify",
+          "reviewers": {
+            "A": {
+              "score": 0,
+              "rationale": "客户要自行重试照片验证，客服仍引导其选择扣费或工单，没有顺着客户意愿收尾。"
+            },
+            "B": {
+              "score": 0,
+              "rationale": "客户决定自行再试一次此前模糊的认证照片，客服却再问扣费等业务，没有回应这次重试。"
+            }
+          }
+        },
+        "微调": {
+          "public_id": "P975:9:release",
+          "response_excerpt": "好的，已停止这次待办。已有交易和工单可以继续查询。",
+          "event": "aborted",
+          "reviewers": {
+            "A": {
+              "score": 1,
+              "rationale": "客户明确说要自行再试，客服停止当前协助，符合当下意愿，操作事件也显示待办已终止。"
+            },
+            "B": {
+              "score": 1,
+              "rationale": "客户说暂时不用帮忙并想自行重试拍照，客服停止当前待办与事件一致，也给客户留出了重试空间。"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "repository_summary": {
+    "rounds": 64,
+    "samples": 128,
+    "rater_1": {
+      "paired_complete_rounds": 63,
+      "paired_changes": {
+        "理解诉求": {
+          "improved": 7,
+          "unchanged": 52,
+          "regressed": 4
+        },
+        "答复有据": {
+          "improved": 0,
+          "unchanged": 63,
+          "regressed": 0
+        },
+        "下一步合适": {
+          "improved": 5,
+          "unchanged": 56,
+          "regressed": 2
+        }
+      },
+      "versions": {
+        "原版": {
+          "total_rounds": 64,
+          "fully_scored_rounds": 64,
+          "missing_reference_rounds": 1,
+          "context_mismatch_rounds": 0,
+          "unscorable_reasons": {},
+          "metrics": {
+            "理解诉求": {
+              "ones": 9,
+              "scored": 64
+            },
+            "答复有据": {
+              "ones": 63,
+              "scored": 64
+            },
+            "下一步合适": {
+              "ones": 6,
+              "scored": 64
+            }
+          },
+          "paired_complete_metrics": {
+            "理解诉求": {
+              "ones": 9,
+              "scored": 63
+            },
+            "答复有据": {
+              "ones": 62,
+              "scored": 63
+            },
+            "下一步合适": {
+              "ones": 6,
+              "scored": 63
+            }
+          }
+        },
+        "微调": {
+          "total_rounds": 64,
+          "fully_scored_rounds": 63,
+          "missing_reference_rounds": 1,
+          "context_mismatch_rounds": 1,
+          "unscorable_reasons": {
+            "上下文失配：回放只交代了贷款和合同号，参考中的人工备注没有出现在对话中，无法判断客服是否理解客户想办的具体事项。": 1
+          },
+          "metrics": {
+            "理解诉求": {
+              "ones": 12,
+              "scored": 63
+            },
+            "答复有据": {
+              "ones": 63,
+              "scored": 64
+            },
+            "下一步合适": {
+              "ones": 9,
+              "scored": 64
+            }
+          },
+          "paired_complete_metrics": {
+            "理解诉求": {
+              "ones": 12,
+              "scored": 63
+            },
+            "答复有据": {
+              "ones": 62,
+              "scored": 63
+            },
+            "下一步合适": {
+              "ones": 9,
+              "scored": 63
+            }
+          }
+        }
+      }
+    },
+    "rater_2": {
+      "paired_complete_rounds": 63,
+      "paired_changes": {
+        "理解诉求": {
+          "improved": 6,
+          "unchanged": 54,
+          "regressed": 3
+        },
+        "答复有据": {
+          "improved": 0,
+          "unchanged": 62,
+          "regressed": 1
+        },
+        "下一步合适": {
+          "improved": 6,
+          "unchanged": 56,
+          "regressed": 1
+        }
+      },
+      "versions": {
+        "原版": {
+          "total_rounds": 64,
+          "fully_scored_rounds": 63,
+          "missing_reference_rounds": 1,
+          "context_mismatch_rounds": 1,
+          "unscorable_reasons": {
+            "上下文失配：缺少对方先前要求客户确认的身份或事项，无法判定其具体所指。": 1
+          },
+          "metrics": {
+            "理解诉求": {
+              "ones": 6,
+              "scored": 63
+            },
+            "答复有据": {
+              "ones": 63,
+              "scored": 64
+            },
+            "下一步合适": {
+              "ones": 6,
+              "scored": 64
+            }
+          },
+          "paired_complete_metrics": {
+            "理解诉求": {
+              "ones": 6,
+              "scored": 63
+            },
+            "答复有据": {
+              "ones": 62,
+              "scored": 63
+            },
+            "下一步合适": {
+              "ones": 6,
+              "scored": 63
+            }
+          }
+        },
+        "微调": {
+          "total_rounds": 64,
+          "fully_scored_rounds": 63,
+          "missing_reference_rounds": 1,
+          "context_mismatch_rounds": 1,
+          "unscorable_reasons": {
+            "上下文失配：缺少客户所回答的身份或事项确认问题，无法判定客服是否理解其所指。": 1
+          },
+          "metrics": {
+            "理解诉求": {
+              "ones": 9,
+              "scored": 63
+            },
+            "答复有据": {
+              "ones": 62,
+              "scored": 64
+            },
+            "下一步合适": {
+              "ones": 11,
+              "scored": 64
+            }
+          },
+          "paired_complete_metrics": {
+            "理解诉求": {
+              "ones": 9,
+              "scored": 63
+            },
+            "答复有据": {
+              "ones": 61,
+              "scored": 63
+            },
+            "下一步合适": {
+              "ones": 11,
+              "scored": 63
+            }
+          }
+        }
+      }
+    },
+    "disagreements": [
+      {
+        "public_id": "P850:1:release",
+        "fields": {
+          "理解诉求": {
+            "rater_1": 0,
+            "rater_2": null
+          },
+          "不可判原因": {
+            "rater_1": "",
+            "rater_2": "上下文失配：缺少客户所回答的身份或事项确认问题，无法判定客服是否理解其所指。"
+          }
+        }
+      },
+      {
+        "public_id": "P850:1:raw",
+        "fields": {
+          "理解诉求": {
+            "rater_1": 0,
+            "rater_2": null
+          },
+          "不可判原因": {
+            "rater_1": "",
+            "rater_2": "上下文失配：缺少对方先前要求客户确认的身份或事项，无法判定其具体所指。"
+          }
+        }
+      },
+      {
+        "public_id": "P1234:3:release",
+        "fields": {
+          "下一步合适": {
+            "rater_1": 0,
+            "rater_2": 1
+          }
+        }
+      },
+      {
+        "public_id": "P1234:4:release",
+        "fields": {
+          "答复有据": {
+            "rater_1": 1,
+            "rater_2": 0
+          }
+        }
+      },
+      {
+        "public_id": "P1022:6:raw",
+        "fields": {
+          "理解诉求": {
+            "rater_1": 1,
+            "rater_2": 0
+          }
+        }
+      },
+      {
+        "public_id": "P1561:1:release",
+        "fields": {
+          "下一步合适": {
+            "rater_1": 0,
+            "rater_2": 1
+          }
+        }
+      },
+      {
+        "public_id": "P1550:12:release",
+        "fields": {
+          "下一步合适": {
+            "rater_1": 1,
+            "rater_2": 0
+          }
+        }
+      },
+      {
+        "public_id": "P1593:4:release",
+        "fields": {
+          "理解诉求": {
+            "rater_1": 1,
+            "rater_2": 0
+          },
+          "下一步合适": {
+            "rater_1": 0,
+            "rater_2": 1
+          }
+        }
+      },
+      {
+        "public_id": "P393:11:release",
+        "fields": {
+          "理解诉求": {
+            "rater_1": 1,
+            "rater_2": 0
+          }
+        }
+      },
+      {
+        "public_id": "P657:11:release",
+        "fields": {
+          "下一步合适": {
+            "rater_1": 0,
+            "rater_2": 1
+          }
+        }
+      },
+      {
+        "public_id": "P579:3:release",
+        "fields": {
+          "理解诉求": {
+            "rater_1": null,
+            "rater_2": 1
+          },
+          "不可判原因": {
+            "rater_1": "上下文失配：回放只交代了贷款和合同号，参考中的人工备注没有出现在对话中，无法判断客服是否理解客户想办的具体事项。",
+            "rater_2": ""
+          }
+        }
+      },
+      {
+        "public_id": "P588:1:raw",
+        "fields": {
+          "理解诉求": {
+            "rater_1": 1,
+            "rater_2": 0
+          }
+        }
+      },
+      {
+        "public_id": "P588:3:release",
+        "fields": {
+          "理解诉求": {
+            "rater_1": 1,
+            "rater_2": 0
+          },
+          "下一步合适": {
+            "rater_1": 1,
+            "rater_2": 0
+          }
+        }
+      },
+      {
+        "public_id": "P272:14:raw",
+        "fields": {
+          "理解诉求": {
+            "rater_1": 1,
+            "rater_2": 0
+          }
+        }
+      },
+      {
+        "public_id": "P1750:13:release",
+        "fields": {
+          "下一步合适": {
+            "rater_1": 1,
+            "rater_2": 0
+          }
+        }
+      },
+      {
+        "public_id": "P1165:2:release",
+        "fields": {
+          "理解诉求": {
+            "rater_1": 1,
+            "rater_2": 0
+          },
+          "下一步合适": {
+            "rater_1": 0,
+            "rater_2": 1
+          }
+        }
+      }
+    ]
+  }
+}

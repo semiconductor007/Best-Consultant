@@ -1,0 +1,34 @@
+{
+  "dataset_revision": "fc4694c66d4426c480d3b420e11862edbfe8787c",
+  "dialogues": 1855,
+  "customer_turns": 24777,
+  "draw_seed": 2413,
+  "selection": "8 topics × 4 dialogues × 2 distinct customer turns",
+  "sample_topics": {
+    "产品咨询": 8,
+    "其它": 8,
+    "技术支持与在线服务": 8,
+    "投诉与纠纷解决": 8,
+    "营销与推广活动": 8,
+    "财务咨询与规划": 8,
+    "账户和交易管理": 8,
+    "风险管理与安全": 8
+  },
+  "sample_dialogues": 32,
+  "sample_turns": 64,
+  "redacted_input_and_offline_reference_re_export_verified": true,
+  "all_reference_customer_digests_verified": true,
+  "redactor_idempotent_for_exported_customers_and_offline_references": true,
+  "input_sha256": {
+    "customers.jsonl": "f31445d3583bd202e621026deeb2343ecdcc15ec00d6a7e978eb155f2cae9673",
+    "offline_references.jsonl": "2258d779276956d28b1ede69a22d7fb9fb6d2569dc5084e39843195b7c23bee3",
+    "blind_sample.jsonl": "f75899debe2d05b527a746cdb32f5da94caa96589fd5fd83e4c79cbb47bed5c7"
+  },
+  "records_per_reviewer_by_number_of_systems": {
+    "2": 128,
+    "3": 192,
+    "4": 256
+  },
+  "selected_number_of_systems": 2,
+  "records_per_reviewer": 128
+}

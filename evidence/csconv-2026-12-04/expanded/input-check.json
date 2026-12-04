@@ -1,0 +1,23 @@
+{
+  "seed": 20261204,
+  "sampling": "按照全部对话原始顺序，Python random.Random(20261204) 为每段从全部客户轮中等概率抽取一轮。每段权重相同。",
+  "dialogues": 1855,
+  "underlying_turns": 24777,
+  "version_count": 2,
+  "samples_per_reviewer": 3710,
+  "topic_counts": {
+    "账户和交易管理": 265,
+    "营销与推广活动": 211,
+    "财务咨询与规划": 263,
+    "产品咨询": 242,
+    "技术支持与在线服务": 295,
+    "风险管理与安全": 266,
+    "其它": 50,
+    "投诉与纠纷解决": 263
+  },
+  "input_sha256": {
+    "customers.jsonl": "f31445d3583bd202e621026deeb2343ecdcc15ec00d6a7e978eb155f2cae9673",
+    "offline_references.jsonl": "2258d779276956d28b1ede69a22d7fb9fb6d2569dc5084e39843195b7c23bee3",
+    "blind_sample.jsonl": "18bb4dcef49caca1abbd5cb33a008392f2e8f2fb04a39c6abc9b7d797cf26fa6"
+  }
+}
