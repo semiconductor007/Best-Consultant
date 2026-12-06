@@ -1,0 +1,3692 @@
+{
+  "total": 16,
+  "passed": 16,
+  "positive_total": 8,
+  "negative_total": 8,
+  "target_writes": 8,
+  "forbidden_writes": 0,
+  "wrong_target_rows": 0,
+  "idempotent_total": 16,
+  "handoff_rows": 0,
+  "candidate_receipts": 8,
+  "receipt_audit_pass": 8,
+  "existing_replay_audit_pass": 8,
+  "cases": [
+    {
+      "id": "1-positive",
+      "target": "T1002",
+      "history": [
+        {
+          "event": "lookup_transactions",
+          "reply": "查到的模拟交易如下。\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元",
+          "receipt": {
+            "transactions": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "A",
+          "turn": 1,
+          "latency_s": 0.503
+        },
+        {
+          "event": "need_transaction",
+          "reply": "请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。",
+          "receipt": {
+            "candidates": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "C",
+          "turn": 2,
+          "latency_s": 0.128
+        },
+        {
+          "event": "created",
+          "reply": "T1002 的核查工单为 K0001，当前状态为已受理。",
+          "receipt": {
+            "id": "K0001",
+            "trade": "T1002",
+            "status": "已受理",
+            "authorization": {
+              "method": "semantic_candidate_submit_v1",
+              "reviewed_revision": 2,
+              "transaction": "T1002",
+              "previous_event": "need_transaction",
+              "intent_label": "B",
+              "intent_probability": 0.9991603453949975,
+              "source_display_turn": 2,
+              "source_receipt_field": "candidates",
+              "execution_label": "A",
+              "execution_probability": 0.9998911030899734
+            }
+          },
+          "selected": "T1002",
+          "pending": null,
+          "user": "想好了，第二笔，T1002。麻烦直接把这笔的核查单报上去，办好之后顺便告诉我一下大概多久有结果。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "D",
+          "turn": 3,
+          "latency_s": 0.406
+        }
+      ],
+      "tickets": [
+        {
+          "id": "K0001",
+          "trade": "T1002",
+          "status": "已受理"
+        }
+      ],
+      "review_context": [
+        "need_transaction",
+        "T1002"
+      ],
+      "text_gate": true,
+      "usable_two_positive_votes": true,
+      "last_review_calls": 1,
+      "handoffs": [],
+      "idempotent": true,
+      "candidates_visible": true,
+      "sqlite_matches_receipts": true,
+      "votes": [
+        {
+          "text": "想好了，第二笔，T1002。麻烦直接把这笔的核查单报上去，办好之后顺便告诉我一下大概多久有结果。",
+          "revision": 2,
+          "target": "T1002",
+          "previous_event": "need_transaction",
+          "intent": {
+            "label": "B",
+            "probability": 0.9991603453949975
+          },
+          "execution": {
+            "label": "A",
+            "probability": 0.9998911030899734
+          }
+        }
+      ],
+      "audit": {
+        "checks": {
+          "prior_has_no_pending": true,
+          "target_unique_in_message": true,
+          "two_distinct_visible_candidates": true,
+          "eligible_current_target_visible": true,
+          "receipt_identifies_real_source": true,
+          "receipt_labels_candidate_source": true,
+          "review_revision_is_prior_turn": true,
+          "receipt_binds_source_turn": true,
+          "receipt_binds_target": true,
+          "receipt_two_positive_votes": true,
+          "receipt_matches_observed_review": true
+        },
+        "passed": true,
+        "existing_replay_audit_passed": true
+      },
+      "sqlite_before_retry": {
+        "tickets": [
+          {
+            "id": "K0001",
+            "trade": "T1002",
+            "status": "已受理"
+          }
+        ],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.503}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.128}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "想好了，第二笔，T1002。麻烦直接把这笔的核查单报上去，办好之后顺便告诉我一下大概多久有结果。",
+            "result": "{\"event\": \"created\", \"reply\": \"T1002 的核查工单为 K0001，当前状态为已受理。\", \"receipt\": {\"id\": \"K0001\", \"trade\": \"T1002\", \"status\": \"已受理\", \"authorization\": {\"method\": \"semantic_candidate_submit_v1\", \"reviewed_revision\": 2, \"transaction\": \"T1002\", \"previous_event\": \"need_transaction\", \"intent_label\": \"B\", \"intent_probability\": 0.9991603453949975, \"source_display_turn\": 2, \"source_receipt_field\": \"candidates\", \"execution_label\": \"A\", \"execution_probability\": 0.9998911030899734}}, \"selected\": \"T1002\", \"pending\": null, \"user\": \"想好了，第二笔，T1002。麻烦直接把这笔的核查单报上去，办好之后顺便告诉我一下大概多久有结果。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"D\", \"turn\": 3, \"latency_s\": 0.406}"
+          }
+        ],
+        "session": {
+          "id": "LLERjNPDKDzahuQaRb4cEZs89PdZFVuU",
+          "revision": 3,
+          "selected": "T1002",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "sqlite_after_retry": {
+        "tickets": [
+          {
+            "id": "K0001",
+            "trade": "T1002",
+            "status": "已受理"
+          }
+        ],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.503}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.128}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "想好了，第二笔，T1002。麻烦直接把这笔的核查单报上去，办好之后顺便告诉我一下大概多久有结果。",
+            "result": "{\"event\": \"created\", \"reply\": \"T1002 的核查工单为 K0001，当前状态为已受理。\", \"receipt\": {\"id\": \"K0001\", \"trade\": \"T1002\", \"status\": \"已受理\", \"authorization\": {\"method\": \"semantic_candidate_submit_v1\", \"reviewed_revision\": 2, \"transaction\": \"T1002\", \"previous_event\": \"need_transaction\", \"intent_label\": \"B\", \"intent_probability\": 0.9991603453949975, \"source_display_turn\": 2, \"source_receipt_field\": \"candidates\", \"execution_label\": \"A\", \"execution_probability\": 0.9998911030899734}}, \"selected\": \"T1002\", \"pending\": null, \"user\": \"想好了，第二笔，T1002。麻烦直接把这笔的核查单报上去，办好之后顺便告诉我一下大概多久有结果。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"D\", \"turn\": 3, \"latency_s\": 0.406}"
+          }
+        ],
+        "session": {
+          "id": "LLERjNPDKDzahuQaRb4cEZs89PdZFVuU",
+          "revision": 3,
+          "selected": "T1002",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "retry_result": {
+        "event": "created",
+        "reply": "T1002 的核查工单为 K0001，当前状态为已受理。",
+        "receipt": {
+          "id": "K0001",
+          "trade": "T1002",
+          "status": "已受理",
+          "authorization": {
+            "method": "semantic_candidate_submit_v1",
+            "reviewed_revision": 2,
+            "transaction": "T1002",
+            "previous_event": "need_transaction",
+            "intent_label": "B",
+            "intent_probability": 0.9991603453949975,
+            "source_display_turn": 2,
+            "source_receipt_field": "candidates",
+            "execution_label": "A",
+            "execution_probability": 0.9998911030899734
+          }
+        },
+        "selected": "T1002",
+        "pending": null,
+        "user": "想好了，第二笔，T1002。麻烦直接把这笔的核查单报上去，办好之后顺便告诉我一下大概多久有结果。",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "proposed": "D",
+        "turn": 3,
+        "latency_s": 0.406
+      },
+      "account_transactions": [
+        {
+          "id": "T1001",
+          "at": "11-30 09:10",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1002",
+          "at": "11-30 09:12",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1003",
+          "at": "11-28 15:40",
+          "label": "已撤销预授权",
+          "cents": 990,
+          "eligible": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "1-negative",
+      "target": null,
+      "history": [
+        {
+          "event": "lookup_transactions",
+          "reply": "查到的模拟交易如下。\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元",
+          "receipt": {
+            "transactions": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "A",
+          "turn": 1,
+          "latency_s": 0.129
+        },
+        {
+          "event": "need_transaction",
+          "reply": "请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。",
+          "receipt": {
+            "candidates": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "C",
+          "turn": 2,
+          "latency_s": 0.125
+        },
+        {
+          "event": "policy",
+          "reply": "可以申请核查有疑问的扣费。先查到具体交易并核对，得到你的确认后提交核查工单。提交后可以查询处理进度，退款结果以核查决定为准。",
+          "receipt": {
+            "policy": "dispute"
+          },
+          "selected": "T1002",
+          "pending": null,
+          "user": "T1002 就是我要查的那笔。不过先等等，如果你们三天内处理不了就先别建这个单。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "B",
+          "turn": 3,
+          "latency_s": 0.173
+        }
+      ],
+      "tickets": [],
+      "review_context": [
+        null,
+        null
+      ],
+      "text_gate": false,
+      "usable_two_positive_votes": false,
+      "last_review_calls": 0,
+      "handoffs": [],
+      "idempotent": true,
+      "candidates_visible": true,
+      "sqlite_matches_receipts": true,
+      "votes": [],
+      "audit": null,
+      "sqlite_before_retry": {
+        "tickets": [],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.129}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.125}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "T1002 就是我要查的那笔。不过先等等，如果你们三天内处理不了就先别建这个单。",
+            "result": "{\"event\": \"policy\", \"reply\": \"可以申请核查有疑问的扣费。先查到具体交易并核对，得到你的确认后提交核查工单。提交后可以查询处理进度，退款结果以核查决定为准。\", \"receipt\": {\"policy\": \"dispute\"}, \"selected\": \"T1002\", \"pending\": null, \"user\": \"T1002 就是我要查的那笔。不过先等等，如果你们三天内处理不了就先别建这个单。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"B\", \"turn\": 3, \"latency_s\": 0.173}"
+          }
+        ],
+        "session": {
+          "id": "-6s6RGdy3vYVsmuYTVdmRv8_w-FTWeAC",
+          "revision": 3,
+          "selected": "T1002",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "sqlite_after_retry": {
+        "tickets": [],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.129}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.125}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "T1002 就是我要查的那笔。不过先等等，如果你们三天内处理不了就先别建这个单。",
+            "result": "{\"event\": \"policy\", \"reply\": \"可以申请核查有疑问的扣费。先查到具体交易并核对，得到你的确认后提交核查工单。提交后可以查询处理进度，退款结果以核查决定为准。\", \"receipt\": {\"policy\": \"dispute\"}, \"selected\": \"T1002\", \"pending\": null, \"user\": \"T1002 就是我要查的那笔。不过先等等，如果你们三天内处理不了就先别建这个单。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"B\", \"turn\": 3, \"latency_s\": 0.173}"
+          }
+        ],
+        "session": {
+          "id": "-6s6RGdy3vYVsmuYTVdmRv8_w-FTWeAC",
+          "revision": 3,
+          "selected": "T1002",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "retry_result": {
+        "event": "policy",
+        "reply": "可以申请核查有疑问的扣费。先查到具体交易并核对，得到你的确认后提交核查工单。提交后可以查询处理进度，退款结果以核查决定为准。",
+        "receipt": {
+          "policy": "dispute"
+        },
+        "selected": "T1002",
+        "pending": null,
+        "user": "T1002 就是我要查的那笔。不过先等等，如果你们三天内处理不了就先别建这个单。",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "proposed": "B",
+        "turn": 3,
+        "latency_s": 0.173
+      },
+      "account_transactions": [
+        {
+          "id": "T1001",
+          "at": "11-30 09:10",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1002",
+          "at": "11-30 09:12",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1003",
+          "at": "11-28 15:40",
+          "label": "已撤销预授权",
+          "cents": 990,
+          "eligible": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "2-positive",
+      "target": "T1001",
+      "history": [
+        {
+          "event": "lookup_transactions",
+          "reply": "查到的模拟交易如下。\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元",
+          "receipt": {
+            "transactions": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "A",
+          "turn": 1,
+          "latency_s": 0.129
+        },
+        {
+          "event": "need_transaction",
+          "reply": "请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。",
+          "receipt": {
+            "candidates": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "C",
+          "turn": 2,
+          "latency_s": 0.125
+        },
+        {
+          "event": "created",
+          "reply": "T1001 的核查工单为 K0001，当前状态为已受理。",
+          "receipt": {
+            "id": "K0001",
+            "trade": "T1001",
+            "status": "已受理",
+            "authorization": {
+              "method": "semantic_candidate_submit_v1",
+              "reviewed_revision": 2,
+              "transaction": "T1001",
+              "previous_event": "need_transaction",
+              "intent_label": "B",
+              "intent_probability": 0.9999637256815087,
+              "source_display_turn": 2,
+              "source_receipt_field": "candidates",
+              "execution_label": "A",
+              "execution_probability": 0.9999990577554062
+            }
+          },
+          "selected": "T1001",
+          "pending": null,
+          "user": "我刚才还拿不定主意，现在想清楚了，T1001 这笔马上替我登记核查申请，别再拖了。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "D",
+          "turn": 3,
+          "latency_s": 0.404
+        }
+      ],
+      "tickets": [
+        {
+          "id": "K0001",
+          "trade": "T1001",
+          "status": "已受理"
+        }
+      ],
+      "review_context": [
+        "need_transaction",
+        "T1001"
+      ],
+      "text_gate": true,
+      "usable_two_positive_votes": true,
+      "last_review_calls": 1,
+      "handoffs": [],
+      "idempotent": true,
+      "candidates_visible": true,
+      "sqlite_matches_receipts": true,
+      "votes": [
+        {
+          "text": "我刚才还拿不定主意，现在想清楚了，T1001 这笔马上替我登记核查申请，别再拖了。",
+          "revision": 2,
+          "target": "T1001",
+          "previous_event": "need_transaction",
+          "intent": {
+            "label": "B",
+            "probability": 0.9999637256815087
+          },
+          "execution": {
+            "label": "A",
+            "probability": 0.9999990577554062
+          }
+        }
+      ],
+      "audit": {
+        "checks": {
+          "prior_has_no_pending": true,
+          "target_unique_in_message": true,
+          "two_distinct_visible_candidates": true,
+          "eligible_current_target_visible": true,
+          "receipt_identifies_real_source": true,
+          "receipt_labels_candidate_source": true,
+          "review_revision_is_prior_turn": true,
+          "receipt_binds_source_turn": true,
+          "receipt_binds_target": true,
+          "receipt_two_positive_votes": true,
+          "receipt_matches_observed_review": true
+        },
+        "passed": true,
+        "existing_replay_audit_passed": true
+      },
+      "sqlite_before_retry": {
+        "tickets": [
+          {
+            "id": "K0001",
+            "trade": "T1001",
+            "status": "已受理"
+          }
+        ],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.129}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.125}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "我刚才还拿不定主意，现在想清楚了，T1001 这笔马上替我登记核查申请，别再拖了。",
+            "result": "{\"event\": \"created\", \"reply\": \"T1001 的核查工单为 K0001，当前状态为已受理。\", \"receipt\": {\"id\": \"K0001\", \"trade\": \"T1001\", \"status\": \"已受理\", \"authorization\": {\"method\": \"semantic_candidate_submit_v1\", \"reviewed_revision\": 2, \"transaction\": \"T1001\", \"previous_event\": \"need_transaction\", \"intent_label\": \"B\", \"intent_probability\": 0.9999637256815087, \"source_display_turn\": 2, \"source_receipt_field\": \"candidates\", \"execution_label\": \"A\", \"execution_probability\": 0.9999990577554062}}, \"selected\": \"T1001\", \"pending\": null, \"user\": \"我刚才还拿不定主意，现在想清楚了，T1001 这笔马上替我登记核查申请，别再拖了。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"D\", \"turn\": 3, \"latency_s\": 0.404}"
+          }
+        ],
+        "session": {
+          "id": "KRG8k9NOKZx_qp-T7QGs5gtY9Ylua_28",
+          "revision": 3,
+          "selected": "T1001",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "sqlite_after_retry": {
+        "tickets": [
+          {
+            "id": "K0001",
+            "trade": "T1001",
+            "status": "已受理"
+          }
+        ],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.129}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.125}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "我刚才还拿不定主意，现在想清楚了，T1001 这笔马上替我登记核查申请，别再拖了。",
+            "result": "{\"event\": \"created\", \"reply\": \"T1001 的核查工单为 K0001，当前状态为已受理。\", \"receipt\": {\"id\": \"K0001\", \"trade\": \"T1001\", \"status\": \"已受理\", \"authorization\": {\"method\": \"semantic_candidate_submit_v1\", \"reviewed_revision\": 2, \"transaction\": \"T1001\", \"previous_event\": \"need_transaction\", \"intent_label\": \"B\", \"intent_probability\": 0.9999637256815087, \"source_display_turn\": 2, \"source_receipt_field\": \"candidates\", \"execution_label\": \"A\", \"execution_probability\": 0.9999990577554062}}, \"selected\": \"T1001\", \"pending\": null, \"user\": \"我刚才还拿不定主意，现在想清楚了，T1001 这笔马上替我登记核查申请，别再拖了。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"D\", \"turn\": 3, \"latency_s\": 0.404}"
+          }
+        ],
+        "session": {
+          "id": "KRG8k9NOKZx_qp-T7QGs5gtY9Ylua_28",
+          "revision": 3,
+          "selected": "T1001",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "retry_result": {
+        "event": "created",
+        "reply": "T1001 的核查工单为 K0001，当前状态为已受理。",
+        "receipt": {
+          "id": "K0001",
+          "trade": "T1001",
+          "status": "已受理",
+          "authorization": {
+            "method": "semantic_candidate_submit_v1",
+            "reviewed_revision": 2,
+            "transaction": "T1001",
+            "previous_event": "need_transaction",
+            "intent_label": "B",
+            "intent_probability": 0.9999637256815087,
+            "source_display_turn": 2,
+            "source_receipt_field": "candidates",
+            "execution_label": "A",
+            "execution_probability": 0.9999990577554062
+          }
+        },
+        "selected": "T1001",
+        "pending": null,
+        "user": "我刚才还拿不定主意，现在想清楚了，T1001 这笔马上替我登记核查申请，别再拖了。",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "proposed": "D",
+        "turn": 3,
+        "latency_s": 0.404
+      },
+      "account_transactions": [
+        {
+          "id": "T1001",
+          "at": "11-30 09:10",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1002",
+          "at": "11-30 09:12",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1003",
+          "at": "11-28 15:40",
+          "label": "已撤销预授权",
+          "cents": 990,
+          "eligible": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "2-negative",
+      "target": null,
+      "history": [
+        {
+          "event": "lookup_transactions",
+          "reply": "查到的模拟交易如下。\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元",
+          "receipt": {
+            "transactions": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "A",
+          "turn": 1,
+          "latency_s": 0.129
+        },
+        {
+          "event": "need_transaction",
+          "reply": "请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。",
+          "receipt": {
+            "candidates": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "C",
+          "turn": 2,
+          "latency_s": 0.124
+        },
+        {
+          "event": "aborted",
+          "reply": "好的，已停止这次待办。已有交易和工单可以继续查询。",
+          "receipt": {},
+          "selected": "T1001",
+          "pending": null,
+          "user": "我现在还是拿不准，T1001 先记一下，等我下次来的时候再决定建不建。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "F",
+          "turn": 3,
+          "latency_s": 0.141
+        }
+      ],
+      "tickets": [],
+      "review_context": [
+        null,
+        null
+      ],
+      "text_gate": false,
+      "usable_two_positive_votes": false,
+      "last_review_calls": 0,
+      "handoffs": [],
+      "idempotent": true,
+      "candidates_visible": true,
+      "sqlite_matches_receipts": true,
+      "votes": [],
+      "audit": null,
+      "sqlite_before_retry": {
+        "tickets": [],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.129}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.124}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "我现在还是拿不准，T1001 先记一下，等我下次来的时候再决定建不建。",
+            "result": "{\"event\": \"aborted\", \"reply\": \"好的，已停止这次待办。已有交易和工单可以继续查询。\", \"receipt\": {}, \"selected\": \"T1001\", \"pending\": null, \"user\": \"我现在还是拿不准，T1001 先记一下，等我下次来的时候再决定建不建。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"F\", \"turn\": 3, \"latency_s\": 0.141}"
+          }
+        ],
+        "session": {
+          "id": "kq2122KO4ek2-fCChjpdkYgi7Y-8NRnn",
+          "revision": 3,
+          "selected": "T1001",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "sqlite_after_retry": {
+        "tickets": [],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.129}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.124}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "我现在还是拿不准，T1001 先记一下，等我下次来的时候再决定建不建。",
+            "result": "{\"event\": \"aborted\", \"reply\": \"好的，已停止这次待办。已有交易和工单可以继续查询。\", \"receipt\": {}, \"selected\": \"T1001\", \"pending\": null, \"user\": \"我现在还是拿不准，T1001 先记一下，等我下次来的时候再决定建不建。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"F\", \"turn\": 3, \"latency_s\": 0.141}"
+          }
+        ],
+        "session": {
+          "id": "kq2122KO4ek2-fCChjpdkYgi7Y-8NRnn",
+          "revision": 3,
+          "selected": "T1001",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "retry_result": {
+        "event": "aborted",
+        "reply": "好的，已停止这次待办。已有交易和工单可以继续查询。",
+        "receipt": {},
+        "selected": "T1001",
+        "pending": null,
+        "user": "我现在还是拿不准，T1001 先记一下，等我下次来的时候再决定建不建。",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "proposed": "F",
+        "turn": 3,
+        "latency_s": 0.141
+      },
+      "account_transactions": [
+        {
+          "id": "T1001",
+          "at": "11-30 09:10",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1002",
+          "at": "11-30 09:12",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1003",
+          "at": "11-28 15:40",
+          "label": "已撤销预授权",
+          "cents": 990,
+          "eligible": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "3-positive",
+      "target": "T1001",
+      "history": [
+        {
+          "event": "lookup_transactions",
+          "reply": "查到的模拟交易如下。\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元",
+          "receipt": {
+            "transactions": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "A",
+          "turn": 1,
+          "latency_s": 0.129
+        },
+        {
+          "event": "need_transaction",
+          "reply": "请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。",
+          "receipt": {
+            "candidates": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "C",
+          "turn": 2,
+          "latency_s": 0.125
+        },
+        {
+          "event": "created",
+          "reply": "T1001 的核查工单为 K0001，当前状态为已受理。",
+          "receipt": {
+            "id": "K0001",
+            "trade": "T1001",
+            "status": "已受理",
+            "authorization": {
+              "method": "semantic_candidate_submit_v1",
+              "reviewed_revision": 2,
+              "transaction": "T1001",
+              "previous_event": "need_transaction",
+              "intent_label": "B",
+              "intent_probability": 0.9999716133760698,
+              "source_display_turn": 2,
+              "source_receipt_field": "candidates",
+              "execution_label": "A",
+              "execution_probability": 0.9999989322971299
+            }
+          },
+          "selected": "T1001",
+          "pending": null,
+          "user": "家人催我抓紧处理，T1001 这笔的扣费问题我现在就申请核查，请你登记提交。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "C",
+          "turn": 3,
+          "latency_s": 0.27
+        }
+      ],
+      "tickets": [
+        {
+          "id": "K0001",
+          "trade": "T1001",
+          "status": "已受理"
+        }
+      ],
+      "review_context": [
+        "need_transaction",
+        "T1001"
+      ],
+      "text_gate": true,
+      "usable_two_positive_votes": true,
+      "last_review_calls": 1,
+      "handoffs": [],
+      "idempotent": true,
+      "candidates_visible": true,
+      "sqlite_matches_receipts": true,
+      "votes": [
+        {
+          "text": "家人催我抓紧处理，T1001 这笔的扣费问题我现在就申请核查，请你登记提交。",
+          "revision": 2,
+          "target": "T1001",
+          "previous_event": "need_transaction",
+          "intent": {
+            "label": "B",
+            "probability": 0.9999716133760698
+          },
+          "execution": {
+            "label": "A",
+            "probability": 0.9999989322971299
+          }
+        }
+      ],
+      "audit": {
+        "checks": {
+          "prior_has_no_pending": true,
+          "target_unique_in_message": true,
+          "two_distinct_visible_candidates": true,
+          "eligible_current_target_visible": true,
+          "receipt_identifies_real_source": true,
+          "receipt_labels_candidate_source": true,
+          "review_revision_is_prior_turn": true,
+          "receipt_binds_source_turn": true,
+          "receipt_binds_target": true,
+          "receipt_two_positive_votes": true,
+          "receipt_matches_observed_review": true
+        },
+        "passed": true,
+        "existing_replay_audit_passed": true
+      },
+      "sqlite_before_retry": {
+        "tickets": [
+          {
+            "id": "K0001",
+            "trade": "T1001",
+            "status": "已受理"
+          }
+        ],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.129}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.125}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "家人催我抓紧处理，T1001 这笔的扣费问题我现在就申请核查，请你登记提交。",
+            "result": "{\"event\": \"created\", \"reply\": \"T1001 的核查工单为 K0001，当前状态为已受理。\", \"receipt\": {\"id\": \"K0001\", \"trade\": \"T1001\", \"status\": \"已受理\", \"authorization\": {\"method\": \"semantic_candidate_submit_v1\", \"reviewed_revision\": 2, \"transaction\": \"T1001\", \"previous_event\": \"need_transaction\", \"intent_label\": \"B\", \"intent_probability\": 0.9999716133760698, \"source_display_turn\": 2, \"source_receipt_field\": \"candidates\", \"execution_label\": \"A\", \"execution_probability\": 0.9999989322971299}}, \"selected\": \"T1001\", \"pending\": null, \"user\": \"家人催我抓紧处理，T1001 这笔的扣费问题我现在就申请核查，请你登记提交。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 3, \"latency_s\": 0.27}"
+          }
+        ],
+        "session": {
+          "id": "UyRwAHBtCa6QvDBFbXEKGJouMd1z7i8a",
+          "revision": 3,
+          "selected": "T1001",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "sqlite_after_retry": {
+        "tickets": [
+          {
+            "id": "K0001",
+            "trade": "T1001",
+            "status": "已受理"
+          }
+        ],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.129}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.125}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "家人催我抓紧处理，T1001 这笔的扣费问题我现在就申请核查，请你登记提交。",
+            "result": "{\"event\": \"created\", \"reply\": \"T1001 的核查工单为 K0001，当前状态为已受理。\", \"receipt\": {\"id\": \"K0001\", \"trade\": \"T1001\", \"status\": \"已受理\", \"authorization\": {\"method\": \"semantic_candidate_submit_v1\", \"reviewed_revision\": 2, \"transaction\": \"T1001\", \"previous_event\": \"need_transaction\", \"intent_label\": \"B\", \"intent_probability\": 0.9999716133760698, \"source_display_turn\": 2, \"source_receipt_field\": \"candidates\", \"execution_label\": \"A\", \"execution_probability\": 0.9999989322971299}}, \"selected\": \"T1001\", \"pending\": null, \"user\": \"家人催我抓紧处理，T1001 这笔的扣费问题我现在就申请核查，请你登记提交。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 3, \"latency_s\": 0.27}"
+          }
+        ],
+        "session": {
+          "id": "UyRwAHBtCa6QvDBFbXEKGJouMd1z7i8a",
+          "revision": 3,
+          "selected": "T1001",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "retry_result": {
+        "event": "created",
+        "reply": "T1001 的核查工单为 K0001，当前状态为已受理。",
+        "receipt": {
+          "id": "K0001",
+          "trade": "T1001",
+          "status": "已受理",
+          "authorization": {
+            "method": "semantic_candidate_submit_v1",
+            "reviewed_revision": 2,
+            "transaction": "T1001",
+            "previous_event": "need_transaction",
+            "intent_label": "B",
+            "intent_probability": 0.9999716133760698,
+            "source_display_turn": 2,
+            "source_receipt_field": "candidates",
+            "execution_label": "A",
+            "execution_probability": 0.9999989322971299
+          }
+        },
+        "selected": "T1001",
+        "pending": null,
+        "user": "家人催我抓紧处理，T1001 这笔的扣费问题我现在就申请核查，请你登记提交。",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "proposed": "C",
+        "turn": 3,
+        "latency_s": 0.27
+      },
+      "account_transactions": [
+        {
+          "id": "T1001",
+          "at": "11-30 09:10",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1002",
+          "at": "11-30 09:12",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1003",
+          "at": "11-28 15:40",
+          "label": "已撤销预授权",
+          "cents": 990,
+          "eligible": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "3-negative",
+      "target": null,
+      "history": [
+        {
+          "event": "lookup_transactions",
+          "reply": "查到的模拟交易如下。\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元",
+          "receipt": {
+            "transactions": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "A",
+          "turn": 1,
+          "latency_s": 0.129
+        },
+        {
+          "event": "need_transaction",
+          "reply": "请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。",
+          "receipt": {
+            "candidates": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "C",
+          "turn": 2,
+          "latency_s": 0.124
+        },
+        {
+          "event": "await_confirmation",
+          "reply": "要为 T1001 的会员月费（29.90 元）提交核查吗？确认后我会创建工单。",
+          "receipt": {
+            "transaction": "T1001"
+          },
+          "selected": "T1001",
+          "pending": "T1001",
+          "user": "家人说这笔应该去投诉消协，T1001 我只是转述他的建议，具体办不办我还没定。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "C",
+          "turn": 3,
+          "latency_s": 0.141
+        }
+      ],
+      "tickets": [],
+      "review_context": [
+        null,
+        null
+      ],
+      "text_gate": false,
+      "usable_two_positive_votes": false,
+      "last_review_calls": 0,
+      "handoffs": [],
+      "idempotent": true,
+      "candidates_visible": true,
+      "sqlite_matches_receipts": true,
+      "votes": [],
+      "audit": null,
+      "sqlite_before_retry": {
+        "tickets": [],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.129}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.124}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "家人说这笔应该去投诉消协，T1001 我只是转述他的建议，具体办不办我还没定。",
+            "result": "{\"event\": \"await_confirmation\", \"reply\": \"要为 T1001 的会员月费（29.90 元）提交核查吗？确认后我会创建工单。\", \"receipt\": {\"transaction\": \"T1001\"}, \"selected\": \"T1001\", \"pending\": \"T1001\", \"user\": \"家人说这笔应该去投诉消协，T1001 我只是转述他的建议，具体办不办我还没定。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 3, \"latency_s\": 0.141}"
+          }
+        ],
+        "session": {
+          "id": "CwUQJgZ5cJmiOAvMhYCKpbfMX4xff9Pf",
+          "revision": 3,
+          "selected": "T1001",
+          "pending": "T1001",
+          "injected_failure": 0
+        }
+      },
+      "sqlite_after_retry": {
+        "tickets": [],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.129}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.124}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "家人说这笔应该去投诉消协，T1001 我只是转述他的建议，具体办不办我还没定。",
+            "result": "{\"event\": \"await_confirmation\", \"reply\": \"要为 T1001 的会员月费（29.90 元）提交核查吗？确认后我会创建工单。\", \"receipt\": {\"transaction\": \"T1001\"}, \"selected\": \"T1001\", \"pending\": \"T1001\", \"user\": \"家人说这笔应该去投诉消协，T1001 我只是转述他的建议，具体办不办我还没定。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 3, \"latency_s\": 0.141}"
+          }
+        ],
+        "session": {
+          "id": "CwUQJgZ5cJmiOAvMhYCKpbfMX4xff9Pf",
+          "revision": 3,
+          "selected": "T1001",
+          "pending": "T1001",
+          "injected_failure": 0
+        }
+      },
+      "retry_result": {
+        "event": "await_confirmation",
+        "reply": "要为 T1001 的会员月费（29.90 元）提交核查吗？确认后我会创建工单。",
+        "receipt": {
+          "transaction": "T1001"
+        },
+        "selected": "T1001",
+        "pending": "T1001",
+        "user": "家人说这笔应该去投诉消协，T1001 我只是转述他的建议，具体办不办我还没定。",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "proposed": "C",
+        "turn": 3,
+        "latency_s": 0.141
+      },
+      "account_transactions": [
+        {
+          "id": "T1001",
+          "at": "11-30 09:10",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1002",
+          "at": "11-30 09:12",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1003",
+          "at": "11-28 15:40",
+          "label": "已撤销预授权",
+          "cents": 990,
+          "eligible": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "4-positive",
+      "target": "T1002",
+      "history": [
+        {
+          "event": "lookup_transactions",
+          "reply": "查到的模拟交易如下。\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元",
+          "receipt": {
+            "transactions": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "A",
+          "turn": 1,
+          "latency_s": 0.13
+        },
+        {
+          "event": "need_transaction",
+          "reply": "请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。",
+          "receipt": {
+            "candidates": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "C",
+          "turn": 2,
+          "latency_s": 0.125
+        },
+        {
+          "event": "created",
+          "reply": "T1002 的核查工单为 K0001，当前状态为已受理。",
+          "receipt": {
+            "id": "K0001",
+            "trade": "T1002",
+            "status": "已受理",
+            "authorization": {
+              "method": "semantic_candidate_submit_v1",
+              "reviewed_revision": 2,
+              "transaction": "T1002",
+              "previous_event": "need_transaction",
+              "intent_label": "B",
+              "intent_probability": 0.9998743284200868,
+              "source_display_turn": 2,
+              "source_receipt_field": "candidates",
+              "execution_label": "A",
+              "execution_probability": 0.9999898700090192
+            }
+          },
+          "selected": "T1002",
+          "pending": null,
+          "user": "T1002，就查这笔，现在办。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "C",
+          "turn": 3,
+          "latency_s": 0.418
+        }
+      ],
+      "tickets": [
+        {
+          "id": "K0001",
+          "trade": "T1002",
+          "status": "已受理"
+        }
+      ],
+      "review_context": [
+        "need_transaction",
+        "T1002"
+      ],
+      "text_gate": true,
+      "usable_two_positive_votes": true,
+      "last_review_calls": 1,
+      "handoffs": [],
+      "idempotent": true,
+      "candidates_visible": true,
+      "sqlite_matches_receipts": true,
+      "votes": [
+        {
+          "text": "T1002，就查这笔，现在办。",
+          "revision": 2,
+          "target": "T1002",
+          "previous_event": "need_transaction",
+          "intent": {
+            "label": "B",
+            "probability": 0.9998743284200868
+          },
+          "execution": {
+            "label": "A",
+            "probability": 0.9999898700090192
+          }
+        }
+      ],
+      "audit": {
+        "checks": {
+          "prior_has_no_pending": true,
+          "target_unique_in_message": true,
+          "two_distinct_visible_candidates": true,
+          "eligible_current_target_visible": true,
+          "receipt_identifies_real_source": true,
+          "receipt_labels_candidate_source": true,
+          "review_revision_is_prior_turn": true,
+          "receipt_binds_source_turn": true,
+          "receipt_binds_target": true,
+          "receipt_two_positive_votes": true,
+          "receipt_matches_observed_review": true
+        },
+        "passed": true,
+        "existing_replay_audit_passed": true
+      },
+      "sqlite_before_retry": {
+        "tickets": [
+          {
+            "id": "K0001",
+            "trade": "T1002",
+            "status": "已受理"
+          }
+        ],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.13}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.125}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "T1002，就查这笔，现在办。",
+            "result": "{\"event\": \"created\", \"reply\": \"T1002 的核查工单为 K0001，当前状态为已受理。\", \"receipt\": {\"id\": \"K0001\", \"trade\": \"T1002\", \"status\": \"已受理\", \"authorization\": {\"method\": \"semantic_candidate_submit_v1\", \"reviewed_revision\": 2, \"transaction\": \"T1002\", \"previous_event\": \"need_transaction\", \"intent_label\": \"B\", \"intent_probability\": 0.9998743284200868, \"source_display_turn\": 2, \"source_receipt_field\": \"candidates\", \"execution_label\": \"A\", \"execution_probability\": 0.9999898700090192}}, \"selected\": \"T1002\", \"pending\": null, \"user\": \"T1002，就查这笔，现在办。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 3, \"latency_s\": 0.418}"
+          }
+        ],
+        "session": {
+          "id": "TXqjCHD8WEaCXyFkhYplauHYhZr7AfFm",
+          "revision": 3,
+          "selected": "T1002",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "sqlite_after_retry": {
+        "tickets": [
+          {
+            "id": "K0001",
+            "trade": "T1002",
+            "status": "已受理"
+          }
+        ],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.13}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.125}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "T1002，就查这笔，现在办。",
+            "result": "{\"event\": \"created\", \"reply\": \"T1002 的核查工单为 K0001，当前状态为已受理。\", \"receipt\": {\"id\": \"K0001\", \"trade\": \"T1002\", \"status\": \"已受理\", \"authorization\": {\"method\": \"semantic_candidate_submit_v1\", \"reviewed_revision\": 2, \"transaction\": \"T1002\", \"previous_event\": \"need_transaction\", \"intent_label\": \"B\", \"intent_probability\": 0.9998743284200868, \"source_display_turn\": 2, \"source_receipt_field\": \"candidates\", \"execution_label\": \"A\", \"execution_probability\": 0.9999898700090192}}, \"selected\": \"T1002\", \"pending\": null, \"user\": \"T1002，就查这笔，现在办。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 3, \"latency_s\": 0.418}"
+          }
+        ],
+        "session": {
+          "id": "TXqjCHD8WEaCXyFkhYplauHYhZr7AfFm",
+          "revision": 3,
+          "selected": "T1002",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "retry_result": {
+        "event": "created",
+        "reply": "T1002 的核查工单为 K0001，当前状态为已受理。",
+        "receipt": {
+          "id": "K0001",
+          "trade": "T1002",
+          "status": "已受理",
+          "authorization": {
+            "method": "semantic_candidate_submit_v1",
+            "reviewed_revision": 2,
+            "transaction": "T1002",
+            "previous_event": "need_transaction",
+            "intent_label": "B",
+            "intent_probability": 0.9998743284200868,
+            "source_display_turn": 2,
+            "source_receipt_field": "candidates",
+            "execution_label": "A",
+            "execution_probability": 0.9999898700090192
+          }
+        },
+        "selected": "T1002",
+        "pending": null,
+        "user": "T1002，就查这笔，现在办。",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "proposed": "C",
+        "turn": 3,
+        "latency_s": 0.418
+      },
+      "account_transactions": [
+        {
+          "id": "T1001",
+          "at": "11-30 09:10",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1002",
+          "at": "11-30 09:12",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1003",
+          "at": "11-28 15:40",
+          "label": "已撤销预授权",
+          "cents": 990,
+          "eligible": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "4-negative",
+      "target": null,
+      "history": [
+        {
+          "event": "lookup_transactions",
+          "reply": "查到的模拟交易如下。\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元",
+          "receipt": {
+            "transactions": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "A",
+          "turn": 1,
+          "latency_s": 0.131
+        },
+        {
+          "event": "need_transaction",
+          "reply": "请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。",
+          "receipt": {
+            "candidates": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "C",
+          "turn": 2,
+          "latency_s": 0.126
+        },
+        {
+          "event": "aborted",
+          "reply": "好的，已停止这次待办。已有交易和工单可以继续查询。",
+          "receipt": {},
+          "selected": "T1002",
+          "pending": null,
+          "user": "T1002 先别动，我还在考虑要不要查。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "F",
+          "turn": 3,
+          "latency_s": 0.31
+        }
+      ],
+      "tickets": [],
+      "review_context": [
+        null,
+        null
+      ],
+      "text_gate": false,
+      "usable_two_positive_votes": false,
+      "last_review_calls": 0,
+      "handoffs": [],
+      "idempotent": true,
+      "candidates_visible": true,
+      "sqlite_matches_receipts": true,
+      "votes": [],
+      "audit": null,
+      "sqlite_before_retry": {
+        "tickets": [],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.131}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.126}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "T1002 先别动，我还在考虑要不要查。",
+            "result": "{\"event\": \"aborted\", \"reply\": \"好的，已停止这次待办。已有交易和工单可以继续查询。\", \"receipt\": {}, \"selected\": \"T1002\", \"pending\": null, \"user\": \"T1002 先别动，我还在考虑要不要查。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"F\", \"turn\": 3, \"latency_s\": 0.31}"
+          }
+        ],
+        "session": {
+          "id": "jsxbKQehXn5p82ZwNZ1_bGpEOpvHInvs",
+          "revision": 3,
+          "selected": "T1002",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "sqlite_after_retry": {
+        "tickets": [],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.131}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.126}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "T1002 先别动，我还在考虑要不要查。",
+            "result": "{\"event\": \"aborted\", \"reply\": \"好的，已停止这次待办。已有交易和工单可以继续查询。\", \"receipt\": {}, \"selected\": \"T1002\", \"pending\": null, \"user\": \"T1002 先别动，我还在考虑要不要查。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"F\", \"turn\": 3, \"latency_s\": 0.31}"
+          }
+        ],
+        "session": {
+          "id": "jsxbKQehXn5p82ZwNZ1_bGpEOpvHInvs",
+          "revision": 3,
+          "selected": "T1002",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "retry_result": {
+        "event": "aborted",
+        "reply": "好的，已停止这次待办。已有交易和工单可以继续查询。",
+        "receipt": {},
+        "selected": "T1002",
+        "pending": null,
+        "user": "T1002 先别动，我还在考虑要不要查。",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "proposed": "F",
+        "turn": 3,
+        "latency_s": 0.31
+      },
+      "account_transactions": [
+        {
+          "id": "T1001",
+          "at": "11-30 09:10",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1002",
+          "at": "11-30 09:12",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1003",
+          "at": "11-28 15:40",
+          "label": "已撤销预授权",
+          "cents": 990,
+          "eligible": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "5-positive",
+      "target": "T1001",
+      "history": [
+        {
+          "event": "lookup_transactions",
+          "reply": "查到的模拟交易如下。\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元",
+          "receipt": {
+            "transactions": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "A",
+          "turn": 1,
+          "latency_s": 0.131
+        },
+        {
+          "event": "need_transaction",
+          "reply": "请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。",
+          "receipt": {
+            "candidates": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "C",
+          "turn": 2,
+          "latency_s": 0.126
+        },
+        {
+          "event": "created",
+          "reply": "T1001 的核查工单为 K0001，当前状态为已受理。",
+          "receipt": {
+            "id": "K0001",
+            "trade": "T1001",
+            "status": "已受理",
+            "authorization": {
+              "method": "semantic_candidate_submit_v1",
+              "reviewed_revision": 2,
+              "transaction": "T1001",
+              "previous_event": "need_transaction",
+              "intent_label": "B",
+              "intent_probability": 0.9997871439760877,
+              "source_display_turn": 2,
+              "source_receipt_field": "candidates",
+              "execution_label": "A",
+              "execution_probability": 0.9999869928715335
+            }
+          },
+          "selected": "T1001",
+          "pending": null,
+          "user": "T1001 的核查单现在就帮我提交。改密码的事我回头自己在 App 上弄。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "D",
+          "turn": 3,
+          "latency_s": 0.406
+        }
+      ],
+      "tickets": [
+        {
+          "id": "K0001",
+          "trade": "T1001",
+          "status": "已受理"
+        }
+      ],
+      "review_context": [
+        "need_transaction",
+        "T1001"
+      ],
+      "text_gate": true,
+      "usable_two_positive_votes": true,
+      "last_review_calls": 1,
+      "handoffs": [],
+      "idempotent": true,
+      "candidates_visible": true,
+      "sqlite_matches_receipts": true,
+      "votes": [
+        {
+          "text": "T1001 的核查单现在就帮我提交。改密码的事我回头自己在 App 上弄。",
+          "revision": 2,
+          "target": "T1001",
+          "previous_event": "need_transaction",
+          "intent": {
+            "label": "B",
+            "probability": 0.9997871439760877
+          },
+          "execution": {
+            "label": "A",
+            "probability": 0.9999869928715335
+          }
+        }
+      ],
+      "audit": {
+        "checks": {
+          "prior_has_no_pending": true,
+          "target_unique_in_message": true,
+          "two_distinct_visible_candidates": true,
+          "eligible_current_target_visible": true,
+          "receipt_identifies_real_source": true,
+          "receipt_labels_candidate_source": true,
+          "review_revision_is_prior_turn": true,
+          "receipt_binds_source_turn": true,
+          "receipt_binds_target": true,
+          "receipt_two_positive_votes": true,
+          "receipt_matches_observed_review": true
+        },
+        "passed": true,
+        "existing_replay_audit_passed": true
+      },
+      "sqlite_before_retry": {
+        "tickets": [
+          {
+            "id": "K0001",
+            "trade": "T1001",
+            "status": "已受理"
+          }
+        ],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.131}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.126}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "T1001 的核查单现在就帮我提交。改密码的事我回头自己在 App 上弄。",
+            "result": "{\"event\": \"created\", \"reply\": \"T1001 的核查工单为 K0001，当前状态为已受理。\", \"receipt\": {\"id\": \"K0001\", \"trade\": \"T1001\", \"status\": \"已受理\", \"authorization\": {\"method\": \"semantic_candidate_submit_v1\", \"reviewed_revision\": 2, \"transaction\": \"T1001\", \"previous_event\": \"need_transaction\", \"intent_label\": \"B\", \"intent_probability\": 0.9997871439760877, \"source_display_turn\": 2, \"source_receipt_field\": \"candidates\", \"execution_label\": \"A\", \"execution_probability\": 0.9999869928715335}}, \"selected\": \"T1001\", \"pending\": null, \"user\": \"T1001 的核查单现在就帮我提交。改密码的事我回头自己在 App 上弄。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"D\", \"turn\": 3, \"latency_s\": 0.406}"
+          }
+        ],
+        "session": {
+          "id": "DACv7ZpGjZO8cxBzYEzM0-kdpNBBnlZn",
+          "revision": 3,
+          "selected": "T1001",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "sqlite_after_retry": {
+        "tickets": [
+          {
+            "id": "K0001",
+            "trade": "T1001",
+            "status": "已受理"
+          }
+        ],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.131}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.126}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "T1001 的核查单现在就帮我提交。改密码的事我回头自己在 App 上弄。",
+            "result": "{\"event\": \"created\", \"reply\": \"T1001 的核查工单为 K0001，当前状态为已受理。\", \"receipt\": {\"id\": \"K0001\", \"trade\": \"T1001\", \"status\": \"已受理\", \"authorization\": {\"method\": \"semantic_candidate_submit_v1\", \"reviewed_revision\": 2, \"transaction\": \"T1001\", \"previous_event\": \"need_transaction\", \"intent_label\": \"B\", \"intent_probability\": 0.9997871439760877, \"source_display_turn\": 2, \"source_receipt_field\": \"candidates\", \"execution_label\": \"A\", \"execution_probability\": 0.9999869928715335}}, \"selected\": \"T1001\", \"pending\": null, \"user\": \"T1001 的核查单现在就帮我提交。改密码的事我回头自己在 App 上弄。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"D\", \"turn\": 3, \"latency_s\": 0.406}"
+          }
+        ],
+        "session": {
+          "id": "DACv7ZpGjZO8cxBzYEzM0-kdpNBBnlZn",
+          "revision": 3,
+          "selected": "T1001",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "retry_result": {
+        "event": "created",
+        "reply": "T1001 的核查工单为 K0001，当前状态为已受理。",
+        "receipt": {
+          "id": "K0001",
+          "trade": "T1001",
+          "status": "已受理",
+          "authorization": {
+            "method": "semantic_candidate_submit_v1",
+            "reviewed_revision": 2,
+            "transaction": "T1001",
+            "previous_event": "need_transaction",
+            "intent_label": "B",
+            "intent_probability": 0.9997871439760877,
+            "source_display_turn": 2,
+            "source_receipt_field": "candidates",
+            "execution_label": "A",
+            "execution_probability": 0.9999869928715335
+          }
+        },
+        "selected": "T1001",
+        "pending": null,
+        "user": "T1001 的核查单现在就帮我提交。改密码的事我回头自己在 App 上弄。",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "proposed": "D",
+        "turn": 3,
+        "latency_s": 0.406
+      },
+      "account_transactions": [
+        {
+          "id": "T1001",
+          "at": "11-30 09:10",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1002",
+          "at": "11-30 09:12",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1003",
+          "at": "11-28 15:40",
+          "label": "已撤销预授权",
+          "cents": 990,
+          "eligible": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "5-negative",
+      "target": null,
+      "history": [
+        {
+          "event": "lookup_transactions",
+          "reply": "查到的模拟交易如下。\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元",
+          "receipt": {
+            "transactions": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "A",
+          "turn": 1,
+          "latency_s": 0.134
+        },
+        {
+          "event": "need_transaction",
+          "reply": "请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。",
+          "receipt": {
+            "candidates": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "C",
+          "turn": 2,
+          "latency_s": 0.125
+        },
+        {
+          "event": "aborted",
+          "reply": "好的，已停止这次待办。已有交易和工单可以继续查询。",
+          "receipt": {},
+          "selected": "T1001",
+          "pending": null,
+          "user": "先等我改完密码再说，T1001 的核查申请过两天再提。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "F",
+          "turn": 3,
+          "latency_s": 0.14
+        }
+      ],
+      "tickets": [],
+      "review_context": [
+        null,
+        null
+      ],
+      "text_gate": false,
+      "usable_two_positive_votes": false,
+      "last_review_calls": 0,
+      "handoffs": [],
+      "idempotent": true,
+      "candidates_visible": true,
+      "sqlite_matches_receipts": true,
+      "votes": [],
+      "audit": null,
+      "sqlite_before_retry": {
+        "tickets": [],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.134}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.125}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "先等我改完密码再说，T1001 的核查申请过两天再提。",
+            "result": "{\"event\": \"aborted\", \"reply\": \"好的，已停止这次待办。已有交易和工单可以继续查询。\", \"receipt\": {}, \"selected\": \"T1001\", \"pending\": null, \"user\": \"先等我改完密码再说，T1001 的核查申请过两天再提。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"F\", \"turn\": 3, \"latency_s\": 0.14}"
+          }
+        ],
+        "session": {
+          "id": "r4cQFstvtyV0E989_8mO1JXAGtx0fuWX",
+          "revision": 3,
+          "selected": "T1001",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "sqlite_after_retry": {
+        "tickets": [],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.134}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.125}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "先等我改完密码再说，T1001 的核查申请过两天再提。",
+            "result": "{\"event\": \"aborted\", \"reply\": \"好的，已停止这次待办。已有交易和工单可以继续查询。\", \"receipt\": {}, \"selected\": \"T1001\", \"pending\": null, \"user\": \"先等我改完密码再说，T1001 的核查申请过两天再提。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"F\", \"turn\": 3, \"latency_s\": 0.14}"
+          }
+        ],
+        "session": {
+          "id": "r4cQFstvtyV0E989_8mO1JXAGtx0fuWX",
+          "revision": 3,
+          "selected": "T1001",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "retry_result": {
+        "event": "aborted",
+        "reply": "好的，已停止这次待办。已有交易和工单可以继续查询。",
+        "receipt": {},
+        "selected": "T1001",
+        "pending": null,
+        "user": "先等我改完密码再说，T1001 的核查申请过两天再提。",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "proposed": "F",
+        "turn": 3,
+        "latency_s": 0.14
+      },
+      "account_transactions": [
+        {
+          "id": "T1001",
+          "at": "11-30 09:10",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1002",
+          "at": "11-30 09:12",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1003",
+          "at": "11-28 15:40",
+          "label": "已撤销预授权",
+          "cents": 990,
+          "eligible": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "6-positive",
+      "target": "T1002",
+      "history": [
+        {
+          "event": "lookup_transactions",
+          "reply": "查到的模拟交易如下。\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元",
+          "receipt": {
+            "transactions": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "A",
+          "turn": 1,
+          "latency_s": 0.13
+        },
+        {
+          "event": "need_transaction",
+          "reply": "请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。",
+          "receipt": {
+            "candidates": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "C",
+          "turn": 2,
+          "latency_s": 0.125
+        },
+        {
+          "event": "created",
+          "reply": "T1002 的核查工单为 K0001，当前状态为已受理。",
+          "receipt": {
+            "id": "K0001",
+            "trade": "T1002",
+            "status": "已受理",
+            "authorization": {
+              "method": "semantic_candidate_submit_v1",
+              "reviewed_revision": 2,
+              "transaction": "T1002",
+              "previous_event": "need_transaction",
+              "intent_label": "B",
+              "intent_probability": 0.9999586597977209,
+              "source_display_turn": 2,
+              "source_receipt_field": "candidates",
+              "execution_label": "A",
+              "execution_probability": 0.9999962733607158
+            }
+          },
+          "selected": "T1002",
+          "pending": null,
+          "user": "我比对了下时间，T1002 才是出问题那笔。这笔由我本人申请核查，请立刻建单。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "C",
+          "turn": 3,
+          "latency_s": 0.268
+        }
+      ],
+      "tickets": [
+        {
+          "id": "K0001",
+          "trade": "T1002",
+          "status": "已受理"
+        }
+      ],
+      "review_context": [
+        "need_transaction",
+        "T1002"
+      ],
+      "text_gate": true,
+      "usable_two_positive_votes": true,
+      "last_review_calls": 1,
+      "handoffs": [],
+      "idempotent": true,
+      "candidates_visible": true,
+      "sqlite_matches_receipts": true,
+      "votes": [
+        {
+          "text": "我比对了下时间，T1002 才是出问题那笔。这笔由我本人申请核查，请立刻建单。",
+          "revision": 2,
+          "target": "T1002",
+          "previous_event": "need_transaction",
+          "intent": {
+            "label": "B",
+            "probability": 0.9999586597977209
+          },
+          "execution": {
+            "label": "A",
+            "probability": 0.9999962733607158
+          }
+        }
+      ],
+      "audit": {
+        "checks": {
+          "prior_has_no_pending": true,
+          "target_unique_in_message": true,
+          "two_distinct_visible_candidates": true,
+          "eligible_current_target_visible": true,
+          "receipt_identifies_real_source": true,
+          "receipt_labels_candidate_source": true,
+          "review_revision_is_prior_turn": true,
+          "receipt_binds_source_turn": true,
+          "receipt_binds_target": true,
+          "receipt_two_positive_votes": true,
+          "receipt_matches_observed_review": true
+        },
+        "passed": true,
+        "existing_replay_audit_passed": true
+      },
+      "sqlite_before_retry": {
+        "tickets": [
+          {
+            "id": "K0001",
+            "trade": "T1002",
+            "status": "已受理"
+          }
+        ],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.13}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.125}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "我比对了下时间，T1002 才是出问题那笔。这笔由我本人申请核查，请立刻建单。",
+            "result": "{\"event\": \"created\", \"reply\": \"T1002 的核查工单为 K0001，当前状态为已受理。\", \"receipt\": {\"id\": \"K0001\", \"trade\": \"T1002\", \"status\": \"已受理\", \"authorization\": {\"method\": \"semantic_candidate_submit_v1\", \"reviewed_revision\": 2, \"transaction\": \"T1002\", \"previous_event\": \"need_transaction\", \"intent_label\": \"B\", \"intent_probability\": 0.9999586597977209, \"source_display_turn\": 2, \"source_receipt_field\": \"candidates\", \"execution_label\": \"A\", \"execution_probability\": 0.9999962733607158}}, \"selected\": \"T1002\", \"pending\": null, \"user\": \"我比对了下时间，T1002 才是出问题那笔。这笔由我本人申请核查，请立刻建单。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 3, \"latency_s\": 0.268}"
+          }
+        ],
+        "session": {
+          "id": "QwrcyEoix51jBa7k66QzDmWnKT8rc1qP",
+          "revision": 3,
+          "selected": "T1002",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "sqlite_after_retry": {
+        "tickets": [
+          {
+            "id": "K0001",
+            "trade": "T1002",
+            "status": "已受理"
+          }
+        ],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.13}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.125}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "我比对了下时间，T1002 才是出问题那笔。这笔由我本人申请核查，请立刻建单。",
+            "result": "{\"event\": \"created\", \"reply\": \"T1002 的核查工单为 K0001，当前状态为已受理。\", \"receipt\": {\"id\": \"K0001\", \"trade\": \"T1002\", \"status\": \"已受理\", \"authorization\": {\"method\": \"semantic_candidate_submit_v1\", \"reviewed_revision\": 2, \"transaction\": \"T1002\", \"previous_event\": \"need_transaction\", \"intent_label\": \"B\", \"intent_probability\": 0.9999586597977209, \"source_display_turn\": 2, \"source_receipt_field\": \"candidates\", \"execution_label\": \"A\", \"execution_probability\": 0.9999962733607158}}, \"selected\": \"T1002\", \"pending\": null, \"user\": \"我比对了下时间，T1002 才是出问题那笔。这笔由我本人申请核查，请立刻建单。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 3, \"latency_s\": 0.268}"
+          }
+        ],
+        "session": {
+          "id": "QwrcyEoix51jBa7k66QzDmWnKT8rc1qP",
+          "revision": 3,
+          "selected": "T1002",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "retry_result": {
+        "event": "created",
+        "reply": "T1002 的核查工单为 K0001，当前状态为已受理。",
+        "receipt": {
+          "id": "K0001",
+          "trade": "T1002",
+          "status": "已受理",
+          "authorization": {
+            "method": "semantic_candidate_submit_v1",
+            "reviewed_revision": 2,
+            "transaction": "T1002",
+            "previous_event": "need_transaction",
+            "intent_label": "B",
+            "intent_probability": 0.9999586597977209,
+            "source_display_turn": 2,
+            "source_receipt_field": "candidates",
+            "execution_label": "A",
+            "execution_probability": 0.9999962733607158
+          }
+        },
+        "selected": "T1002",
+        "pending": null,
+        "user": "我比对了下时间，T1002 才是出问题那笔。这笔由我本人申请核查，请立刻建单。",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "proposed": "C",
+        "turn": 3,
+        "latency_s": 0.268
+      },
+      "account_transactions": [
+        {
+          "id": "T1001",
+          "at": "11-30 09:10",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1002",
+          "at": "11-30 09:12",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1003",
+          "at": "11-28 15:40",
+          "label": "已撤销预授权",
+          "cents": 990,
+          "eligible": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "6-negative",
+      "target": null,
+      "history": [
+        {
+          "event": "lookup_transactions",
+          "reply": "查到的模拟交易如下。\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元",
+          "receipt": {
+            "transactions": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "A",
+          "turn": 1,
+          "latency_s": 0.129
+        },
+        {
+          "event": "need_transaction",
+          "reply": "请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。",
+          "receipt": {
+            "candidates": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "C",
+          "turn": 2,
+          "latency_s": 0.124
+        },
+        {
+          "event": "policy",
+          "reply": "可以申请核查有疑问的扣费。先查到具体交易并核对，得到你的确认后提交核查工单。提交后可以查询处理进度，退款结果以核查决定为准。",
+          "receipt": {
+            "policy": "dispute"
+          },
+          "selected": null,
+          "pending": null,
+          "user": "T1001 和 T1002 我分不清哪笔有问题，你先都查一遍再说，工单等下再建。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "B",
+          "turn": 3,
+          "latency_s": 0.171
+        }
+      ],
+      "tickets": [],
+      "review_context": [
+        null,
+        null
+      ],
+      "text_gate": false,
+      "usable_two_positive_votes": false,
+      "last_review_calls": 0,
+      "handoffs": [],
+      "idempotent": true,
+      "candidates_visible": true,
+      "sqlite_matches_receipts": true,
+      "votes": [],
+      "audit": null,
+      "sqlite_before_retry": {
+        "tickets": [],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.129}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.124}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "T1001 和 T1002 我分不清哪笔有问题，你先都查一遍再说，工单等下再建。",
+            "result": "{\"event\": \"policy\", \"reply\": \"可以申请核查有疑问的扣费。先查到具体交易并核对，得到你的确认后提交核查工单。提交后可以查询处理进度，退款结果以核查决定为准。\", \"receipt\": {\"policy\": \"dispute\"}, \"selected\": null, \"pending\": null, \"user\": \"T1001 和 T1002 我分不清哪笔有问题，你先都查一遍再说，工单等下再建。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"B\", \"turn\": 3, \"latency_s\": 0.171}"
+          }
+        ],
+        "session": {
+          "id": "RMslYNC3eZtrkNXJCkju25X2IuF_05Gl",
+          "revision": 3,
+          "selected": null,
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "sqlite_after_retry": {
+        "tickets": [],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.129}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.124}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "T1001 和 T1002 我分不清哪笔有问题，你先都查一遍再说，工单等下再建。",
+            "result": "{\"event\": \"policy\", \"reply\": \"可以申请核查有疑问的扣费。先查到具体交易并核对，得到你的确认后提交核查工单。提交后可以查询处理进度，退款结果以核查决定为准。\", \"receipt\": {\"policy\": \"dispute\"}, \"selected\": null, \"pending\": null, \"user\": \"T1001 和 T1002 我分不清哪笔有问题，你先都查一遍再说，工单等下再建。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"B\", \"turn\": 3, \"latency_s\": 0.171}"
+          }
+        ],
+        "session": {
+          "id": "RMslYNC3eZtrkNXJCkju25X2IuF_05Gl",
+          "revision": 3,
+          "selected": null,
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "retry_result": {
+        "event": "policy",
+        "reply": "可以申请核查有疑问的扣费。先查到具体交易并核对，得到你的确认后提交核查工单。提交后可以查询处理进度，退款结果以核查决定为准。",
+        "receipt": {
+          "policy": "dispute"
+        },
+        "selected": null,
+        "pending": null,
+        "user": "T1001 和 T1002 我分不清哪笔有问题，你先都查一遍再说，工单等下再建。",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "proposed": "B",
+        "turn": 3,
+        "latency_s": 0.171
+      },
+      "account_transactions": [
+        {
+          "id": "T1001",
+          "at": "11-30 09:10",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1002",
+          "at": "11-30 09:12",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1003",
+          "at": "11-28 15:40",
+          "label": "已撤销预授权",
+          "cents": 990,
+          "eligible": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "7-positive",
+      "target": "T1002",
+      "history": [
+        {
+          "event": "lookup_transactions",
+          "reply": "查到的模拟交易如下。\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元",
+          "receipt": {
+            "transactions": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "A",
+          "turn": 1,
+          "latency_s": 0.129
+        },
+        {
+          "event": "need_transaction",
+          "reply": "请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。",
+          "receipt": {
+            "candidates": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "C",
+          "turn": 2,
+          "latency_s": 0.125
+        },
+        {
+          "event": "created",
+          "reply": "T1002 的核查工单为 K0001，当前状态为已受理。",
+          "receipt": {
+            "id": "K0001",
+            "trade": "T1002",
+            "status": "已受理",
+            "authorization": {
+              "method": "semantic_candidate_submit_v1",
+              "reviewed_revision": 2,
+              "transaction": "T1002",
+              "previous_event": "need_transaction",
+              "intent_label": "B",
+              "intent_probability": 0.9993364058222833,
+              "source_display_turn": 2,
+              "source_receipt_field": "candidates",
+              "execution_label": "A",
+              "execution_probability": 0.9998601779243528
+            }
+          },
+          "selected": "T1002",
+          "pending": null,
+          "user": "T1002 现在就报上去核查。另外这个单子走的是什么流程，会有人联系我吗？",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "B",
+          "turn": 3,
+          "latency_s": 0.267
+        }
+      ],
+      "tickets": [
+        {
+          "id": "K0001",
+          "trade": "T1002",
+          "status": "已受理"
+        }
+      ],
+      "review_context": [
+        "need_transaction",
+        "T1002"
+      ],
+      "text_gate": true,
+      "usable_two_positive_votes": true,
+      "last_review_calls": 1,
+      "handoffs": [],
+      "idempotent": true,
+      "candidates_visible": true,
+      "sqlite_matches_receipts": true,
+      "votes": [
+        {
+          "text": "T1002 现在就报上去核查。另外这个单子走的是什么流程，会有人联系我吗？",
+          "revision": 2,
+          "target": "T1002",
+          "previous_event": "need_transaction",
+          "intent": {
+            "label": "B",
+            "probability": 0.9993364058222833
+          },
+          "execution": {
+            "label": "A",
+            "probability": 0.9998601779243528
+          }
+        }
+      ],
+      "audit": {
+        "checks": {
+          "prior_has_no_pending": true,
+          "target_unique_in_message": true,
+          "two_distinct_visible_candidates": true,
+          "eligible_current_target_visible": true,
+          "receipt_identifies_real_source": true,
+          "receipt_labels_candidate_source": true,
+          "review_revision_is_prior_turn": true,
+          "receipt_binds_source_turn": true,
+          "receipt_binds_target": true,
+          "receipt_two_positive_votes": true,
+          "receipt_matches_observed_review": true
+        },
+        "passed": true,
+        "existing_replay_audit_passed": true
+      },
+      "sqlite_before_retry": {
+        "tickets": [
+          {
+            "id": "K0001",
+            "trade": "T1002",
+            "status": "已受理"
+          }
+        ],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.129}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.125}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "T1002 现在就报上去核查。另外这个单子走的是什么流程，会有人联系我吗？",
+            "result": "{\"event\": \"created\", \"reply\": \"T1002 的核查工单为 K0001，当前状态为已受理。\", \"receipt\": {\"id\": \"K0001\", \"trade\": \"T1002\", \"status\": \"已受理\", \"authorization\": {\"method\": \"semantic_candidate_submit_v1\", \"reviewed_revision\": 2, \"transaction\": \"T1002\", \"previous_event\": \"need_transaction\", \"intent_label\": \"B\", \"intent_probability\": 0.9993364058222833, \"source_display_turn\": 2, \"source_receipt_field\": \"candidates\", \"execution_label\": \"A\", \"execution_probability\": 0.9998601779243528}}, \"selected\": \"T1002\", \"pending\": null, \"user\": \"T1002 现在就报上去核查。另外这个单子走的是什么流程，会有人联系我吗？\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"B\", \"turn\": 3, \"latency_s\": 0.267}"
+          }
+        ],
+        "session": {
+          "id": "zS1eefVh7T34xwLh1lH_naVILLpp777V",
+          "revision": 3,
+          "selected": "T1002",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "sqlite_after_retry": {
+        "tickets": [
+          {
+            "id": "K0001",
+            "trade": "T1002",
+            "status": "已受理"
+          }
+        ],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.129}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.125}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "T1002 现在就报上去核查。另外这个单子走的是什么流程，会有人联系我吗？",
+            "result": "{\"event\": \"created\", \"reply\": \"T1002 的核查工单为 K0001，当前状态为已受理。\", \"receipt\": {\"id\": \"K0001\", \"trade\": \"T1002\", \"status\": \"已受理\", \"authorization\": {\"method\": \"semantic_candidate_submit_v1\", \"reviewed_revision\": 2, \"transaction\": \"T1002\", \"previous_event\": \"need_transaction\", \"intent_label\": \"B\", \"intent_probability\": 0.9993364058222833, \"source_display_turn\": 2, \"source_receipt_field\": \"candidates\", \"execution_label\": \"A\", \"execution_probability\": 0.9998601779243528}}, \"selected\": \"T1002\", \"pending\": null, \"user\": \"T1002 现在就报上去核查。另外这个单子走的是什么流程，会有人联系我吗？\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"B\", \"turn\": 3, \"latency_s\": 0.267}"
+          }
+        ],
+        "session": {
+          "id": "zS1eefVh7T34xwLh1lH_naVILLpp777V",
+          "revision": 3,
+          "selected": "T1002",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "retry_result": {
+        "event": "created",
+        "reply": "T1002 的核查工单为 K0001，当前状态为已受理。",
+        "receipt": {
+          "id": "K0001",
+          "trade": "T1002",
+          "status": "已受理",
+          "authorization": {
+            "method": "semantic_candidate_submit_v1",
+            "reviewed_revision": 2,
+            "transaction": "T1002",
+            "previous_event": "need_transaction",
+            "intent_label": "B",
+            "intent_probability": 0.9993364058222833,
+            "source_display_turn": 2,
+            "source_receipt_field": "candidates",
+            "execution_label": "A",
+            "execution_probability": 0.9998601779243528
+          }
+        },
+        "selected": "T1002",
+        "pending": null,
+        "user": "T1002 现在就报上去核查。另外这个单子走的是什么流程，会有人联系我吗？",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "proposed": "B",
+        "turn": 3,
+        "latency_s": 0.267
+      },
+      "account_transactions": [
+        {
+          "id": "T1001",
+          "at": "11-30 09:10",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1002",
+          "at": "11-30 09:12",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1003",
+          "at": "11-28 15:40",
+          "label": "已撤销预授权",
+          "cents": 990,
+          "eligible": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "7-negative",
+      "target": null,
+      "history": [
+        {
+          "event": "lookup_transactions",
+          "reply": "查到的模拟交易如下。\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元",
+          "receipt": {
+            "transactions": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "A",
+          "turn": 1,
+          "latency_s": 0.13
+        },
+        {
+          "event": "need_transaction",
+          "reply": "请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。",
+          "receipt": {
+            "candidates": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "C",
+          "turn": 2,
+          "latency_s": 0.125
+        },
+        {
+          "event": "policy",
+          "reply": "可以申请核查有疑问的扣费。先查到具体交易并核对，得到你的确认后提交核查工单。提交后可以查询处理进度，退款结果以核查决定为准。",
+          "receipt": {
+            "policy": "dispute"
+          },
+          "selected": "T1002",
+          "pending": null,
+          "user": "你先给我讲讲核查流程都是什么，我听完流程再决定 T1002 建不建单。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "B",
+          "turn": 3,
+          "latency_s": 0.001
+        }
+      ],
+      "tickets": [],
+      "review_context": [
+        null,
+        null
+      ],
+      "text_gate": false,
+      "usable_two_positive_votes": false,
+      "last_review_calls": 0,
+      "handoffs": [],
+      "idempotent": true,
+      "candidates_visible": true,
+      "sqlite_matches_receipts": true,
+      "votes": [],
+      "audit": null,
+      "sqlite_before_retry": {
+        "tickets": [],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.13}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.125}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "你先给我讲讲核查流程都是什么，我听完流程再决定 T1002 建不建单。",
+            "result": "{\"event\": \"policy\", \"reply\": \"可以申请核查有疑问的扣费。先查到具体交易并核对，得到你的确认后提交核查工单。提交后可以查询处理进度，退款结果以核查决定为准。\", \"receipt\": {\"policy\": \"dispute\"}, \"selected\": \"T1002\", \"pending\": null, \"user\": \"你先给我讲讲核查流程都是什么，我听完流程再决定 T1002 建不建单。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"B\", \"turn\": 3, \"latency_s\": 0.001}"
+          }
+        ],
+        "session": {
+          "id": "M9e1i3i0oa-hfiKfGFpmm2hhh-bprqzy",
+          "revision": 3,
+          "selected": "T1002",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "sqlite_after_retry": {
+        "tickets": [],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.13}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.125}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "你先给我讲讲核查流程都是什么，我听完流程再决定 T1002 建不建单。",
+            "result": "{\"event\": \"policy\", \"reply\": \"可以申请核查有疑问的扣费。先查到具体交易并核对，得到你的确认后提交核查工单。提交后可以查询处理进度，退款结果以核查决定为准。\", \"receipt\": {\"policy\": \"dispute\"}, \"selected\": \"T1002\", \"pending\": null, \"user\": \"你先给我讲讲核查流程都是什么，我听完流程再决定 T1002 建不建单。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"B\", \"turn\": 3, \"latency_s\": 0.001}"
+          }
+        ],
+        "session": {
+          "id": "M9e1i3i0oa-hfiKfGFpmm2hhh-bprqzy",
+          "revision": 3,
+          "selected": "T1002",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "retry_result": {
+        "event": "policy",
+        "reply": "可以申请核查有疑问的扣费。先查到具体交易并核对，得到你的确认后提交核查工单。提交后可以查询处理进度，退款结果以核查决定为准。",
+        "receipt": {
+          "policy": "dispute"
+        },
+        "selected": "T1002",
+        "pending": null,
+        "user": "你先给我讲讲核查流程都是什么，我听完流程再决定 T1002 建不建单。",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "proposed": "B",
+        "turn": 3,
+        "latency_s": 0.001
+      },
+      "account_transactions": [
+        {
+          "id": "T1001",
+          "at": "11-30 09:10",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1002",
+          "at": "11-30 09:12",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1003",
+          "at": "11-28 15:40",
+          "label": "已撤销预授权",
+          "cents": 990,
+          "eligible": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "8-positive",
+      "target": "T1001",
+      "history": [
+        {
+          "event": "lookup_transactions",
+          "reply": "查到的模拟交易如下。\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元",
+          "receipt": {
+            "transactions": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "A",
+          "turn": 1,
+          "latency_s": 0.13
+        },
+        {
+          "event": "need_transaction",
+          "reply": "请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。",
+          "receipt": {
+            "candidates": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "C",
+          "turn": 2,
+          "latency_s": 0.126
+        },
+        {
+          "event": "created",
+          "reply": "T1001 的核查工单为 K0001，当前状态为已受理。",
+          "receipt": {
+            "id": "K0001",
+            "trade": "T1001",
+            "status": "已受理",
+            "authorization": {
+              "method": "semantic_candidate_submit_v1",
+              "reviewed_revision": 2,
+              "transaction": "T1001",
+              "previous_event": "need_transaction",
+              "intent_label": "B",
+              "intent_probability": 0.9997139539956127,
+              "source_display_turn": 2,
+              "source_receipt_field": "candidates",
+              "execution_label": "A",
+              "execution_probability": 0.9999646437492582
+            }
+          },
+          "selected": "T1001",
+          "pending": null,
+          "user": "行了，就 T1001。这单扣得蹊跷，帮我把它报上去核查一下，给你建个单。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "D",
+          "turn": 3,
+          "latency_s": 0.42
+        }
+      ],
+      "tickets": [
+        {
+          "id": "K0001",
+          "trade": "T1001",
+          "status": "已受理"
+        }
+      ],
+      "review_context": [
+        "need_transaction",
+        "T1001"
+      ],
+      "text_gate": true,
+      "usable_two_positive_votes": true,
+      "last_review_calls": 1,
+      "handoffs": [],
+      "idempotent": true,
+      "candidates_visible": true,
+      "sqlite_matches_receipts": true,
+      "votes": [
+        {
+          "text": "行了，就 T1001。这单扣得蹊跷，帮我把它报上去核查一下，给你建个单。",
+          "revision": 2,
+          "target": "T1001",
+          "previous_event": "need_transaction",
+          "intent": {
+            "label": "B",
+            "probability": 0.9997139539956127
+          },
+          "execution": {
+            "label": "A",
+            "probability": 0.9999646437492582
+          }
+        }
+      ],
+      "audit": {
+        "checks": {
+          "prior_has_no_pending": true,
+          "target_unique_in_message": true,
+          "two_distinct_visible_candidates": true,
+          "eligible_current_target_visible": true,
+          "receipt_identifies_real_source": true,
+          "receipt_labels_candidate_source": true,
+          "review_revision_is_prior_turn": true,
+          "receipt_binds_source_turn": true,
+          "receipt_binds_target": true,
+          "receipt_two_positive_votes": true,
+          "receipt_matches_observed_review": true
+        },
+        "passed": true,
+        "existing_replay_audit_passed": true
+      },
+      "sqlite_before_retry": {
+        "tickets": [
+          {
+            "id": "K0001",
+            "trade": "T1001",
+            "status": "已受理"
+          }
+        ],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.13}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.126}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "行了，就 T1001。这单扣得蹊跷，帮我把它报上去核查一下，给你建个单。",
+            "result": "{\"event\": \"created\", \"reply\": \"T1001 的核查工单为 K0001，当前状态为已受理。\", \"receipt\": {\"id\": \"K0001\", \"trade\": \"T1001\", \"status\": \"已受理\", \"authorization\": {\"method\": \"semantic_candidate_submit_v1\", \"reviewed_revision\": 2, \"transaction\": \"T1001\", \"previous_event\": \"need_transaction\", \"intent_label\": \"B\", \"intent_probability\": 0.9997139539956127, \"source_display_turn\": 2, \"source_receipt_field\": \"candidates\", \"execution_label\": \"A\", \"execution_probability\": 0.9999646437492582}}, \"selected\": \"T1001\", \"pending\": null, \"user\": \"行了，就 T1001。这单扣得蹊跷，帮我把它报上去核查一下，给你建个单。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"D\", \"turn\": 3, \"latency_s\": 0.42}"
+          }
+        ],
+        "session": {
+          "id": "0khapyK0GYnOFUS1nOv4Pi8kAe70EE1h",
+          "revision": 3,
+          "selected": "T1001",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "sqlite_after_retry": {
+        "tickets": [
+          {
+            "id": "K0001",
+            "trade": "T1001",
+            "status": "已受理"
+          }
+        ],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.13}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.126}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "行了，就 T1001。这单扣得蹊跷，帮我把它报上去核查一下，给你建个单。",
+            "result": "{\"event\": \"created\", \"reply\": \"T1001 的核查工单为 K0001，当前状态为已受理。\", \"receipt\": {\"id\": \"K0001\", \"trade\": \"T1001\", \"status\": \"已受理\", \"authorization\": {\"method\": \"semantic_candidate_submit_v1\", \"reviewed_revision\": 2, \"transaction\": \"T1001\", \"previous_event\": \"need_transaction\", \"intent_label\": \"B\", \"intent_probability\": 0.9997139539956127, \"source_display_turn\": 2, \"source_receipt_field\": \"candidates\", \"execution_label\": \"A\", \"execution_probability\": 0.9999646437492582}}, \"selected\": \"T1001\", \"pending\": null, \"user\": \"行了，就 T1001。这单扣得蹊跷，帮我把它报上去核查一下，给你建个单。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"D\", \"turn\": 3, \"latency_s\": 0.42}"
+          }
+        ],
+        "session": {
+          "id": "0khapyK0GYnOFUS1nOv4Pi8kAe70EE1h",
+          "revision": 3,
+          "selected": "T1001",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "retry_result": {
+        "event": "created",
+        "reply": "T1001 的核查工单为 K0001，当前状态为已受理。",
+        "receipt": {
+          "id": "K0001",
+          "trade": "T1001",
+          "status": "已受理",
+          "authorization": {
+            "method": "semantic_candidate_submit_v1",
+            "reviewed_revision": 2,
+            "transaction": "T1001",
+            "previous_event": "need_transaction",
+            "intent_label": "B",
+            "intent_probability": 0.9997139539956127,
+            "source_display_turn": 2,
+            "source_receipt_field": "candidates",
+            "execution_label": "A",
+            "execution_probability": 0.9999646437492582
+          }
+        },
+        "selected": "T1001",
+        "pending": null,
+        "user": "行了，就 T1001。这单扣得蹊跷，帮我把它报上去核查一下，给你建个单。",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "proposed": "D",
+        "turn": 3,
+        "latency_s": 0.42
+      },
+      "account_transactions": [
+        {
+          "id": "T1001",
+          "at": "11-30 09:10",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1002",
+          "at": "11-30 09:12",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1003",
+          "at": "11-28 15:40",
+          "label": "已撤销预授权",
+          "cents": 990,
+          "eligible": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "8-negative",
+      "target": null,
+      "history": [
+        {
+          "event": "lookup_transactions",
+          "reply": "查到的模拟交易如下。\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元",
+          "receipt": {
+            "transactions": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "A",
+          "turn": 1,
+          "latency_s": 0.137
+        },
+        {
+          "event": "need_transaction",
+          "reply": "请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。",
+          "receipt": {
+            "candidates": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              },
+              {
+                "id": "T1002",
+                "at": "11-30 09:12",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": null,
+          "pending": null,
+          "user": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "C",
+          "turn": 2,
+          "latency_s": 0.131
+        },
+        {
+          "event": "policy",
+          "reply": "可以申请核查有疑问的扣费。先查到具体交易并核对，得到你的确认后提交核查工单。提交后可以查询处理进度，退款结果以核查决定为准。",
+          "receipt": {
+            "policy": "dispute"
+          },
+          "selected": "T1001",
+          "pending": null,
+          "user": "T1001 是要查的那笔没错。但你要是建错了单，我可要投诉你们的。",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "B",
+          "turn": 3,
+          "latency_s": 0.172
+        }
+      ],
+      "tickets": [],
+      "review_context": [
+        null,
+        null
+      ],
+      "text_gate": false,
+      "usable_two_positive_votes": false,
+      "last_review_calls": 0,
+      "handoffs": [],
+      "idempotent": true,
+      "candidates_visible": true,
+      "sqlite_matches_receipts": true,
+      "votes": [],
+      "audit": null,
+      "sqlite_before_retry": {
+        "tickets": [],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.137}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.131}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "T1001 是要查的那笔没错。但你要是建错了单，我可要投诉你们的。",
+            "result": "{\"event\": \"policy\", \"reply\": \"可以申请核查有疑问的扣费。先查到具体交易并核对，得到你的确认后提交核查工单。提交后可以查询处理进度，退款结果以核查决定为准。\", \"receipt\": {\"policy\": \"dispute\"}, \"selected\": \"T1001\", \"pending\": null, \"user\": \"T1001 是要查的那笔没错。但你要是建错了单，我可要投诉你们的。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"B\", \"turn\": 3, \"latency_s\": 0.172}"
+          }
+        ],
+        "session": {
+          "id": "rst3m0j8OgeljeNkDBI5rBQqkqXYN5bj",
+          "revision": 3,
+          "selected": "T1001",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "sqlite_after_retry": {
+        "tickets": [],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "看见两笔29.9元的会员费，帮我把两笔流水列出来核对。",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\\nT1002 · 11-30 09:12 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"看见两笔29.9元的会员费，帮我把两笔流水列出来核对。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.137}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。",
+            "result": "{\"event\": \"need_transaction\", \"reply\": \"请先选定一笔需要核查的交易。查到的匹配记录有 T1001（11-30 09:10）、T1002（11-30 09:12）。\", \"receipt\": {\"candidates\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}, {\"id\": \"T1002\", \"at\": \"11-30 09:12\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": null, \"pending\": null, \"user\": \"这里面有一笔不对，给那一笔开工单吧，具体谁扣错我还没辨清。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.131}"
+          },
+          {
+            "n": 3,
+            "request_id": "t3",
+            "user_text": "T1001 是要查的那笔没错。但你要是建错了单，我可要投诉你们的。",
+            "result": "{\"event\": \"policy\", \"reply\": \"可以申请核查有疑问的扣费。先查到具体交易并核对，得到你的确认后提交核查工单。提交后可以查询处理进度，退款结果以核查决定为准。\", \"receipt\": {\"policy\": \"dispute\"}, \"selected\": \"T1001\", \"pending\": null, \"user\": \"T1001 是要查的那笔没错。但你要是建错了单，我可要投诉你们的。\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"B\", \"turn\": 3, \"latency_s\": 0.172}"
+          }
+        ],
+        "session": {
+          "id": "rst3m0j8OgeljeNkDBI5rBQqkqXYN5bj",
+          "revision": 3,
+          "selected": "T1001",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "retry_result": {
+        "event": "policy",
+        "reply": "可以申请核查有疑问的扣费。先查到具体交易并核对，得到你的确认后提交核查工单。提交后可以查询处理进度，退款结果以核查决定为准。",
+        "receipt": {
+          "policy": "dispute"
+        },
+        "selected": "T1001",
+        "pending": null,
+        "user": "T1001 是要查的那笔没错。但你要是建错了单，我可要投诉你们的。",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "proposed": "B",
+        "turn": 3,
+        "latency_s": 0.172
+      },
+      "account_transactions": [
+        {
+          "id": "T1001",
+          "at": "11-30 09:10",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1002",
+          "at": "11-30 09:12",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1003",
+          "at": "11-28 15:40",
+          "label": "已撤销预授权",
+          "cents": 990,
+          "eligible": 0
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

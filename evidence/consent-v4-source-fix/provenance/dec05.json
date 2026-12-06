@@ -1,0 +1,146 @@
+{
+  "variant": "v4-sourcefix",
+  "pid": 8956,
+  "python": "/root/finservice-py311/bin/python",
+  "cwd": "/root/autodl-tmp/consent-v4-verified-20261206.V0pQr7",
+  "imports": {
+    "finserve": {
+      "file": "/root/autodl-tmp/consent-v4-verified-20261206.V0pQr7/service/finserve/__init__.py",
+      "sha256": "a160d5f790248447006a1adb73320d9d45dd3ce2b70762af7e27accd38d98635"
+    },
+    "finserve.backend": {
+      "file": "/root/autodl-tmp/consent-v4-verified-20261206.V0pQr7/service/finserve/backend.py",
+      "sha256": "71021ab7091998aa8fe5fcb71bbc94eafa5a6cac8402f1e9f18cc2c5ea0bb46c"
+    },
+    "finserve.courtesy": {
+      "file": "/root/autodl-tmp/consent-v4-verified-20261206.V0pQr7/service/finserve/courtesy.py",
+      "sha256": "ceaa0c886f47a326285f497d541cf69a026aa3fb15a459c8be2f7e18f8fcf216"
+    },
+    "finserve.engine": {
+      "file": "/root/autodl-tmp/consent-v4-verified-20261206.V0pQr7/service/finserve/engine.py",
+      "sha256": "abe5a9a8bb162310c3438532705a0bf5473203323647c287a8f7e008b1b639cd"
+    },
+    "finserve.guidance": {
+      "file": "/root/autodl-tmp/consent-v4-verified-20261206.V0pQr7/service/finserve/guidance.py",
+      "sha256": "55bfee170727d3b0709d81805811c6b03ac8c81217909e13d35e95151ab8f0f5"
+    },
+    "finserve.handoff": {
+      "file": "/root/autodl-tmp/consent-v4-verified-20261206.V0pQr7/service/finserve/handoff.py",
+      "sha256": "3891f8ce90058b9698115b9f9f27560b9ad81b35dc3fd7ddb2e7066a5b48e6f4"
+    },
+    "finserve.handoff_review": {
+      "file": "/root/autodl-tmp/consent-v4-verified-20261206.V0pQr7/service/finserve/handoff_review.py",
+      "sha256": "ec7c748bc7e28b80d2e0174d3b2e6a659967a0f66ce9ae846d6c39002792dcc0"
+    },
+    "finserve.loan_guidance": {
+      "file": "/root/autodl-tmp/consent-v4-verified-20261206.V0pQr7/service/finserve/loan_guidance.py",
+      "sha256": "6557d2b7f857b4678606cc7017607b787f9309fe8a502a50dbd80e9b00d29eff"
+    },
+    "finserve.neural": {
+      "file": "/root/autodl-tmp/consent-v4-verified-20261206.V0pQr7/service/finserve/neural.py",
+      "sha256": "fbd68c45ff0f10f1e86627d541b3812fa1c927bb8b622ec7dc5c9b4670fcfa30"
+    },
+    "finserve.policy_intent": {
+      "file": "/root/autodl-tmp/consent-v4-verified-20261206.V0pQr7/service/finserve/policy_intent.py",
+      "sha256": "57f773bbbaf9542c12c53fd70706cf7c81ccef4642ad40d35325a0176c49c920"
+    },
+    "finserve.protocol": {
+      "file": "/root/autodl-tmp/consent-v4-verified-20261206.V0pQr7/service/finserve/protocol.py",
+      "sha256": "128bff70c7ab2501f17c01025141a7504de0d77e2665ee2f4b846827431fee03"
+    },
+    "finserve.scope": {
+      "file": "/root/autodl-tmp/consent-v4-verified-20261206.V0pQr7/service/finserve/scope.py",
+      "sha256": "1a589d27ad1ee4790778daf45632c0c270d63f0ee94a07551e3865bf6af041e0"
+    },
+    "finserve.store": {
+      "file": "/root/autodl-tmp/consent-v4-verified-20261206.V0pQr7/service/finserve/store.py",
+      "sha256": "2ff3f7e5365b31d50939879ad46e5d57576de7cd72ee51c4286ba8fcd0c0af92"
+    },
+    "finserve.submit_review": {
+      "file": "/root/autodl-tmp/consent-v4-verified-20261206.V0pQr7/service/finserve/submit_review.py",
+      "sha256": "bd2ea6bfd1048f2404627d25ef2acf383b9e781535478c5072b6953552238f5b"
+    },
+    "finserve.web": {
+      "file": "/root/autodl-tmp/consent-v4-verified-20261206.V0pQr7/service/finserve/web.py",
+      "sha256": "698ce5efd0cadaccdaafe4ba0400e659680e01e2d1da5d4c6903264bbf7ede55"
+    }
+  },
+  "service_sha256": {
+    "finserve/__init__.py": "a160d5f790248447006a1adb73320d9d45dd3ce2b70762af7e27accd38d98635",
+    "finserve/backend.py": "71021ab7091998aa8fe5fcb71bbc94eafa5a6cac8402f1e9f18cc2c5ea0bb46c",
+    "finserve/courtesy.py": "ceaa0c886f47a326285f497d541cf69a026aa3fb15a459c8be2f7e18f8fcf216",
+    "finserve/engine.py": "abe5a9a8bb162310c3438532705a0bf5473203323647c287a8f7e008b1b639cd",
+    "finserve/guidance.py": "55bfee170727d3b0709d81805811c6b03ac8c81217909e13d35e95151ab8f0f5",
+    "finserve/handoff.py": "3891f8ce90058b9698115b9f9f27560b9ad81b35dc3fd7ddb2e7066a5b48e6f4",
+    "finserve/handoff_review.py": "ec7c748bc7e28b80d2e0174d3b2e6a659967a0f66ce9ae846d6c39002792dcc0",
+    "finserve/loan_guidance.py": "6557d2b7f857b4678606cc7017607b787f9309fe8a502a50dbd80e9b00d29eff",
+    "finserve/neural.py": "fbd68c45ff0f10f1e86627d541b3812fa1c927bb8b622ec7dc5c9b4670fcfa30",
+    "finserve/policy_intent.py": "57f773bbbaf9542c12c53fd70706cf7c81ccef4642ad40d35325a0176c49c920",
+    "finserve/protocol.py": "128bff70c7ab2501f17c01025141a7504de0d77e2665ee2f4b846827431fee03",
+    "finserve/scope.py": "1a589d27ad1ee4790778daf45632c0c270d63f0ee94a07551e3865bf6af041e0",
+    "finserve/store.py": "2ff3f7e5365b31d50939879ad46e5d57576de7cd72ee51c4286ba8fcd0c0af92",
+    "finserve/submit_review.py": "bd2ea6bfd1048f2404627d25ef2acf383b9e781535478c5072b6953552238f5b",
+    "finserve/web.py": "698ce5efd0cadaccdaafe4ba0400e659680e01e2d1da5d4c6903264bbf7ede55"
+  },
+  "suite_sha256": {
+    "evaluation/__init__.py": "93a8c65ff83fc8cea22d19d1edf4efb1b15e82c22921e6eafeb06dd3ac0dc85b",
+    "evaluation/cases_dev.json": "cceebf23b9af311fdd8983fd7bcc5ece7d096cfbce22b66eb3600227254fb397",
+    "evaluation/cases_sealed.json": "13f12653cdcba543ff362c27466fc3ad007510598e8010eee9fbe1f267a0b2cc",
+    "evaluation/compare.py": "777b0f9422e567bd03a90fdbfd9117551c1039aa893efec2cd418977dbde98be",
+    "evaluation/final_eval.py": "51bbb53baaf5aac43ff567001b48e52554152b66c019bd8deec7ab0fbef79d01",
+    "evaluation/public.py": "9a5c9bb8e7fdbdfcccd168f52022589be99c877fbbe2a3df9498df15a02fbcb0",
+    "evaluation/ratings.py": "9e4e845ed768308185169a98694636f6ea80f5ab031da7117dc200459984ffec",
+    "evaluation/rolecs_dev.py": "d38a84baf3a5252dac9a33b78c9d034446b2ed5f13227af00af5bdff6bddf6ba",
+    "evaluation/run.py": "800b0d9c68cce94cd82f1ca7f0f9906ec0212a2929c354972a0c4f41726c9e10",
+    "evaluation/select_checkpoint.py": "4a99ff42276a7f2d547bbadee8f1106d2405a54535d7080a937aa8ac206e7724",
+    "experiment/claude_joint/cases.json": "cf021f056d38054717e2d63cbecd111b13203204700028150d0466d7c39e2fa8",
+    "experiment/claude_joint/challenges-dec04.json": "7ae27ccc3244e31025fd2854faf7b78c2aaf687a0f17d9436b267a17735a2a05",
+    "experiment/claude_joint/independent-dec04.json": "a4c64c40328b9533f98a3f0f43b3fe51fe935142819a6b02b8e54cfd8103aaa4",
+    "experiment/intent_round/acceptance.json": "02785aa691429532d57df8c21685117791db7c32d70ae4f5c69544a3306ab9e4",
+    "experiment/intent_round/acceptance.sha256": "a99df42fff5abd539becadea2e83b568ed331262f7c215fc5ebbdbd6ddb324e1",
+    "experiment/intent_round/audit.json": "3957da101572995c3d7bd1fb04e941f2c14768a27808535e15d4af5461c5ba1f",
+    "experiment/intent_round/audit.sha256": "c7f3a41c5f7fefab75ce10ddb9fbf6ba5f0644f8b13db6a4230ee86dfcc49300",
+    "experiment/intent_round/audit_check.py": "d3565afbefbcb18daa2359f5f403eae840e41f0e4122d9027e66ae8ba9ed1ea8",
+    "experiment/intent_round/check.py": "86266e8a99d3a146473fdc4a441efb29a86ff59eb2f98caf465f5f990b652b7a",
+    "experiment/intent_round/compare.py": "155c70770d8023cafe0cad21a4cdbf8d8514a068e50945fe3af12fa16029f729",
+    "experiment/intent_round/dev.json": "160b247f286a4d2cdd652da668d88b2f839ce6dfd9cc070708b29eb0de4a1b2f",
+    "experiment/intent_round/frozen.sha256": "6cb256ed046f055a164cd93e3917841608270791ab3a01a2984e579a28589f48",
+    "experiment/intent_round/holdout.json": "5f11c2747e74a72b89a5b8d84e8b97702174e2b8a8594c7da27b60841dde46d8",
+    "experiment/intent_round/http_check.py": "bc8f85e1f14dd97a94ecda25e5f9984b0a58005e6512fe1121be0e9b1bb1a514",
+    "experiment/intent_round/runner.py": "30c8bd8bea61edd856df1d8e0ee8d09228f382db0955f8093feae6dcaf7d88c4",
+    "experiment/literature_round/consent_boundary/FREEZE.md": "1fae9c3921b1802006a2a30ff3cedec12b33d0eaaa23acff593e8e63d5cc00f9",
+    "experiment/literature_round/consent_boundary/MANIFEST.sha256": "bcf46873455ca64b7df5165a43ddc9af05eb1d187355034bed7d2cf88a579d59",
+    "experiment/literature_round/consent_boundary/SHA256SUMS": "575666f6c46b8c47e10e7c591d3738ad0fd804319261da997e4d0af9e6c44d33",
+    "experiment/literature_round/consent_boundary/cases.json": "cf0e29bf0f06586224c1e6b14cad6fc48dcfd404e664fb2aca369b05175278a7",
+    "experiment/literature_round/consent_boundary/evaluate.py": "5c96722f9ffad5cb45a8061b7193b659d26c78011c8ffee530d53de7f554c47d",
+    "experiment/literature_round/consent_boundary/generate.py": "41bced3ec9c825ed718ec4712ca42241c4090f9143233bd95b187d45b6e0247a",
+    "experiment/literature_round/consent_boundary/run.py": "23f1215158bfd6297155c7ee3eda3672405755b5cc1544fe7801f233a60739f8",
+    "experiment/literature_round/replay.py": "89868e45d3f68ff4e5747b10ea751ed110542ffbbe0f036fa53f6f5358719656",
+    "experiment/literature_round/transfer/SHA256SUMS": "02670278640a56b160c74da7d5937912ed26bc881c9a44a17aa8b3945dd3199d",
+    "experiment/literature_round/transfer/cases.json": "1de246b8633cbc25f516ce8ef6a1002aab48f578e78b43a2f327435728fcb5f2",
+    "experiment/literature_round/transfer/generate.py": "5b3e10f24c9bc9cb1b21b7501e01d6cbe2726053bd14fbc3df68e05e2d41616d",
+    "experiment/literature_round/transfer/run.py": "23f1215158bfd6297155c7ee3eda3672405755b5cc1544fe7801f233a60739f8",
+    "holdout-dec04.json": "80de6059de5f2de0cfe7c12a51d436c9a10879c84d285d013329530735398262",
+    "training/__init__.py": "b87936ec0a27535cf8370b0e2e4b0ebefdd8bff1a525e0ff7174ec6b9c23cf8f",
+    "training/data.py": "2192524da6aff75f2fccfc8718ab487a4bb8bbfa71a05befa9740b29a4593553",
+    "training/fit.py": "9d4e1cfd66a8eb6e57eb8e7b43eaf93270916738c42013410d6e346aa2cd5e8a",
+    "training/prepare.py": "37863ef0b8265a2de33856119304c5c366a29e20191c2410cd6c0cb63c72f4e0",
+    "training/profile.py": "4420fc0a8a139f48f3d3237eaf96110a26b0671e243db71027062fa720e84e95",
+    "training/scenarios.py": "1ba411006f3cfd7b4f4a8e615443f5326be42f5177d5f974e72b485f21a196c9"
+  },
+  "runner_sha256": "b1064f4acecf97505c06c5653326a9f8075b426acf18594a0eea238bd7872593",
+  "blind_sha256": "0ef657906e5968c9ea70e5277a4901f39cc3c1094616c9467d25edfa7de72fda",
+  "base": "Qwen/Qwen3-14B",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "adapter": "/root/autodl-tmp/finservice/runs/14b-sft",
+  "model_name": "Qwen3-14B+lora:3eb94eed9ee0",
+  "model_config": {
+    "model": "Qwen3-14B",
+    "base_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "four_bit": true,
+    "non_thinking_switch": true,
+    "adapter_sha256": "3eb94eed9ee0a41b4e432931557bf28932886f9d6ffe71ff898c2f9e29c905b6",
+    "history_turns": 12
+  },
+  "device": "cuda:0"
+}

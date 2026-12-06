@@ -1,0 +1,7 @@
+torch==2.6.0
+transformers==4.51.3
+sacrebleu==2.5.1
+bert-score==0.3.13
+sentencepiece==0.2.1
+protobuf==6.33.6
+bleurt-pytorch @ git+https://github.com/lucadiliello/bleurt-pytorch.git@279ca1bb4106bde5a89f0f82723197e23d8446cb

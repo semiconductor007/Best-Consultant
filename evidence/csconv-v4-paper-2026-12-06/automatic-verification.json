@@ -1,0 +1,43 @@
+{
+  "source": {
+    "result": "/root/autodl-tmp/csconv-v4-full-20261206.jB20kw/outputs/paper-metrics/final.json",
+    "aligned": "/root/autodl-tmp/csconv-v4-full-20261206.jB20kw/outputs/paper-metrics/aligned.jsonl",
+    "cache": "/root/autodl-tmp/csconv-v4-full-20261206.jB20kw/outputs/paper-metrics/semantic-cache.sqlite",
+    "corpus": "/root/csconv-paper-metrics-20261206/CSConv.json",
+    "customers": "/root/csconv-paper-metrics-20261206/repo/runs/csconv-1855-input/customers.jsonl",
+    "metrics.py": "/root/csconv-paper-metrics-20261206/repo/evaluation/csconv_paper/metrics.py",
+    "align_service.py": "/root/csconv-paper-metrics-20261206/repo/evaluation/csconv_paper/align_service.py",
+    "metrics_watch.py": "/root/csconv-paper-metrics-20261206/repo/evaluation/csconv_paper/metrics_watch.py"
+  },
+  "sha256": {
+    "result": "4c589dfd7c11f2e61768909c91a5b0e5f0a3d27a110555a3019453812c987c93",
+    "aligned": "07902b97f1ae38ab17f9745e01c406e05f4b94197b9bb6d271b60baa1bc9820d",
+    "cache": "f61186f059a8c474710ade39f16adff92f77230276c15547f243e1df80df4095",
+    "corpus": "6f99edead55084986eb8bc7da31f6be0e7a0a8fa82cadb4c7209567fb215a8c9",
+    "customers": "f31445d3583bd202e621026deeb2343ecdcc15ec00d6a7e978eb155f2cae9673",
+    "metrics.py": "455a1fc119858ab7f82d38f29763b65652474e75f323d51962f95d5610c55b53",
+    "align_service.py": "267e8c1adea573238b498ab598650fe198f9bbc500db4248926f4c285cfb2d51",
+    "metrics_watch.py": "d139498adf300793471dcf938e05822f54f98ac40749c70cf12a39ab77c6a79b"
+  },
+  "coverage": {
+    "dialogues_in_dataset": 1855,
+    "dialogues_with_scored_targets": 1855,
+    "customer_turns": 24777,
+    "supporter_reference_turns": 25810,
+    "eligible_targets": 24048,
+    "scored_targets": 24048,
+    "missing_eligible_targets": 0,
+    "empty_responses": 0,
+    "supporter_turns_without_preceding_customer": 1762,
+    "customer_turns_without_following_supporter": 729
+  },
+  "unique_text_pairs": 23992,
+  "independently_recomputed": {
+    "BLEU-2": 4.981381571849994,
+    "BLEU-4": 0.6772054447200159,
+    "ROUGE-L": 9.47618639318498,
+    "BERTScore": 57.81625679143254,
+    "BLEURT": 22.79318542085236
+  },
+  "tolerance_absolute": 1e-08
+}

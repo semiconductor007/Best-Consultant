@@ -1,0 +1,194 @@
+[
+  {
+    "topic": "投诉与纠纷解决",
+    "dialogues": 263,
+    "means_by_judge": {
+      "A": {
+        "accuracy": 42.56653992395437,
+        "helpfulness": 18.813688212927758,
+        "understanding": 18.361216730038024,
+        "coherence": 14.931558935361217,
+        "informativeness": 21.657794676806084,
+        "empathy": 8.03041825095057,
+        "overall": 19.74144486692015
+      },
+      "B": {
+        "accuracy": 41.452471482889734,
+        "helpfulness": 19.220532319391634,
+        "understanding": 18.58555133079848,
+        "coherence": 15.193916349809886,
+        "informativeness": 21.93916349809886,
+        "empathy": 8.155893536121672,
+        "overall": 19.806083650190114
+      }
+    }
+  },
+  {
+    "topic": "风险管理与安全",
+    "dialogues": 266,
+    "means_by_judge": {
+      "A": {
+        "accuracy": 41.6015037593985,
+        "helpfulness": 18.48872180451128,
+        "understanding": 17.112781954887218,
+        "coherence": 14.180451127819548,
+        "informativeness": 20.909774436090224,
+        "empathy": 8.962406015037594,
+        "overall": 19.06766917293233
+      },
+      "B": {
+        "accuracy": 42.830827067669176,
+        "helpfulness": 18.774436090225564,
+        "understanding": 17.537593984962406,
+        "coherence": 14.394736842105264,
+        "informativeness": 21.530075187969924,
+        "empathy": 9.263157894736842,
+        "overall": 19.50375939849624
+      }
+    }
+  },
+  {
+    "topic": "产品咨询",
+    "dialogues": 242,
+    "means_by_judge": {
+      "A": {
+        "accuracy": 40.56611570247934,
+        "helpfulness": 18.34710743801653,
+        "understanding": 17.376033057851238,
+        "coherence": 13.28099173553719,
+        "informativeness": 21.871900826446282,
+        "empathy": 9.421487603305785,
+        "overall": 19.14876033057851
+      },
+      "B": {
+        "accuracy": 40.04132231404959,
+        "helpfulness": 18.00826446280992,
+        "understanding": 17.02892561983471,
+        "coherence": 13.161157024793388,
+        "informativeness": 21.90082644628099,
+        "empathy": 9.582644628099173,
+        "overall": 18.731404958677686
+      }
+    }
+  },
+  {
+    "topic": "财务咨询与规划",
+    "dialogues": 263,
+    "means_by_judge": {
+      "A": {
+        "accuracy": 40.68441064638783,
+        "helpfulness": 17.787072243346007,
+        "understanding": 18.806083650190114,
+        "coherence": 14.193916349809886,
+        "informativeness": 22.342205323193916,
+        "empathy": 8.1787072243346,
+        "overall": 19.11026615969582
+      },
+      "B": {
+        "accuracy": 40.551330798479086,
+        "helpfulness": 17.505703422053234,
+        "understanding": 18.09505703422053,
+        "coherence": 13.889733840304183,
+        "informativeness": 21.76045627376426,
+        "empathy": 8.05703422053232,
+        "overall": 18.76045627376426
+      }
+    }
+  },
+  {
+    "topic": "其它",
+    "dialogues": 50,
+    "means_by_judge": {
+      "A": {
+        "accuracy": 42.12,
+        "helpfulness": 17.0,
+        "understanding": 17.44,
+        "coherence": 16.22,
+        "informativeness": 17.82,
+        "empathy": 14.08,
+        "overall": 18.86
+      },
+      "B": {
+        "accuracy": 39.36,
+        "helpfulness": 15.66,
+        "understanding": 16.2,
+        "coherence": 14.94,
+        "informativeness": 16.92,
+        "empathy": 12.88,
+        "overall": 17.6
+      }
+    }
+  },
+  {
+    "topic": "账户和交易管理",
+    "dialogues": 265,
+    "means_by_judge": {
+      "A": {
+        "accuracy": 34.12075471698113,
+        "helpfulness": 16.29811320754717,
+        "understanding": 16.343396226415095,
+        "coherence": 11.89811320754717,
+        "informativeness": 19.445283018867926,
+        "empathy": 7.683018867924528,
+        "overall": 16.845283018867924
+      },
+      "B": {
+        "accuracy": 34.61132075471698,
+        "helpfulness": 16.539622641509435,
+        "understanding": 16.32075471698113,
+        "coherence": 12.041509433962265,
+        "informativeness": 19.50188679245283,
+        "empathy": 7.660377358490566,
+        "overall": 17.116981132075473
+      }
+    }
+  },
+  {
+    "topic": "营销与推广活动",
+    "dialogues": 211,
+    "means_by_judge": {
+      "A": {
+        "accuracy": 33.21800947867298,
+        "helpfulness": 14.90047393364929,
+        "understanding": 13.800947867298579,
+        "coherence": 11.056872037914692,
+        "informativeness": 17.274881516587676,
+        "empathy": 8.350710900473933,
+        "overall": 15.374407582938389
+      },
+      "B": {
+        "accuracy": 33.41706161137441,
+        "helpfulness": 15.213270142180095,
+        "understanding": 14.203791469194313,
+        "coherence": 11.090047393364928,
+        "informativeness": 17.55924170616114,
+        "empathy": 8.682464454976303,
+        "overall": 15.592417061611375
+      }
+    }
+  },
+  {
+    "topic": "技术支持与在线服务",
+    "dialogues": 295,
+    "means_by_judge": {
+      "A": {
+        "accuracy": 28.152542372881356,
+        "helpfulness": 13.833898305084746,
+        "understanding": 12.75593220338983,
+        "coherence": 9.559322033898304,
+        "informativeness": 12.515254237288136,
+        "empathy": 7.15593220338983,
+        "overall": 13.464406779661017
+      },
+      "B": {
+        "accuracy": 28.501694915254237,
+        "helpfulness": 13.986440677966101,
+        "understanding": 13.101694915254237,
+        "coherence": 9.806779661016948,
+        "informativeness": 12.698305084745762,
+        "empathy": 7.135593220338983,
+        "overall": 13.735593220338982
+      }
+    }
+  }
+]

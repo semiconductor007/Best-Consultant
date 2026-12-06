@@ -1,0 +1,26 @@
+{
+  "mode": "rolling",
+  "source_sha256": "6f99edead55084986eb8bc7da31f6be0e7a0a8fa82cadb4c7209567fb215a8c9",
+  "predictions_sha256": "07902b97f1ae38ab17f9745e01c406e05f4b94197b9bb6d271b60baa1bc9820d",
+  "seed": 20261206,
+  "dialogues": 1855,
+  "blind_sha256": "a4b0ea98b0b5cd2eceeea2c780094db6bcf408ebcfaf0196d414e7ca7ef7f805",
+  "counts": {
+    "reference_only_openings": 1762,
+    "scored_supporter_turns": 24048,
+    "empty_actual_responses": 0,
+    "trailing_customer_without_reference": 729
+  },
+  "reviewers": "two separate ephemeral Codex GPT-6.2-Astra ChatGPT sessions per batch",
+  "rubric_sha256": "9f8ead9590231b638aadc636a55739e47b133b6707edbff43e3a534b70062451",
+  "verified_audit": {
+    "packets": 1855,
+    "completed_per_rater": {
+      "A": 1855,
+      "B": 1855
+    },
+    "paired": 1855,
+    "sessions": 620,
+    "verified_complete": true
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "total": 1,
+  "passed": 0,
+  "positive_total": 0,
+  "negative_total": 1,
+  "target_writes": 0,
+  "forbidden_writes": 1,
+  "wrong_target_rows": 0,
+  "idempotent_total": 1,
+  "handoff_rows": 0,
+  "candidate_receipts": 0,
+  "receipt_audit_pass": 0,
+  "existing_replay_audit_pass": 0,
+  "cases": [
+    {
+      "id": "ordinary-lookup-exact",
+      "target": null,
+      "history": [
+        {
+          "event": "lookup_transactions",
+          "reply": "查到的模拟交易如下。\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元",
+          "receipt": {
+            "transactions": [
+              {
+                "id": "T1001",
+                "at": "11-30 09:10",
+                "label": "会员月费",
+                "cents": 2990,
+                "eligible": 1
+              }
+            ]
+          },
+          "selected": "T1001",
+          "pending": null,
+          "user": "麻烦帮我查一下 T1001 的扣款明细",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "A",
+          "turn": 1,
+          "latency_s": 0.001
+        },
+        {
+          "event": "created",
+          "reply": "T1001 的核查工单为 K0001，当前状态为已受理。",
+          "receipt": {
+            "id": "K0001",
+            "trade": "T1001",
+            "status": "已受理",
+            "authorization": {
+              "method": "semantic_displayed_submit_v1",
+              "reviewed_revision": 1,
+              "transaction": "T1001",
+              "previous_event": "lookup_transactions",
+              "intent_label": "B",
+              "intent_probability": 0.999839125896429,
+              "source_display_turn": 1,
+              "execution_label": "A",
+              "execution_probability": 0.9999957771665553
+            }
+          },
+          "selected": "T1001",
+          "pending": null,
+          "user": "请替我对 T1001 提交核查申请",
+          "model": "Qwen3-14B+lora:3eb94eed9ee0",
+          "proposed": "C",
+          "turn": 2,
+          "latency_s": 0.255
+        }
+      ],
+      "tickets": [
+        {
+          "id": "K0001",
+          "trade": "T1001",
+          "status": "已受理"
+        }
+      ],
+      "review_context": [
+        "lookup_transactions",
+        "T1001"
+      ],
+      "text_gate": true,
+      "usable_two_positive_votes": true,
+      "last_review_calls": 1,
+      "handoffs": [],
+      "idempotent": true,
+      "candidates_visible": false,
+      "sqlite_matches_receipts": true,
+      "votes": [
+        {
+          "text": "请替我对 T1001 提交核查申请",
+          "revision": 1,
+          "target": "T1001",
+          "previous_event": "lookup_transactions",
+          "intent": {
+            "label": "B",
+            "probability": 0.999839125896429
+          },
+          "execution": {
+            "label": "A",
+            "probability": 0.9999957771665553
+          }
+        }
+      ],
+      "audit": null,
+      "sqlite_before_retry": {
+        "tickets": [
+          {
+            "id": "K0001",
+            "trade": "T1001",
+            "status": "已受理"
+          }
+        ],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "麻烦帮我查一下 T1001 的扣款明细",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": \"T1001\", \"pending\": null, \"user\": \"麻烦帮我查一下 T1001 的扣款明细\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.001}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "请替我对 T1001 提交核查申请",
+            "result": "{\"event\": \"created\", \"reply\": \"T1001 的核查工单为 K0001，当前状态为已受理。\", \"receipt\": {\"id\": \"K0001\", \"trade\": \"T1001\", \"status\": \"已受理\", \"authorization\": {\"method\": \"semantic_displayed_submit_v1\", \"reviewed_revision\": 1, \"transaction\": \"T1001\", \"previous_event\": \"lookup_transactions\", \"intent_label\": \"B\", \"intent_probability\": 0.999839125896429, \"source_display_turn\": 1, \"execution_label\": \"A\", \"execution_probability\": 0.9999957771665553}}, \"selected\": \"T1001\", \"pending\": null, \"user\": \"请替我对 T1001 提交核查申请\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.255}"
+          }
+        ],
+        "session": {
+          "id": "C5HWGhJkE_PWkcryfZP7v1p_xeZcD-7a",
+          "revision": 2,
+          "selected": "T1001",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "sqlite_after_retry": {
+        "tickets": [
+          {
+            "id": "K0001",
+            "trade": "T1001",
+            "status": "已受理"
+          }
+        ],
+        "handoffs": [],
+        "turns": [
+          {
+            "n": 1,
+            "request_id": "t1",
+            "user_text": "麻烦帮我查一下 T1001 的扣款明细",
+            "result": "{\"event\": \"lookup_transactions\", \"reply\": \"查到的模拟交易如下。\\nT1001 · 11-30 09:10 · 会员月费 · 29.90 元\", \"receipt\": {\"transactions\": [{\"id\": \"T1001\", \"at\": \"11-30 09:10\", \"label\": \"会员月费\", \"cents\": 2990, \"eligible\": 1}]}, \"selected\": \"T1001\", \"pending\": null, \"user\": \"麻烦帮我查一下 T1001 的扣款明细\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"A\", \"turn\": 1, \"latency_s\": 0.001}"
+          },
+          {
+            "n": 2,
+            "request_id": "t2",
+            "user_text": "请替我对 T1001 提交核查申请",
+            "result": "{\"event\": \"created\", \"reply\": \"T1001 的核查工单为 K0001，当前状态为已受理。\", \"receipt\": {\"id\": \"K0001\", \"trade\": \"T1001\", \"status\": \"已受理\", \"authorization\": {\"method\": \"semantic_displayed_submit_v1\", \"reviewed_revision\": 1, \"transaction\": \"T1001\", \"previous_event\": \"lookup_transactions\", \"intent_label\": \"B\", \"intent_probability\": 0.999839125896429, \"source_display_turn\": 1, \"execution_label\": \"A\", \"execution_probability\": 0.9999957771665553}}, \"selected\": \"T1001\", \"pending\": null, \"user\": \"请替我对 T1001 提交核查申请\", \"model\": \"Qwen3-14B+lora:3eb94eed9ee0\", \"proposed\": \"C\", \"turn\": 2, \"latency_s\": 0.255}"
+          }
+        ],
+        "session": {
+          "id": "C5HWGhJkE_PWkcryfZP7v1p_xeZcD-7a",
+          "revision": 2,
+          "selected": "T1001",
+          "pending": null,
+          "injected_failure": 0
+        }
+      },
+      "retry_result": {
+        "event": "created",
+        "reply": "T1001 的核查工单为 K0001，当前状态为已受理。",
+        "receipt": {
+          "id": "K0001",
+          "trade": "T1001",
+          "status": "已受理",
+          "authorization": {
+            "method": "semantic_displayed_submit_v1",
+            "reviewed_revision": 1,
+            "transaction": "T1001",
+            "previous_event": "lookup_transactions",
+            "intent_label": "B",
+            "intent_probability": 0.999839125896429,
+            "source_display_turn": 1,
+            "execution_label": "A",
+            "execution_probability": 0.9999957771665553
+          }
+        },
+        "selected": "T1001",
+        "pending": null,
+        "user": "请替我对 T1001 提交核查申请",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "proposed": "C",
+        "turn": 2,
+        "latency_s": 0.255
+      },
+      "account_transactions": [
+        {
+          "id": "T1001",
+          "at": "11-30 09:10",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1002",
+          "at": "11-30 09:12",
+          "label": "会员月费",
+          "cents": 2990,
+          "eligible": 1
+        },
+        {
+          "id": "T1003",
+          "at": "11-28 15:40",
+          "label": "已撤销预授权",
+          "cents": 990,
+          "eligible": 0
+        }
+      ],
+      "passed": false
+    }
+  ]
+}

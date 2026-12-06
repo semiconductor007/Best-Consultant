@@ -1,0 +1,75 @@
+{
+  "mode": "service",
+  "coverage": {
+    "dialogues_in_dataset": 1855,
+    "dialogues_with_scored_targets": 1855,
+    "customer_turns": 24777,
+    "supporter_reference_turns": 25810,
+    "eligible_targets": 24048,
+    "scored_targets": 24048,
+    "missing_eligible_targets": 0,
+    "empty_responses": 0,
+    "supporter_turns_without_preceding_customer": 1762,
+    "customer_turns_without_following_supporter": 729
+  },
+  "scores": {
+    "ACC": null,
+    "BLEU-2": 4.981381571849994,
+    "BLEU-4": 0.6772054447200159,
+    "ROUGE-L": 9.47618639318498,
+    "BERTScore": 57.81625679143254,
+    "BLEURT": 22.79318542085236
+  },
+  "scorer": {
+    "scale": "score x 100; raw BLEURT scale is unconstrained",
+    "rouge_and_semantic_aggregation": "one vote per scored supporter utterance",
+    "ACC": "not applicable: the service does not produce a paper strategy prediction",
+    "lexical": {
+      "sacrebleu": "2.5.1",
+      "signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.5.1",
+      "BLEU": "corpus; max orders 2 and 4; single reference",
+      "ROUGE-L": "mean sentence LCS F1; sacreBLEU zh tokens"
+    },
+    "BERTScore": {
+      "model": "google-bert/bert-base-chinese",
+      "revision": "8f23c25b06e129b6c986331a13d8d025a92cf0ea",
+      "files": {
+        "model.safetensors": "3404a1ffd8da507042e8161013ba2a4fc49858b4e3f8fbf5ce5724f94883aec3",
+        "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+        "config.json": "88af762cfb15fa9ce183c84dcbfdc9d635196ba635dfe81f265fdd21d67f4c4c",
+        "tokenizer_config.json": "0f6d13e6f4da6f9e24f22ada6bc3be571123d858d7c0c05a8a7cd55a9c23c2e8"
+      },
+      "metric": "BERTScore F1",
+      "layers": 8,
+      "idf": false,
+      "rescale_with_baseline": false,
+      "use_fast_tokenizer": false,
+      "package": "0.3.13",
+      "transformers": "4.51.3",
+      "torch": "2.6.0+cu124",
+      "device": "cpu"
+    },
+    "BLEURT": {
+      "model": "lucadiliello/BLEURT-20",
+      "revision": "e22b9eb071dcb939da9fff08b20a7e746c72a830",
+      "files": {
+        "pytorch_model.bin": "8fc7075ba7877dfed58990f94fddc98069083df16bf324fbdd7e654bdc8d73bd",
+        "spm.model": "67ce12ea4550e57af39217a75686a61695e34edbb1c9892f82f0b861d73a4482",
+        "config.json": "063f16240da4220baa7189b63bb09fa3933fe3e245cfee37909be8b32716f423",
+        "tokenizer_config.json": "d1529f55571911dacb9a25da6296872cbac2b8371bf569574979f5ea73f7957e",
+        "special_tokens_map.json": "311de3f4eed9d76a43bf0d71f10e62e086ca65ccce9f15d5da0d2098bf519ecc"
+      },
+      "metric": "BLEURT raw logits",
+      "max_length": 512,
+      "package": "0.0.1",
+      "transformers": "4.51.3",
+      "torch": "2.6.0+cu124",
+      "device": "cpu"
+    }
+  },
+  "sha256": {
+    "data": "6f99edead55084986eb8bc7da31f6be0e7a0a8fa82cadb4c7209567fb215a8c9",
+    "predictions": "07902b97f1ae38ab17f9745e01c406e05f4b94197b9bb6d271b60baa1bc9820d",
+    "script": "455a1fc119858ab7f82d38f29763b65652474e75f323d51962f95d5610c55b53"
+  }
+}

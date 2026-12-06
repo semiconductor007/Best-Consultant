@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>扣费服务台</title><link rel="stylesheet" href="/ui.css"><script defer src="/ui.js"></script></head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">¥</span><h1>扣费服务台</h1></div><div id="model" class="model">正在连接</div></header>
+<main>
+  <section class="chat"><div class="sectionbar"><h2>客服对话</h2><button type="button" id="new">新会话</button></div>
+    <div id="messages" class="messages" aria-live="polite"></div>
+    <div id="confirm"></div>
+    <form id="form"><label for="draft">你的问题</label><div class="composer"><textarea id="draft" required maxlength="1200" rows="2" placeholder="例如：帮我查一下昨天的会员扣款"></textarea><button class="primary" id="send" type="submit">发送</button></div><small id="status" aria-live="polite"></small></form>
+  </section>
+  <aside><div class="sectionbar"><h2>模拟账户</h2><span class="date">12 月 1 日</span></div>
+    <h3>交易记录</h3><div id="trades"></div><h3>核查工单</h3><div id="tickets"></div>
+  </aside>
+</main></body></html>

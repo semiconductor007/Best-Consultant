@@ -1,0 +1,157 @@
+--- a/finserve/engine.py
++++ b/finserve/engine.py
+@@ -19,7 +19,7 @@
+ from .scope import GUIDANCE, business_after_decline, handoff_intent
+ from .guidance import scope_answer
+ from .store import Conflict
+-from .submit_review import SubmitReview, conflicting_references, eligible as reviewable_submit
++from .submit_review import DISPLAY_RECEIPTS, SubmitReview, conflicting_references, eligible as reviewable_submit
+ 
+ DRAFT_QUESTION = re.compile(r"如果|假如|要是|只是问|咨询|想了解|想知道|能否|能不能申请|可以申请|"
+                             r"怎么|如何|流程|规则|材料|条件|不要|先别|暂缓|已经申请|状态|进度|说过|取消|撤回")
+@@ -131,7 +131,7 @@
+         action = "G"
+     elif submit_allowed:
+         action = "D"
+-    elif isinstance(submit_review, SubmitReview) and submit_review.previous_event == "lookup_transactions":
++    elif isinstance(submit_review, SubmitReview) and submit_review.previous_event in DISPLAY_RECEIPTS:
+         action = "C"
+     elif (
+         state["pending"]
+@@ -245,7 +245,7 @@
+         elif (
+             not trade
+             or (state["pending"] != target and not (
+-                submit_allowed and submit_review.previous_event == "lookup_transactions" and submit_review.target == target
++                submit_allowed and submit_review.previous_event in DISPLAY_RECEIPTS and submit_review.target == target
+             ))
+             or not (confirms(text, target, previous) or submit_allowed)
+             or not trade["eligible"]
+--- a/finserve/submit_review.py
++++ b/finserve/submit_review.py
+@@ -101,20 +101,48 @@
+     return sum(key in text for key in ORDER_PHRASES) > 1
+ 
+ 
++DISPLAY_RECEIPTS = {"lookup_transactions": "transactions", "need_transaction": "candidates"}
++
++
+ def displayed_target(text, state):
+     if state["pending"] or not state["history"] or DISPLAY_EXCLUSIONS.search(text):
+         return None
+     previous = state["history"][-1]
+-    # Both a fresh transaction listing and the "which transaction?" follow-up
+-    # display the same candidate set; either authorizes a combined
+-    # selection-plus-consent turn.
+-    if previous["event"] not in ("lookup_transactions", "need_transaction"):
+-        return None
+-    rows_shown = previous["receipt"].get("transactions") or previous["receipt"].get("candidates")
+-    if not rows_shown:
+-        return None
++    event = previous["event"]
++    field = DISPLAY_RECEIPTS.get(event)
++    if field is None or previous["turn"] != state["revision"]:
++        return None
++    if any(key != field and key in previous["receipt"] for key in DISPLAY_RECEIPTS.values()):
++        return None
++    rows_shown = previous["receipt"].get(field)
++    if not isinstance(rows_shown, list) or not rows_shown or any(row not in state["transactions"] for row in rows_shown):
++        return None
++    visible = [item.upper() for item in TRADE_ID.findall(previous["reply"])]
++    if event == "need_transaction":
++        if state["selected"] is not None or previous.get("pending") is not None or previous.get("selected") is not None:
++            return None
++        named = {item.upper() for item in TRADE_ID.findall(text)}
++        shown = [row["id"] for row in rows_shown]
++        if (len(named) != 1 or not named.issubset(shown) or shown != visible
++                or len(shown) < 2 or len(set(shown)) != len(shown)):
++            return None
++        for marker in ORDER_PHRASES:
++            if marker in text:
++                ordered = trade_candidates(marker, rows_shown, None, [], inherit_selected=False)
++                if not ordered or len(ordered) != 1 or ordered[0]["id"] not in named:
++                    return None
+     clauses = [c.strip() for c in re.split(r"[，,。；;！!]", text) if c.strip()]
+     filing = [c for c in clauses if FILING.search(c)]
++    approval_to_file = any(
++        (approval := APPROVAL.search(c)) and FILING.search(c[approval.end():])
++        and not FACT_CHECK.search(c[approval.end():]) for c in filing
++    )
++    # Looking up an ordinary transaction does not begin a filing workflow.
++    # A first request to file should prepare a ticket and ask for confirmation.
++    if event == "lookup_transactions" and not (
++        filing and (approval_to_file or any(APPROVAL.fullmatch(c) for c in clauses))
++    ):
++        return None
+ 
+     _softener = re.compile(r"核[查验]一下|复查一下|报一下|办一下")
+ 
+@@ -158,16 +186,13 @@
+ 
+     if not (any(independent_consent(c) for c in clauses)
+             or any(imperative_instruction(c) for c in clauses)
+-            or any(
+-                (approval := APPROVAL.search(c)) and FILING.search(c[approval.end():])
+-                and not FACT_CHECK.search(c[approval.end():]) for c in filing
+-    )):
++            or approval_to_file):
+         return None
+     rows = trade_candidates(text, state["transactions"], None, state["history"], inherit_selected=False)
+     if not rows or len(rows) != 1 or not rows[0]["eligible"]:
+         return None
+     # Equality also checks amount, name and time against the actual receipt.
+-    if rows[0] in rows_shown:
++    if rows[0] in rows_shown and rows[0]["id"] in visible and (event != "need_transaction" or rows[0]["id"] in named):
+         return rows[0]["id"]
+     return None
+ 
+@@ -177,7 +202,7 @@
+     if prepared:
+         return prepared, state["pending"]
+     target = displayed_target(text, state)
+-    return ("lookup_transactions", target) if target else (None, None)
++    return (state["history"][-1]["event"], target) if target else (None, None)
+ 
+ 
+ def stage(state):
+@@ -191,11 +216,6 @@
+     if event == "tool_failed" or (
+         event == "await_confirmation" and previous.get("receipt", {}).get("transaction") == pending
+     ):
+-        return event
+-    # Allow authorization after the system asked which transaction to file for.
+-    # The user selected a transaction in a prior turn; this turn can combine the
+-    # final selection with an explicit instruction to proceed.
+-    if event == "need_transaction" and previous.get("receipt", {}).get("transaction") == pending:
+         return event
+     return None
+ 
+@@ -290,7 +310,7 @@
+                                    and not re.search(r"(?:已|曾|之前|上次)", c))]
+     current_for_read = "，".join(non_filing_clauses) if non_filing_clauses else current
+     read = record_request(current_for_read) in ("A", "E")
+-    if event == "lookup_transactions" and read:
++    if event in DISPLAY_RECEIPTS and read:
+         # A historical read in a separate clause can otherwise mask a later
+         # explicit filing instruction. Any current read request still vetoes.
+         latest = clauses[-1]
+@@ -347,6 +367,9 @@
+     if event == "lookup_transactions":
+         payload["上轮结果"] = "仅已展示交易明细，此前未准备或提交工单"
+         prompt = DISPLAY_INTENT
++    elif event == "need_transaction":
++        payload["上轮结果"] = "已展示候选交易明细并询问选择，此前未准备或提交工单"
++        prompt = DISPLAY_INTENT
+     return [
+         {"role": "system", "content": EXECUTION_PROMPT if cross else prompt},
+         {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
+@@ -378,6 +401,9 @@
+                 "intent_label": self.intent.label, "intent_probability": self.intent.probability}
+         if self.previous_event == "lookup_transactions":
+             data.update(method="semantic_displayed_submit_v1", source_display_turn=self.revision)
++        elif self.previous_event == "need_transaction":
++            data.update(method="semantic_candidate_submit_v1", source_display_turn=self.revision,
++                        source_receipt_field=DISPLAY_RECEIPTS[self.previous_event])
+         if self.execution is not None:
+             data.update(execution_label=self.execution.label, execution_probability=self.execution.probability)
+         return data

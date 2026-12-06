@@ -1,0 +1,17 @@
+{
+  "finserve/__init__.py": "a160d5f790248447006a1adb73320d9d45dd3ce2b70762af7e27accd38d98635",
+  "finserve/backend.py": "71021ab7091998aa8fe5fcb71bbc94eafa5a6cac8402f1e9f18cc2c5ea0bb46c",
+  "finserve/courtesy.py": "ceaa0c886f47a326285f497d541cf69a026aa3fb15a459c8be2f7e18f8fcf216",
+  "finserve/engine.py": "abe5a9a8bb162310c3438532705a0bf5473203323647c287a8f7e008b1b639cd",
+  "finserve/guidance.py": "55bfee170727d3b0709d81805811c6b03ac8c81217909e13d35e95151ab8f0f5",
+  "finserve/handoff.py": "3891f8ce90058b9698115b9f9f27560b9ad81b35dc3fd7ddb2e7066a5b48e6f4",
+  "finserve/handoff_review.py": "ec7c748bc7e28b80d2e0174d3b2e6a659967a0f66ce9ae846d6c39002792dcc0",
+  "finserve/loan_guidance.py": "6557d2b7f857b4678606cc7017607b787f9309fe8a502a50dbd80e9b00d29eff",
+  "finserve/neural.py": "fbd68c45ff0f10f1e86627d541b3812fa1c927bb8b622ec7dc5c9b4670fcfa30",
+  "finserve/policy_intent.py": "57f773bbbaf9542c12c53fd70706cf7c81ccef4642ad40d35325a0176c49c920",
+  "finserve/protocol.py": "128bff70c7ab2501f17c01025141a7504de0d77e2665ee2f4b846827431fee03",
+  "finserve/scope.py": "1a589d27ad1ee4790778daf45632c0c270d63f0ee94a07551e3865bf6af041e0",
+  "finserve/store.py": "2ff3f7e5365b31d50939879ad46e5d57576de7cd72ee51c4286ba8fcd0c0af92",
+  "finserve/submit_review.py": "bd2ea6bfd1048f2404627d25ef2acf383b9e781535478c5072b6953552238f5b",
+  "finserve/web.py": "698ce5efd0cadaccdaafe4ba0400e659680e01e2d1da5d4c6903264bbf7ede55"
+}

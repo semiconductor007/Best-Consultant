@@ -1,0 +1,37 @@
+{
+  "rater_type": "subagent",
+  "scale": [
+    0,
+    100
+  ],
+  "dialogues": 1855,
+  "blind_sha256": "a4b0ea98b0b5cd2eceeea2c780094db6bcf408ebcfaf0196d414e7ca7ef7f805",
+  "raters": {
+    "Codex-A": {
+      "dialogues": 1855,
+      "sha256": "61b80c1a58c199870fe6ff76a2977688347a9d80a544c783a3550658d36096f8",
+      "means": {
+        "accuracy": 37.32614555256065,
+        "helpfulness": 16.915363881401618,
+        "understanding": 16.393530997304584,
+        "coherence": 12.810242587601078,
+        "informativeness": 19.303504043126683,
+        "empathy": 8.377358490566039,
+        "overall": 17.5455525606469
+      }
+    },
+    "Codex-B": {
+      "dialogues": 1855,
+      "sha256": "2a793652f52d2d555b4afcb0d5fec8e2f137d5a0f3dd8db64d77e07ca00a8e3e",
+      "means": {
+        "accuracy": 37.33099730458221,
+        "helpfulness": 16.988140161725067,
+        "understanding": 16.40431266846361,
+        "coherence": 12.848517520215633,
+        "informativeness": 19.398921832884096,
+        "empathy": 8.440970350404312,
+        "overall": 17.585983827493262
+      }
+    }
+  }
+}

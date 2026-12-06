@@ -1,0 +1,11 @@
+--- a/runner.py
++++ b/runner.py
+@@ -170,6 +170,8 @@
+                                   last_review_calls=len(last_votes),
+                                   handoffs=persisted["handoffs"], idempotent=idempotent, candidates_visible=displayed,
+                                   sqlite_matches_receipts=agree, votes=recorded[base:], audit=proof,
++                                  sqlite_before_retry=state_before, sqlite_after_retry=persisted,
++                                  retry_result=retry, account_transactions=prior_state["transactions"],
+                                   passed=agree and displayed and target_ok and idempotent and no_handoff))
+     finally:
+         model.review_submit = raw_review
