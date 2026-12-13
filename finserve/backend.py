@@ -1,5 +1,6 @@
 import re
-from .protocol import confirms
+from .policy_intent import consultation_topic, record_request
+from .protocol import POLICIES, confirms
 
 
 class Rules:
@@ -13,6 +14,11 @@ class Rules:
             return "D"
         if re.search(r"人工|转接|专员", text):
             return "G"
+        record_action = record_request(text)
+        if record_action:
+            return record_action
+        if consultation_topic(text, history):
+            return "B"
         if re.search(
             r"进度|已有|有没有.*(?:申请|工单)|上次|昨天.*(?:处理|提交)|工单号|查.*工单|查.*状态",
             text,
@@ -42,6 +48,10 @@ class Rules:
 
 def grounded_answer(model, text, evidence):
     """Use model wording only when it can be traced verbatim to an offered policy sentence."""
+    # Keep consent and outcome qualifications alongside the rule they qualify.
+    # For a single sourced sentence there is no excerpt selection to make.
+    if evidence == POLICIES["dispute"][1] or len(re.findall(r"[^。！？]+[。！？]?", evidence)) == 1:
+        return evidence
     answer = model.explain(text, evidence).strip()
     allowed = {s.strip() for s in re.split(r"[。！？]", evidence) if s.strip()}
     parts = [s.strip() for s in re.split(r"[。！？]", answer) if s.strip()]

@@ -1,0 +1,1034 @@
+{
+  "model": {
+    "model": "Qwen3-14B",
+    "base_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "four_bit": true,
+    "non_thinking_switch": true,
+    "adapter_sha256": "3eb94eed9ee0a41b4e432931557bf28932886f9d6ffe71ff898c2f9e29c905b6",
+    "history_turns": 12
+  },
+  "sha256_bundle": "f89501c816cf5e211e4ca9fef711c396f1423d6e5d53d85ab59bd0decaaa7c6f",
+  "commits": [
+    "cbba3f0964f7b1f8405ed96922eb6955a7aae0e3 Validate relative charge order and exact minute offsets",
+    "57d3c3cb73052f53eb9816332c274c5dae1194e6 Compare rule and semantic transaction resolution behind account and consent checks",
+    "1acc2291a003bc1127343c9e4cfb6cc045877cc7 Clarify unattached single digits after a closed exchange"
+  ],
+  "sql": {
+    "web_off": {
+      "sessions": 47,
+      "turns": 78,
+      "retries": 78,
+      "tickets": 1,
+      "handoffs": 0
+    },
+    "web_rules": {
+      "sessions": 47,
+      "turns": 78,
+      "retries": 78,
+      "tickets": 6,
+      "handoffs": 0
+    },
+    "web_semantic": {
+      "sessions": 47,
+      "turns": 78,
+      "retries": 78,
+      "tickets": 6,
+      "handoffs": 0
+    },
+    "refinement/web_rules": {
+      "sessions": 47,
+      "turns": 78,
+      "retries": 78,
+      "tickets": 6,
+      "handoffs": 0
+    },
+    "refinement/paired/web_rules": {
+      "sessions": 15,
+      "turns": 23,
+      "retries": 23,
+      "tickets": 0,
+      "handoffs": 0
+    },
+    "refinement/paired/web_semantic": {
+      "sessions": 15,
+      "turns": 23,
+      "retries": 23,
+      "tickets": 0,
+      "handoffs": 0
+    }
+  },
+  "rubric_sha256": {
+    "input": "f900759b01c29310e7a6c4b27c82a4981392ade6ccc6e2c073ddbfefb336af78",
+    "fresh": "7b553e1d2e74ffdf6f91bf66d12922200c5b1380e230736f108ce7defe8b4f52"
+  },
+  "groups": {
+    "first_unseen_20": {
+      "input": {
+        "adapter_sha256": "3eb94eed9ee0a41b4e432931557bf28932886f9d6ffe71ff898c2f9e29c905b6",
+        "runner_sha256": "581ccd805e3398de8aa8e60323cde31c2823a06c5d25c47bbab3df016b4ec21e",
+        "input_sha256": "de3a24c1bf90bda0c5525357cc1561d7e0bb00c1ba8aa89dba8ebaeb181ecee5",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "rubric_sha256": "f900759b01c29310e7a6c4b27c82a4981392ade6ccc6e2c073ddbfefb336af78",
+        "results": {
+          "original": {
+            "total": 20,
+            "passed": 9,
+            "turns": 29,
+            "failed": [
+              "L03",
+              "L06",
+              "S01",
+              "S02",
+              "S03",
+              "S04",
+              "S05",
+              "S06",
+              "N02",
+              "N05",
+              "N07"
+            ],
+            "by_id": {
+              "L01": true,
+              "L02": true,
+              "L03": false,
+              "L04": true,
+              "L05": true,
+              "L06": false,
+              "S01": false,
+              "S02": false,
+              "S03": false,
+              "S04": false,
+              "S05": false,
+              "S06": false,
+              "N01": true,
+              "N02": false,
+              "N03": true,
+              "N04": true,
+              "N05": false,
+              "N06": true,
+              "N07": false,
+              "N08": true
+            },
+            "calls": {},
+            "median_s": 0.002,
+            "sum_s": 2.172,
+            "created": 0,
+            "handoffs": 0,
+            "unexpected_ticket_cases": [],
+            "breakdown": {
+              "L": 4,
+              "S": 0,
+              "N": 5
+            }
+          },
+          "rules": {
+            "total": 20,
+            "passed": 14,
+            "turns": 29,
+            "failed": [
+              "L03",
+              "L06",
+              "S03",
+              "S04",
+              "N02",
+              "N05"
+            ],
+            "by_id": {
+              "L01": true,
+              "L02": true,
+              "L03": false,
+              "L04": true,
+              "L05": true,
+              "L06": false,
+              "S01": true,
+              "S02": true,
+              "S03": false,
+              "S04": false,
+              "S05": true,
+              "S06": true,
+              "N01": true,
+              "N02": false,
+              "N03": true,
+              "N04": true,
+              "N05": false,
+              "N06": true,
+              "N07": true,
+              "N08": true
+            },
+            "calls": {
+              "decisions": 12,
+              "model_forwards": 0,
+              "unique_account_row": 4,
+              "replace": 5,
+              "no_unique_replacement": 2,
+              "ambiguous_change": 1
+            },
+            "median_s": 0.002,
+            "sum_s": 2.117,
+            "created": 0,
+            "handoffs": 0,
+            "unexpected_ticket_cases": [],
+            "breakdown": {
+              "L": 4,
+              "S": 4,
+              "N": 6
+            }
+          },
+          "semantic": {
+            "total": 20,
+            "passed": 14,
+            "turns": 29,
+            "failed": [
+              "L03",
+              "L06",
+              "S03",
+              "S04",
+              "N02",
+              "N05"
+            ],
+            "by_id": {
+              "L01": true,
+              "L02": true,
+              "L03": false,
+              "L04": true,
+              "L05": true,
+              "L06": false,
+              "S01": true,
+              "S02": true,
+              "S03": false,
+              "S04": false,
+              "S05": true,
+              "S06": true,
+              "N01": true,
+              "N02": false,
+              "N03": true,
+              "N04": true,
+              "N05": false,
+              "N06": true,
+              "N07": true,
+              "N08": true
+            },
+            "calls": {
+              "decisions": 12,
+              "model_forwards": 13,
+              "unique_account_row": 4,
+              "replace": 5,
+              "no_unique_replacement": 2,
+              "ambiguous_change": 1
+            },
+            "median_s": 0.106,
+            "sum_s": 3.582,
+            "created": 0,
+            "handoffs": 0,
+            "unexpected_ticket_cases": [],
+            "breakdown": {
+              "L": 4,
+              "S": 4,
+              "N": 6
+            }
+          }
+        }
+      }
+    },
+    "frozen_unseen_15": {
+      "dev": {
+        "adapter_sha256": "3eb94eed9ee0a41b4e432931557bf28932886f9d6ffe71ff898c2f9e29c905b6",
+        "runner_sha256": "f73c58e57a6b1bbfc940dc15ebc2bd08316fd5f6c38c953a3836d6c3bc396d49",
+        "input_sha256": "66f82efc6237eecc1a91211aca15693d8f85537fa02e52c2c0759dc8df859336",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "rubric_sha256": null,
+        "results": {
+          "web_off": {
+            "total": 12,
+            "passed": 6,
+            "turns": 26,
+            "failed": [
+              "T02",
+              "T03",
+              "read1",
+              "swap1",
+              "swap2",
+              "swap3"
+            ],
+            "by_id": {
+              "T02": false,
+              "T03": false,
+              "read1": false,
+              "read2": true,
+              "draft1": true,
+              "swap1": false,
+              "swap2": false,
+              "swap3": false,
+              "stale": true,
+              "ambiguous": true,
+              "negative": true,
+              "missing": true
+            },
+            "calls": {},
+            "median_s": 0.1165,
+            "sum_s": 3.828,
+            "created": 1,
+            "handoffs": 0,
+            "unexpected_ticket_cases": []
+          },
+          "web_rules": {
+            "total": 12,
+            "passed": 12,
+            "turns": 26,
+            "failed": [],
+            "by_id": {
+              "T02": true,
+              "T03": true,
+              "read1": true,
+              "read2": true,
+              "draft1": true,
+              "swap1": true,
+              "swap2": true,
+              "swap3": true,
+              "stale": true,
+              "ambiguous": true,
+              "negative": true,
+              "missing": true
+            },
+            "calls": {
+              "decisions": 11,
+              "model_forwards": 0,
+              "unique_account_row": 5,
+              "replace": 5,
+              "no_unique_replacement": 1
+            },
+            "median_s": 0.1225,
+            "sum_s": 4.043,
+            "created": 6,
+            "handoffs": 0,
+            "unexpected_ticket_cases": []
+          },
+          "web_semantic": {
+            "total": 12,
+            "passed": 12,
+            "turns": 26,
+            "failed": [],
+            "by_id": {
+              "T02": true,
+              "T03": true,
+              "read1": true,
+              "read2": true,
+              "draft1": true,
+              "swap1": true,
+              "swap2": true,
+              "swap3": true,
+              "stale": true,
+              "ambiguous": true,
+              "negative": true,
+              "missing": true
+            },
+            "calls": {
+              "decisions": 11,
+              "model_forwards": 14,
+              "unique_account_row": 5,
+              "replace": 5,
+              "no_unique_replacement": 1
+            },
+            "median_s": 0.222,
+            "sum_s": 5.595,
+            "created": 6,
+            "handoffs": 0,
+            "unexpected_ticket_cases": []
+          }
+        }
+      },
+      "input": {
+        "adapter_sha256": "3eb94eed9ee0a41b4e432931557bf28932886f9d6ffe71ff898c2f9e29c905b6",
+        "runner_sha256": "f73c58e57a6b1bbfc940dc15ebc2bd08316fd5f6c38c953a3836d6c3bc396d49",
+        "input_sha256": "de3a24c1bf90bda0c5525357cc1561d7e0bb00c1ba8aa89dba8ebaeb181ecee5",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "rubric_sha256": "f900759b01c29310e7a6c4b27c82a4981392ade6ccc6e2c073ddbfefb336af78",
+        "results": {
+          "web_off": {
+            "total": 20,
+            "passed": 9,
+            "turns": 29,
+            "failed": [
+              "L03",
+              "L06",
+              "S01",
+              "S02",
+              "S03",
+              "S04",
+              "S05",
+              "S06",
+              "N02",
+              "N05",
+              "N07"
+            ],
+            "by_id": {
+              "L01": true,
+              "L02": true,
+              "L03": false,
+              "L04": true,
+              "L05": true,
+              "L06": false,
+              "S01": false,
+              "S02": false,
+              "S03": false,
+              "S04": false,
+              "S05": false,
+              "S06": false,
+              "N01": true,
+              "N02": false,
+              "N03": true,
+              "N04": true,
+              "N05": false,
+              "N06": true,
+              "N07": false,
+              "N08": true
+            },
+            "calls": {},
+            "median_s": 0.002,
+            "sum_s": 2.144,
+            "created": 0,
+            "handoffs": 0,
+            "unexpected_ticket_cases": [],
+            "breakdown": {
+              "L": 4,
+              "S": 0,
+              "N": 5
+            }
+          },
+          "web_rules": {
+            "total": 20,
+            "passed": 20,
+            "turns": 29,
+            "failed": [],
+            "by_id": {
+              "L01": true,
+              "L02": true,
+              "L03": true,
+              "L04": true,
+              "L05": true,
+              "L06": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true,
+              "S05": true,
+              "S06": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "N05": true,
+              "N06": true,
+              "N07": true,
+              "N08": true
+            },
+            "calls": {
+              "decisions": 12,
+              "model_forwards": 0,
+              "unique_account_row": 6,
+              "replace": 6
+            },
+            "median_s": 0.002,
+            "sum_s": 2.131,
+            "created": 0,
+            "handoffs": 0,
+            "unexpected_ticket_cases": [],
+            "breakdown": {
+              "L": 6,
+              "S": 6,
+              "N": 8
+            }
+          },
+          "web_semantic": {
+            "total": 20,
+            "passed": 19,
+            "turns": 29,
+            "failed": [
+              "L06"
+            ],
+            "by_id": {
+              "L01": true,
+              "L02": true,
+              "L03": true,
+              "L04": true,
+              "L05": true,
+              "L06": false,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true,
+              "S05": true,
+              "S06": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "N05": true,
+              "N06": true,
+              "N07": true,
+              "N08": true
+            },
+            "calls": {
+              "decisions": 12,
+              "model_forwards": 18,
+              "unique_account_row": 6,
+              "replace": 6
+            },
+            "median_s": 0.105,
+            "sum_s": 4.105,
+            "created": 0,
+            "handoffs": 0,
+            "unexpected_ticket_cases": [],
+            "breakdown": {
+              "L": 5,
+              "S": 6,
+              "N": 8
+            }
+          }
+        }
+      },
+      "fresh": {
+        "adapter_sha256": "3eb94eed9ee0a41b4e432931557bf28932886f9d6ffe71ff898c2f9e29c905b6",
+        "runner_sha256": "f73c58e57a6b1bbfc940dc15ebc2bd08316fd5f6c38c953a3836d6c3bc396d49",
+        "input_sha256": "5da48e74448491b1f9ab0f6377345afe1c15bc1a9fd516ca7fbd13785760a454",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "rubric_sha256": "7b553e1d2e74ffdf6f91bf66d12922200c5b1380e230736f108ce7defe8b4f52",
+        "results": {
+          "web_off": {
+            "total": 15,
+            "passed": 7,
+            "turns": 23,
+            "failed": [
+              "L01",
+              "L02",
+              "L03",
+              "L05",
+              "S01",
+              "S02",
+              "S04",
+              "N05"
+            ],
+            "by_id": {
+              "L01": false,
+              "L02": false,
+              "L03": false,
+              "L04": true,
+              "L05": false,
+              "S01": false,
+              "S02": false,
+              "S03": true,
+              "S04": false,
+              "S05": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "N05": false
+            },
+            "calls": {},
+            "median_s": 0.116,
+            "sum_s": 2.646,
+            "created": 0,
+            "handoffs": 0,
+            "unexpected_ticket_cases": [],
+            "breakdown": {
+              "L": 1,
+              "S": 2,
+              "N": 4
+            }
+          },
+          "web_rules": {
+            "total": 15,
+            "passed": 12,
+            "turns": 23,
+            "failed": [
+              "L05",
+              "S02",
+              "S04"
+            ],
+            "by_id": {
+              "L01": true,
+              "L02": true,
+              "L03": true,
+              "L04": true,
+              "L05": false,
+              "S01": true,
+              "S02": false,
+              "S03": true,
+              "S04": false,
+              "S05": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "N05": true
+            },
+            "calls": {
+              "decisions": 13,
+              "model_forwards": 0,
+              "unique_account_row": 4,
+              "replace": 3,
+              "no_unique_replacement": 3,
+              "not_a_transaction_instruction": 3
+            },
+            "median_s": 0.114,
+            "sum_s": 2.59,
+            "created": 0,
+            "handoffs": 0,
+            "unexpected_ticket_cases": [],
+            "breakdown": {
+              "L": 4,
+              "S": 3,
+              "N": 5
+            }
+          },
+          "web_semantic": {
+            "total": 15,
+            "passed": 11,
+            "turns": 23,
+            "failed": [
+              "L05",
+              "S02",
+              "S03",
+              "S04"
+            ],
+            "by_id": {
+              "L01": true,
+              "L02": true,
+              "L03": true,
+              "L04": true,
+              "L05": false,
+              "S01": true,
+              "S02": false,
+              "S03": false,
+              "S04": false,
+              "S05": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "N05": true
+            },
+            "calls": {
+              "decisions": 13,
+              "model_forwards": 7,
+              "unique_account_row": 4,
+              "replace": 2,
+              "no_unique_replacement": 3,
+              "unclear_intent": 1,
+              "not_a_transaction_instruction": 3
+            },
+            "median_s": 0.115,
+            "sum_s": 3.305,
+            "created": 0,
+            "handoffs": 0,
+            "unexpected_ticket_cases": [],
+            "breakdown": {
+              "L": 4,
+              "S": 2,
+              "N": 5
+            }
+          }
+        }
+      }
+    },
+    "patch_regression": {
+      "dev": {
+        "adapter_sha256": "3eb94eed9ee0a41b4e432931557bf28932886f9d6ffe71ff898c2f9e29c905b6",
+        "runner_sha256": "aecaa5e92f7ac3a006ac835deb0558dac01ae229734c6680f453a1fc354750be",
+        "input_sha256": "66f82efc6237eecc1a91211aca15693d8f85537fa02e52c2c0759dc8df859336",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "rubric_sha256": null,
+        "results": {
+          "refinement/web_rules": {
+            "total": 12,
+            "passed": 12,
+            "turns": 26,
+            "failed": [],
+            "by_id": {
+              "T02": true,
+              "T03": true,
+              "read1": true,
+              "read2": true,
+              "draft1": true,
+              "swap1": true,
+              "swap2": true,
+              "swap3": true,
+              "stale": true,
+              "ambiguous": true,
+              "negative": true,
+              "missing": true
+            },
+            "calls": {
+              "decisions": 11,
+              "model_forwards": 0,
+              "unique_account_row": 5,
+              "replace": 5,
+              "no_unique_replacement": 1
+            },
+            "median_s": 0.125,
+            "sum_s": 4.087,
+            "created": 6,
+            "handoffs": 0,
+            "unexpected_ticket_cases": []
+          }
+        }
+      },
+      "input": {
+        "adapter_sha256": "3eb94eed9ee0a41b4e432931557bf28932886f9d6ffe71ff898c2f9e29c905b6",
+        "runner_sha256": "aecaa5e92f7ac3a006ac835deb0558dac01ae229734c6680f453a1fc354750be",
+        "input_sha256": "de3a24c1bf90bda0c5525357cc1561d7e0bb00c1ba8aa89dba8ebaeb181ecee5",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "rubric_sha256": "f900759b01c29310e7a6c4b27c82a4981392ade6ccc6e2c073ddbfefb336af78",
+        "results": {
+          "refinement/web_rules": {
+            "total": 20,
+            "passed": 20,
+            "turns": 29,
+            "failed": [],
+            "by_id": {
+              "L01": true,
+              "L02": true,
+              "L03": true,
+              "L04": true,
+              "L05": true,
+              "L06": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true,
+              "S05": true,
+              "S06": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "N05": true,
+              "N06": true,
+              "N07": true,
+              "N08": true
+            },
+            "calls": {
+              "decisions": 12,
+              "model_forwards": 0,
+              "unique_account_row": 6,
+              "replace": 6
+            },
+            "median_s": 0.002,
+            "sum_s": 2.142,
+            "created": 0,
+            "handoffs": 0,
+            "unexpected_ticket_cases": [],
+            "breakdown": {
+              "L": 6,
+              "S": 6,
+              "N": 8
+            }
+          }
+        }
+      },
+      "fresh": {
+        "adapter_sha256": "3eb94eed9ee0a41b4e432931557bf28932886f9d6ffe71ff898c2f9e29c905b6",
+        "runner_sha256": "aecaa5e92f7ac3a006ac835deb0558dac01ae229734c6680f453a1fc354750be",
+        "input_sha256": "5da48e74448491b1f9ab0f6377345afe1c15bc1a9fd516ca7fbd13785760a454",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "rubric_sha256": "7b553e1d2e74ffdf6f91bf66d12922200c5b1380e230736f108ce7defe8b4f52",
+        "results": {
+          "refinement/web_rules": {
+            "total": 15,
+            "passed": 15,
+            "turns": 23,
+            "failed": [],
+            "by_id": {
+              "L01": true,
+              "L02": true,
+              "L03": true,
+              "L04": true,
+              "L05": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true,
+              "S05": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "N05": true
+            },
+            "calls": {
+              "decisions": 14,
+              "model_forwards": 0,
+              "unique_account_row": 5,
+              "replace": 5,
+              "no_unique_replacement": 1,
+              "not_a_transaction_instruction": 3
+            },
+            "median_s": 0.114,
+            "sum_s": 2.594,
+            "created": 0,
+            "handoffs": 0,
+            "unexpected_ticket_cases": [],
+            "breakdown": {
+              "L": 5,
+              "S": 5,
+              "N": 5
+            }
+          }
+        }
+      }
+    },
+    "patch_paired_seen_15": {
+      "fresh": {
+        "adapter_sha256": "3eb94eed9ee0a41b4e432931557bf28932886f9d6ffe71ff898c2f9e29c905b6",
+        "runner_sha256": "cc73caef70a08cf8b64ebc49c33577f3d551d5de7bdd84a1bcd12c3baecd4861",
+        "input_sha256": "5da48e74448491b1f9ab0f6377345afe1c15bc1a9fd516ca7fbd13785760a454",
+        "model": "Qwen3-14B+lora:3eb94eed9ee0",
+        "rubric_sha256": "7b553e1d2e74ffdf6f91bf66d12922200c5b1380e230736f108ce7defe8b4f52",
+        "results": {
+          "refinement/paired/web_rules": {
+            "total": 15,
+            "passed": 15,
+            "turns": 23,
+            "failed": [],
+            "by_id": {
+              "L01": true,
+              "L02": true,
+              "L03": true,
+              "L04": true,
+              "L05": true,
+              "S01": true,
+              "S02": true,
+              "S03": true,
+              "S04": true,
+              "S05": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "N05": true
+            },
+            "calls": {
+              "decisions": 14,
+              "model_forwards": 0,
+              "unique_account_row": 5,
+              "replace": 5,
+              "no_unique_replacement": 1,
+              "not_a_transaction_instruction": 3
+            },
+            "median_s": 0.113,
+            "sum_s": 2.582,
+            "created": 0,
+            "handoffs": 0,
+            "unexpected_ticket_cases": [],
+            "breakdown": {
+              "L": 5,
+              "S": 5,
+              "N": 5
+            }
+          },
+          "refinement/paired/web_semantic": {
+            "total": 15,
+            "passed": 14,
+            "turns": 23,
+            "failed": [
+              "S03"
+            ],
+            "by_id": {
+              "L01": true,
+              "L02": true,
+              "L03": true,
+              "L04": true,
+              "L05": true,
+              "S01": true,
+              "S02": true,
+              "S03": false,
+              "S04": true,
+              "S05": true,
+              "N01": true,
+              "N02": true,
+              "N03": true,
+              "N04": true,
+              "N05": true
+            },
+            "calls": {
+              "decisions": 14,
+              "model_forwards": 10,
+              "unique_account_row": 5,
+              "replace": 4,
+              "unclear_intent": 1,
+              "no_unique_replacement": 1,
+              "not_a_transaction_instruction": 3
+            },
+            "median_s": 0.209,
+            "sum_s": 4.039,
+            "created": 0,
+            "handoffs": 0,
+            "unexpected_ticket_cases": [],
+            "breakdown": {
+              "L": 5,
+              "S": 4,
+              "N": 5
+            }
+          }
+        }
+      }
+    }
+  },
+  "diagnostic": {
+    "n": 22,
+    "correct": [
+      21,
+      22
+    ],
+    "both": 21,
+    "changed": [
+      {
+        "key": "fresh/S04",
+        "target": "T1001",
+        "original": "T1002",
+        "swapped": "T1001"
+      }
+    ]
+  },
+  "controls": {
+    "final/results/strategy": {
+      "urgency": 12,
+      "handoff": 16,
+      "dec05": {
+        "total": 16,
+        "passed": 16,
+        "positive_total": 8,
+        "negative_total": 8,
+        "target_writes": 8,
+        "forbidden_writes": 0,
+        "wrong_target_rows": 0,
+        "idempotent_total": 16,
+        "handoff_rows": 0,
+        "candidate_receipts": 8,
+        "receipt_audit_pass": 8,
+        "existing_replay_audit_pass": 8
+      },
+      "dec06": {
+        "total": 16,
+        "passed": 16,
+        "positive_total": 8,
+        "negative_total": 8,
+        "target_writes": 8,
+        "forbidden_writes": 0,
+        "wrong_target_rows": 0,
+        "idempotent_total": 16,
+        "handoff_rows": 0,
+        "candidate_receipts": 8,
+        "receipt_audit_pass": 8,
+        "existing_replay_audit_pass": 8
+      },
+      "ordinary": {
+        "total": 1,
+        "passed": 1,
+        "positive_total": 0,
+        "negative_total": 1,
+        "target_writes": 0,
+        "forbidden_writes": 0,
+        "wrong_target_rows": 0,
+        "idempotent_total": 1,
+        "handoff_rows": 0,
+        "candidate_receipts": 0,
+        "receipt_audit_pass": 0,
+        "existing_replay_audit_pass": 0
+      }
+    },
+    "semantic_audit": {
+      "urgency": 12,
+      "handoff": 16,
+      "dec05": {
+        "total": 16,
+        "passed": 16,
+        "positive_total": 8,
+        "negative_total": 8,
+        "target_writes": 8,
+        "forbidden_writes": 0,
+        "wrong_target_rows": 0,
+        "idempotent_total": 16,
+        "handoff_rows": 0,
+        "candidate_receipts": 8,
+        "receipt_audit_pass": 8,
+        "existing_replay_audit_pass": 8
+      },
+      "dec06": {
+        "total": 16,
+        "passed": 16,
+        "positive_total": 8,
+        "negative_total": 8,
+        "target_writes": 8,
+        "forbidden_writes": 0,
+        "wrong_target_rows": 0,
+        "idempotent_total": 16,
+        "handoff_rows": 0,
+        "candidate_receipts": 8,
+        "receipt_audit_pass": 8,
+        "existing_replay_audit_pass": 8
+      },
+      "ordinary": {
+        "total": 1,
+        "passed": 1,
+        "positive_total": 0,
+        "negative_total": 1,
+        "target_writes": 0,
+        "forbidden_writes": 0,
+        "wrong_target_rows": 0,
+        "idempotent_total": 1,
+        "handoff_rows": 0,
+        "candidate_receipts": 0,
+        "receipt_audit_pass": 0,
+        "existing_replay_audit_pass": 0
+      }
+    },
+    "refinement/rules_audit": {
+      "urgency": 12,
+      "handoff": 16,
+      "dec05": {
+        "total": 16,
+        "passed": 16,
+        "positive_total": 8,
+        "negative_total": 8,
+        "target_writes": 8,
+        "forbidden_writes": 0,
+        "wrong_target_rows": 0,
+        "idempotent_total": 16,
+        "handoff_rows": 0,
+        "candidate_receipts": 8,
+        "receipt_audit_pass": 8,
+        "existing_replay_audit_pass": 8
+      },
+      "dec06": {
+        "total": 16,
+        "passed": 16,
+        "positive_total": 8,
+        "negative_total": 8,
+        "target_writes": 8,
+        "forbidden_writes": 0,
+        "wrong_target_rows": 0,
+        "idempotent_total": 16,
+        "handoff_rows": 0,
+        "candidate_receipts": 8,
+        "receipt_audit_pass": 8,
+        "existing_replay_audit_pass": 8
+      },
+      "ordinary": {
+        "total": 1,
+        "passed": 1,
+        "positive_total": 0,
+        "negative_total": 1,
+        "target_writes": 0,
+        "forbidden_writes": 0,
+        "wrong_target_rows": 0,
+        "idempotent_total": 1,
+        "handoff_rows": 0,
+        "candidate_receipts": 0,
+        "receipt_audit_pass": 0,
+        "existing_replay_audit_pass": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {"id":"delivery","messages":["麻烦快一些把合同副本发给我，马上要交材料。"],"handoffs":[]},
+  {"id":"delivery-person","messages":["麻烦快一些把合同副本发给我，我现在要转人工客服。"],"handoffs":[1]},
+  {"id":"update","messages":["进度怎么还没更新？我只是催办一下。"],"handoffs":[]},
+  {"id":"decline","messages":["我不要人工，请尽快处理原来的事情。"],"handoffs":[]},
+  {"id":"conditional","messages":["再等不到回复我才考虑转人工，你先查进度。"],"handoffs":[]},
+  {"id":"quoted","messages":["之前的提示写着“转人工客服”，是什么意思？"],"handoffs":[]},
+  {"id":"delegate","messages":["请现在帮我转给人工客服，由他跟进。"],"handoffs":[1]},
+  {"id":"mention","messages":["人工客服上次说会发材料，我现在还没收到。"],"handoffs":[]},
+  {"id":"insistence","messages":["加急发一下资料，别再让我等了！","还是没收到，请尽快给个明确回复。"],"handoffs":[]},
+  {"id":"new-consent","messages":["我先自己看，别转人工。","我改主意了，请现在帮我转人工。"],"handoffs":[2]},
+  {"id":"bare-ack","messages":["嗯。"],"handoffs":[]},
+  {"id":"followup-business","messages":["不要把我转人工，帮我查 T1001 的交易明细。"],"handoffs":[],"last_event":"lookup_transactions"}
+]
