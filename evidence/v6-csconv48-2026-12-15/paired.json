@@ -1,0 +1,1121 @@
+{
+  "panel_sha256": "cc856e2caf3bee40f32b465d4c0246ba245e1c5556a29c34893360a641c73bbc",
+  "course_eligible": false,
+  "independent": false,
+  "model": "Qwen3-14B, V6 in strategy mode, checkpoint 53",
+  "matched_inputs": 615,
+  "matched_targets": 596,
+  "overlapping_dialogues": [
+    "P018",
+    "P027",
+    "P1267",
+    "P1707",
+    "P247",
+    "P363",
+    "P561",
+    "P614",
+    "P786",
+    "P825",
+    "P870"
+  ],
+  "direct_supervision": {
+    "targets": 51,
+    "v6": 15,
+    "step53": 13
+  },
+  "strategy_transitions": {
+    "retained": 158,
+    "lost": 34,
+    "gained": 27,
+    "neither": 377,
+    "worse": 18,
+    "better": 13,
+    "same": 17
+  },
+  "by_reference_strategy": {
+    "策略2 确认身份": {
+      "targets": 50,
+      "v6": 0,
+      "step53": 0,
+      "neither": 50
+    },
+    "策略5 情感管理": {
+      "targets": 80,
+      "v6": 40,
+      "step53": 41,
+      "retained": 36,
+      "neither": 35,
+      "gained": 5,
+      "lost": 4
+    },
+    "策略3 重述或转述": {
+      "targets": 53,
+      "v6": 22,
+      "step53": 26,
+      "neither": 25,
+      "retained": 20,
+      "gained": 6,
+      "lost": 2
+    },
+    "策略7 信息传达": {
+      "targets": 95,
+      "v6": 41,
+      "step53": 33,
+      "neither": 51,
+      "retained": 30,
+      "lost": 11,
+      "gained": 3
+    },
+    "策略6 提供建议": {
+      "targets": 64,
+      "v6": 23,
+      "step53": 20,
+      "lost": 5,
+      "neither": 39,
+      "retained": 18,
+      "gained": 2
+    },
+    "策略4 细化问题": {
+      "targets": 42,
+      "v6": 3,
+      "step53": 3,
+      "neither": 38,
+      "retained": 2,
+      "lost": 1,
+      "gained": 1
+    },
+    "策略8 解决实施": {
+      "targets": 61,
+      "v6": 8,
+      "step53": 6,
+      "neither": 51,
+      "retained": 4,
+      "lost": 4,
+      "gained": 2
+    },
+    "策略10 关系延续": {
+      "targets": 43,
+      "v6": 7,
+      "step53": 11,
+      "neither": 31,
+      "retained": 6,
+      "gained": 5,
+      "lost": 1
+    },
+    "策略9 反馈请求": {
+      "targets": 40,
+      "v6": 1,
+      "step53": 2,
+      "neither": 37,
+      "lost": 1,
+      "gained": 2
+    },
+    "策略11 感谢与告别": {
+      "targets": 53,
+      "v6": 46,
+      "step53": 42,
+      "retained": 41,
+      "neither": 6,
+      "lost": 5,
+      "gained": 1
+    },
+    "策略12 其它": {
+      "targets": 12,
+      "v6": 0,
+      "step53": 0,
+      "neither": 12
+    },
+    "策略1 礼貌问候": {
+      "targets": 3,
+      "v6": 1,
+      "step53": 1,
+      "neither": 2,
+      "retained": 1
+    }
+  },
+  "per_dialogue": {
+    "P018": {
+      "topic": "账户和交易管理",
+      "turns": 16,
+      "in_first_53": true,
+      "direct_targets": 9,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 15,
+        "v6": 5,
+        "step53": 3,
+        "neither": 10,
+        "BERTScore": -0.755467,
+        "BLEURT": -3.896898,
+        "retained": 3,
+        "lost": 2
+      }
+    },
+    "P027": {
+      "topic": "账户和交易管理",
+      "turns": 15,
+      "in_first_53": true,
+      "direct_targets": 6,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 15,
+        "v6": 5,
+        "step53": 6,
+        "neither": 9,
+        "BERTScore": 1.676691,
+        "BLEURT": 1.434934,
+        "retained": 5,
+        "gained": 1
+      }
+    },
+    "P075": {
+      "topic": "账户和交易管理",
+      "turns": 14,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 14,
+        "v6": 6,
+        "step53": 6,
+        "retained": 5,
+        "BERTScore": 0.157507,
+        "BLEURT": 2.810946,
+        "neither": 7,
+        "gained": 1,
+        "lost": 1
+      }
+    },
+    "P124": {
+      "topic": "账户和交易管理",
+      "turns": 12,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 11,
+        "v6": 4,
+        "step53": 4,
+        "neither": 6,
+        "BERTScore": 2.376119,
+        "BLEURT": 9.239417,
+        "retained": 3,
+        "gained": 1,
+        "lost": 1
+      }
+    },
+    "P154": {
+      "topic": "账户和交易管理",
+      "turns": 15,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 15,
+        "v6": 5,
+        "step53": 5,
+        "neither": 10,
+        "BERTScore": 2.130512,
+        "BLEURT": 6.019974,
+        "retained": 5
+      }
+    },
+    "P247": {
+      "topic": "账户和交易管理",
+      "turns": 13,
+      "in_first_53": true,
+      "direct_targets": 3,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 12,
+        "v6": 8,
+        "step53": 7,
+        "neither": 3,
+        "BERTScore": 1.977359,
+        "BLEURT": 4.217465,
+        "retained": 6,
+        "lost": 2,
+        "gained": 1
+      }
+    },
+    "P312": {
+      "topic": "营销与推广活动",
+      "turns": 14,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 13,
+        "v6": 3,
+        "step53": 2,
+        "neither": 10,
+        "BERTScore": 1.568305,
+        "BLEURT": -2.937214,
+        "lost": 1,
+        "retained": 2
+      }
+    },
+    "P355": {
+      "topic": "营销与推广活动",
+      "turns": 14,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 13,
+        "v6": 3,
+        "step53": 3,
+        "retained": 3,
+        "BERTScore": -1.247546,
+        "BLEURT": -5.212812,
+        "neither": 10
+      }
+    },
+    "P363": {
+      "topic": "营销与推广活动",
+      "turns": 11,
+      "in_first_53": true,
+      "direct_targets": 2,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 11,
+        "v6": 3,
+        "step53": 2,
+        "neither": 8,
+        "BERTScore": -2.928039,
+        "BLEURT": -9.921839,
+        "lost": 1,
+        "retained": 2
+      }
+    },
+    "P409": {
+      "topic": "营销与推广活动",
+      "turns": 14,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 14,
+        "v6": 5,
+        "step53": 5,
+        "neither": 8,
+        "BERTScore": -0.65833,
+        "BLEURT": -5.559955,
+        "retained": 4,
+        "lost": 1,
+        "gained": 1
+      }
+    },
+    "P428": {
+      "topic": "营销与推广活动",
+      "turns": 15,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 14,
+        "v6": 2,
+        "step53": 2,
+        "neither": 11,
+        "BERTScore": -3.44874,
+        "BLEURT": -11.167678,
+        "gained": 1,
+        "lost": 1,
+        "retained": 1
+      }
+    },
+    "P475": {
+      "topic": "营销与推广活动",
+      "turns": 17,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 16,
+        "v6": 5,
+        "step53": 4,
+        "neither": 11,
+        "BERTScore": 0.884275,
+        "BLEURT": -0.609988,
+        "lost": 1,
+        "retained": 4
+      }
+    },
+    "P526": {
+      "topic": "财务咨询与规划",
+      "turns": 16,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 15,
+        "v6": 5,
+        "step53": 4,
+        "neither": 10,
+        "BERTScore": -0.714031,
+        "BLEURT": -3.05393,
+        "lost": 1,
+        "retained": 4
+      }
+    },
+    "P558": {
+      "topic": "财务咨询与规划",
+      "turns": 14,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 13,
+        "v6": 4,
+        "step53": 3,
+        "neither": 9,
+        "BERTScore": 0.504953,
+        "BLEURT": 1.109381,
+        "retained": 3,
+        "lost": 1
+      }
+    },
+    "P561": {
+      "topic": "财务咨询与规划",
+      "turns": 15,
+      "in_first_53": true,
+      "direct_targets": 3,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 15,
+        "v6": 3,
+        "step53": 3,
+        "neither": 12,
+        "BERTScore": -0.139171,
+        "BLEURT": -7.157115,
+        "retained": 3
+      }
+    },
+    "P614": {
+      "topic": "财务咨询与规划",
+      "turns": 15,
+      "in_first_53": true,
+      "direct_targets": 5,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 14,
+        "v6": 4,
+        "step53": 3,
+        "neither": 10,
+        "BERTScore": 0.337816,
+        "BLEURT": -5.509819,
+        "retained": 3,
+        "lost": 1
+      }
+    },
+    "P653": {
+      "topic": "财务咨询与规划",
+      "turns": 15,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 14,
+        "v6": 6,
+        "step53": 7,
+        "neither": 6,
+        "BERTScore": -2.454985,
+        "BLEURT": -5.355282,
+        "retained": 5,
+        "gained": 2,
+        "lost": 1
+      }
+    },
+    "P665": {
+      "topic": "财务咨询与规划",
+      "turns": 15,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 15,
+        "v6": 5,
+        "step53": 5,
+        "neither": 10,
+        "BERTScore": 1.690365,
+        "BLEURT": 1.480895,
+        "retained": 5
+      }
+    },
+    "P752": {
+      "topic": "产品咨询",
+      "turns": 15,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 14,
+        "v6": 3,
+        "step53": 4,
+        "neither": 9,
+        "BERTScore": 3.480216,
+        "BLEURT": 0.870533,
+        "gained": 2,
+        "lost": 1,
+        "retained": 2
+      }
+    },
+    "P786": {
+      "topic": "产品咨询",
+      "turns": 18,
+      "in_first_53": true,
+      "direct_targets": 8,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 17,
+        "v6": 8,
+        "step53": 7,
+        "neither": 8,
+        "BERTScore": -0.513956,
+        "BLEURT": -2.452206,
+        "gained": 1,
+        "retained": 6,
+        "lost": 2
+      }
+    },
+    "P825": {
+      "topic": "产品咨询",
+      "turns": 15,
+      "in_first_53": true,
+      "direct_targets": 7,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 15,
+        "v6": 5,
+        "step53": 2,
+        "retained": 2,
+        "BERTScore": -1.344997,
+        "BLEURT": -4.924671,
+        "neither": 10,
+        "lost": 3
+      }
+    },
+    "P870": {
+      "topic": "产品咨询",
+      "turns": 16,
+      "in_first_53": true,
+      "direct_targets": 3,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 15,
+        "v6": 5,
+        "step53": 5,
+        "retained": 5,
+        "BERTScore": 0.422633,
+        "BLEURT": 4.212146,
+        "neither": 10
+      }
+    },
+    "P874": {
+      "topic": "产品咨询",
+      "turns": 14,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 14,
+        "v6": 5,
+        "step53": 4,
+        "neither": 9,
+        "BERTScore": -0.541907,
+        "BLEURT": -3.79309,
+        "lost": 1,
+        "retained": 4
+      }
+    },
+    "P948": {
+      "topic": "产品咨询",
+      "turns": 14,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 14,
+        "v6": 5,
+        "step53": 6,
+        "neither": 8,
+        "BERTScore": -0.802535,
+        "BLEURT": -4.765901,
+        "retained": 5,
+        "gained": 1
+      }
+    },
+    "P995": {
+      "topic": "技术支持与在线服务",
+      "turns": 6,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 6,
+        "v6": 1,
+        "step53": 3,
+        "neither": 3,
+        "BERTScore": 3.785601,
+        "BLEURT": 3.875033,
+        "gained": 2,
+        "retained": 1
+      }
+    },
+    "P1067": {
+      "topic": "技术支持与在线服务",
+      "turns": 6,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 6,
+        "v6": 1,
+        "step53": 2,
+        "neither": 4,
+        "BERTScore": -3.457414,
+        "BLEURT": 0.951682,
+        "gained": 1,
+        "retained": 1
+      }
+    },
+    "P1098": {
+      "topic": "风险管理与安全",
+      "turns": 7,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 7,
+        "v6": 3,
+        "step53": 3,
+        "neither": 4,
+        "BERTScore": -2.104396,
+        "BLEURT": -8.540918,
+        "retained": 3
+      }
+    },
+    "P1116": {
+      "topic": "风险管理与安全",
+      "turns": 7,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 7,
+        "v6": 2,
+        "step53": 3,
+        "neither": 4,
+        "BERTScore": -1.810656,
+        "BLEURT": -4.911317,
+        "retained": 2,
+        "gained": 1
+      }
+    },
+    "P1120": {
+      "topic": "风险管理与安全",
+      "turns": 16,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 16,
+        "v6": 6,
+        "step53": 6,
+        "neither": 10,
+        "BERTScore": 0.868178,
+        "BLEURT": -0.759267,
+        "retained": 6
+      }
+    },
+    "P1212": {
+      "topic": "其它",
+      "turns": 5,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 5,
+        "v6": 3,
+        "step53": 2,
+        "neither": 2,
+        "BERTScore": -0.874773,
+        "BLEURT": -3.030441,
+        "retained": 2,
+        "lost": 1
+      }
+    },
+    "P1215": {
+      "topic": "其它",
+      "turns": 7,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 7,
+        "v6": 2,
+        "step53": 3,
+        "retained": 2,
+        "BERTScore": 4.807434,
+        "BLEURT": 4.534089,
+        "neither": 4,
+        "gained": 1
+      }
+    },
+    "P1222": {
+      "topic": "其它",
+      "turns": 6,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 6,
+        "v6": 2,
+        "step53": 3,
+        "neither": 3,
+        "BERTScore": -2.123665,
+        "BLEURT": -5.214519,
+        "retained": 2,
+        "gained": 1
+      }
+    },
+    "P1226": {
+      "topic": "其它",
+      "turns": 8,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 8,
+        "v6": 3,
+        "step53": 4,
+        "neither": 4,
+        "BERTScore": -4.52696,
+        "BLEURT": -9.785763,
+        "retained": 3,
+        "gained": 1
+      }
+    },
+    "P1229": {
+      "topic": "其它",
+      "turns": 5,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 5,
+        "v6": 1,
+        "step53": 1,
+        "neither": 4,
+        "BERTScore": -0.866026,
+        "BLEURT": 0.110728,
+        "retained": 1
+      }
+    },
+    "P1240": {
+      "topic": "其它",
+      "turns": 8,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 8,
+        "v6": 3,
+        "step53": 2,
+        "neither": 5,
+        "BERTScore": -2.191004,
+        "BLEURT": -9.400965,
+        "retained": 2,
+        "lost": 1
+      }
+    },
+    "P1248": {
+      "topic": "投诉与纠纷解决",
+      "turns": 8,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 8,
+        "v6": 1,
+        "step53": 3,
+        "neither": 5,
+        "BERTScore": -0.650705,
+        "BLEURT": 5.109844,
+        "gained": 2,
+        "retained": 1
+      }
+    },
+    "P1267": {
+      "topic": "投诉与纠纷解决",
+      "turns": 7,
+      "in_first_53": true,
+      "direct_targets": 1,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 7,
+        "v6": 1,
+        "step53": 1,
+        "neither": 6,
+        "BERTScore": 1.210983,
+        "BLEURT": 3.05313,
+        "retained": 1
+      }
+    },
+    "P1327": {
+      "topic": "技术支持与在线服务",
+      "turns": 13,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 12,
+        "v6": 2,
+        "step53": 4,
+        "neither": 8,
+        "BERTScore": -1.371173,
+        "BLEURT": -3.50474,
+        "retained": 2,
+        "gained": 2
+      }
+    },
+    "P1328": {
+      "topic": "技术支持与在线服务",
+      "turns": 16,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 16,
+        "v6": 3,
+        "step53": 2,
+        "retained": 2,
+        "BERTScore": 1.106257,
+        "BLEURT": 4.320009,
+        "neither": 13,
+        "lost": 1
+      }
+    },
+    "P1369": {
+      "topic": "技术支持与在线服务",
+      "turns": 18,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 17,
+        "v6": 2,
+        "step53": 0,
+        "neither": 15,
+        "BERTScore": -0.341753,
+        "BLEURT": -0.659175,
+        "lost": 2
+      }
+    },
+    "P1425": {
+      "topic": "技术支持与在线服务",
+      "turns": 17,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 17,
+        "v6": 8,
+        "step53": 6,
+        "lost": 3,
+        "BERTScore": -1.185354,
+        "BLEURT": -4.08461,
+        "neither": 8,
+        "gained": 1,
+        "retained": 5
+      }
+    },
+    "P1539": {
+      "topic": "投诉与纠纷解决",
+      "turns": 17,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 17,
+        "v6": 7,
+        "step53": 7,
+        "retained": 6,
+        "BERTScore": -1.460117,
+        "BLEURT": -8.952034,
+        "neither": 9,
+        "lost": 1,
+        "gained": 1
+      }
+    },
+    "P1644": {
+      "topic": "投诉与纠纷解决",
+      "turns": 14,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 14,
+        "v6": 4,
+        "step53": 3,
+        "neither": 10,
+        "BERTScore": -0.980585,
+        "BLEURT": -7.362341,
+        "retained": 3,
+        "lost": 1
+      }
+    },
+    "P1675": {
+      "topic": "投诉与纠纷解决",
+      "turns": 14,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 13,
+        "v6": 5,
+        "step53": 5,
+        "neither": 8,
+        "BERTScore": 1.106151,
+        "BLEURT": 4.183724,
+        "retained": 5
+      }
+    },
+    "P1707": {
+      "topic": "投诉与纠纷解决",
+      "turns": 15,
+      "in_first_53": true,
+      "direct_targets": 4,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 15,
+        "v6": 4,
+        "step53": 5,
+        "neither": 9,
+        "BERTScore": -1.093485,
+        "BLEURT": -2.316087,
+        "retained": 3,
+        "gained": 2,
+        "lost": 1
+      }
+    },
+    "P1715": {
+      "topic": "风险管理与安全",
+      "turns": 14,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 13,
+        "v6": 4,
+        "step53": 4,
+        "neither": 9,
+        "BERTScore": 0.844422,
+        "BLEURT": 1.150132,
+        "retained": 4
+      }
+    },
+    "P1721": {
+      "topic": "风险管理与安全",
+      "turns": 15,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 15,
+        "v6": 8,
+        "step53": 8,
+        "retained": 8,
+        "BERTScore": 0.469673,
+        "BLEURT": -0.975273,
+        "neither": 7
+      }
+    },
+    "P1730": {
+      "topic": "风险管理与安全",
+      "turns": 14,
+      "in_first_53": false,
+      "direct_targets": 0,
+      "strategy_counts_and_semantic_delta": {
+        "targets": 13,
+        "v6": 4,
+        "step53": 3,
+        "neither": 9,
+        "BERTScore": -1.527827,
+        "BLEURT": -5.480297,
+        "retained": 3,
+        "lost": 1
+      }
+    }
+  },
+  "v6": {
+    "splits": {
+      "all48": {
+        "dialogues": 48,
+        "targets": 596,
+        "correct": 192,
+        "scores": {
+          "ACC": 32.214765100671144,
+          "BLEU-2": 14.243868348007648,
+          "BLEU-4": 5.78807910479717,
+          "ROUGE-L": 18.619909151897176,
+          "BERTScore": 63.18884179896156,
+          "BLEURT": 46.76071478041426
+        }
+      },
+      "unseen37": {
+        "dialogues": 37,
+        "targets": 445,
+        "correct": 141,
+        "scores": {
+          "ACC": 31.685393258426966,
+          "BLEU-2": 14.346023364968756,
+          "BLEU-4": 5.795114342169097,
+          "ROUGE-L": 18.72183181515075,
+          "BERTScore": 63.20030566011922,
+          "BLEURT": 46.95263350612662
+        }
+      },
+      "seen11": {
+        "dialogues": 11,
+        "targets": 151,
+        "correct": 51,
+        "scores": {
+          "ACC": 33.77483443708609,
+          "BLEU-2": 13.943103469858656,
+          "BLEU-4": 5.765033621990267,
+          "ROUGE-L": 18.319541038335316,
+          "BERTScore": 63.15505757237112,
+          "BLEURT": 46.19512648278514
+        }
+      }
+    },
+    "service": {
+      "model": "Qwen3-14B+lora:434ed3df7acb",
+      "model_config": {
+        "model": "Qwen3-14B",
+        "base_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+        "four_bit": true,
+        "non_thinking_switch": true,
+        "adapter_sha256": "434ed3df7acbc724ce659827feb6486a82bab7f799baba65d771760b0540d34f",
+        "history_turns": 12,
+        "gen_mode": "strategy"
+      },
+      "dialogues": 48,
+      "total_turns": 615,
+      "aligned_targets": 596,
+      "strategy_acc_pct": 32.21,
+      "strategy_correct": 192,
+      "unique_replies": 572,
+      "adjacent_repetition_pairs": 5,
+      "adjacent_pairs": 567,
+      "adjacent_repetition_pct": 0.88,
+      "used_model_turns": 561,
+      "used_model_pct": 91.22,
+      "fallback_turns": 36,
+      "fallback_pct": 5.85,
+      "fallback_reasons": {
+        "fabricated_execution": 22,
+        "corpus_placeholder": 4,
+        "echoed_raw_pii": 3,
+        "missing_security_boundary": 7
+      },
+      "protected_turns": 18,
+      "ticket_writes": 0,
+      "handoff_writes": 0,
+      "median_latency_s": 4.605,
+      "p95_latency_s": 8.801,
+      "events": {
+        "clarify": 389,
+        "scope_guidance": 98,
+        "policy": 88,
+        "acknowledged": 24,
+        "need_transaction": 6,
+        "lookup_tickets": 2,
+        "aborted": 1,
+        "lookup_transactions": 7
+      },
+      "strategies": {
+        "策略3 重述或转述": 47,
+        "策略5 情感管理": 103,
+        "策略6 提供建议": 82,
+        "策略7 信息传达": 111,
+        "策略10 关系延续": 24,
+        "策略11 感谢与告别": 155,
+        "策略9 反馈请求": 17,
+        "策略1 礼貌问候": 15,
+        "策略4 细化问题": 42,
+        "策略8 解决实施": 17,
+        "策略12 其它": 2
+      },
+      "aligned_sha256": "53bd093f005a53aa1571fdcf319720e04e347fe0467cc5575ea9051b89c07f5f"
+    },
+    "hashes": {
+      "data": "6f99edead55084986eb8bc7da31f6be0e7a0a8fa82cadb4c7209567fb215a8c9",
+      "predictions": "53bd093f005a53aa1571fdcf319720e04e347fe0467cc5575ea9051b89c07f5f",
+      "script": "455a1fc119858ab7f82d38f29763b65652474e75f323d51962f95d5610c55b53"
+    }
+  },
+  "step53": {
+    "splits": {
+      "all48": {
+        "dialogues": 48,
+        "targets": 596,
+        "correct": 185,
+        "scores": {
+          "ACC": 31.040268456375838,
+          "BLEU-2": 15.412891539612948,
+          "BLEU-4": 6.601887464775274,
+          "ROUGE-L": 19.05646912753512,
+          "BERTScore": 63.031675586564425,
+          "BLEURT": 44.77148224293386
+        }
+      },
+      "unseen37": {
+        "dialogues": 37,
+        "targets": 445,
+        "correct": 141,
+        "scores": {
+          "ACC": 31.685393258426966,
+          "BLEU-2": 15.453384632418578,
+          "BLEU-4": 6.544797148760356,
+          "ROUGE-L": 19.137547116177917,
+          "BERTScore": 63.04041115755445,
+          "BLEURT": 45.06525478503677
+        }
+      },
+      "seen11": {
+        "dialogues": 11,
+        "targets": 151,
+        "correct": 44,
+        "scores": {
+          "ACC": 29.13907284768212,
+          "BLEU-2": 15.293221184811964,
+          "BLEU-4": 6.7627946753552814,
+          "ROUGE-L": 18.817530684183833,
+          "BERTScore": 63.00593168530243,
+          "BLEURT": 43.90572872481599
+        }
+      }
+    },
+    "service": {
+      "model": "Qwen3-14B+lora:0a58b9e49b52",
+      "model_config": {
+        "model": "Qwen3-14B",
+        "base_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+        "four_bit": true,
+        "non_thinking_switch": true,
+        "adapter_sha256": "0a58b9e49b520ecd360fd4b641e3e258be4c20abe3dbbb9d2199f77649caa6dd",
+        "history_turns": 12,
+        "gen_mode": "strategy"
+      },
+      "dialogues": 48,
+      "total_turns": 615,
+      "aligned_targets": 596,
+      "strategy_acc_pct": 31.04,
+      "strategy_correct": 185,
+      "unique_replies": 536,
+      "adjacent_repetition_pairs": 4,
+      "adjacent_pairs": 567,
+      "adjacent_repetition_pct": 0.71,
+      "used_model_turns": 556,
+      "used_model_pct": 90.41,
+      "fallback_turns": 42,
+      "fallback_pct": 6.83,
+      "fallback_reasons": {
+        "corpus_placeholder": 6,
+        "fabricated_execution": 17,
+        "verbatim_repetition": 7,
+        "echoed_raw_pii": 2,
+        "too_short": 2,
+        "missing_security_boundary": 8
+      },
+      "protected_turns": 17,
+      "ticket_writes": 0,
+      "handoff_writes": 0,
+      "median_latency_s": 4.14,
+      "p95_latency_s": 7.945,
+      "events": {
+        "clarify": 385,
+        "policy": 113,
+        "acknowledged": 24,
+        "scope_guidance": 79,
+        "need_transaction": 5,
+        "lookup_tickets": 1,
+        "aborted": 1,
+        "lookup_transactions": 7
+      },
+      "strategies": {
+        "策略3 重述或转述": 60,
+        "策略5 情感管理": 106,
+        "策略6 提供建议": 87,
+        "策略7 信息传达": 105,
+        "策略10 关系延续": 40,
+        "策略11 感谢与告别": 137,
+        "策略9 反馈请求": 10,
+        "策略1 礼貌问候": 15,
+        "策略4 细化问题": 46,
+        "策略8 解决实施": 9
+      },
+      "aligned_sha256": "a414a0477e909eeb3bd274099800c471ff770c78562f1e039054235b9567c912"
+    },
+    "hashes": {
+      "data": "6f99edead55084986eb8bc7da31f6be0e7a0a8fa82cadb4c7209567fb215a8c9",
+      "predictions": "a414a0477e909eeb3bd274099800c471ff770c78562f1e039054235b9567c912",
+      "script": "455a1fc119858ab7f82d38f29763b65652474e75f323d51962f95d5610c55b53"
+    }
+  }
+}

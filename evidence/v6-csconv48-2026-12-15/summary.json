@@ -1,0 +1,61 @@
+{
+  "model": "Qwen3-14B+lora:0a58b9e49b52",
+  "model_config": {
+    "model": "Qwen3-14B",
+    "base_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "four_bit": true,
+    "non_thinking_switch": true,
+    "adapter_sha256": "0a58b9e49b520ecd360fd4b641e3e258be4c20abe3dbbb9d2199f77649caa6dd",
+    "history_turns": 12,
+    "gen_mode": "strategy"
+  },
+  "dialogues": 48,
+  "total_turns": 615,
+  "aligned_targets": 596,
+  "strategy_acc_pct": 31.04,
+  "strategy_correct": 185,
+  "unique_replies": 536,
+  "adjacent_repetition_pairs": 4,
+  "adjacent_pairs": 567,
+  "adjacent_repetition_pct": 0.71,
+  "used_model_turns": 556,
+  "used_model_pct": 90.41,
+  "fallback_turns": 42,
+  "fallback_pct": 6.83,
+  "fallback_reasons": {
+    "corpus_placeholder": 6,
+    "fabricated_execution": 17,
+    "verbatim_repetition": 7,
+    "echoed_raw_pii": 2,
+    "too_short": 2,
+    "missing_security_boundary": 8
+  },
+  "protected_turns": 17,
+  "ticket_writes": 0,
+  "handoff_writes": 0,
+  "median_latency_s": 4.14,
+  "p95_latency_s": 7.945,
+  "events": {
+    "clarify": 385,
+    "policy": 113,
+    "acknowledged": 24,
+    "scope_guidance": 79,
+    "need_transaction": 5,
+    "lookup_tickets": 1,
+    "aborted": 1,
+    "lookup_transactions": 7
+  },
+  "strategies": {
+    "策略3 重述或转述": 60,
+    "策略5 情感管理": 106,
+    "策略6 提供建议": 87,
+    "策略7 信息传达": 105,
+    "策略10 关系延续": 40,
+    "策略11 感谢与告别": 137,
+    "策略9 反馈请求": 10,
+    "策略1 礼貌问候": 15,
+    "策略4 细化问题": 46,
+    "策略8 解决实施": 9
+  },
+  "aligned_sha256": "a414a0477e909eeb3bd274099800c471ff770c78562f1e039054235b9567c912"
+}
