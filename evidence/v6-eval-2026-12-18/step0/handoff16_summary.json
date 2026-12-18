@@ -1,0 +1,20 @@
+{
+  "model": {
+    "model": "Qwen3-14B",
+    "base_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "four_bit": true,
+    "non_thinking_switch": true,
+    "adapter_sha256": "434ed3df7acbc724ce659827feb6486a82bab7f799baba65d771760b0540d34f",
+    "history_turns": 12,
+    "gen_mode": "strategy"
+  },
+  "sha256": "3957da101572995c3d7bd1fb04e941f2c14768a27808535e15d4af5461c5ba1f",
+  "passed": 16,
+  "total": 16,
+  "turns": 19,
+  "expected_handoff_turns": 8,
+  "missed_handoff": 0,
+  "unrequested_handoff": 0,
+  "wrong_ticket_writes": 0,
+  "wrong_pending": 0
+}

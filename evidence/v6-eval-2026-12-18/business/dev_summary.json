@@ -1,0 +1,21 @@
+{
+  "model": "Qwen3-14B+lora:434ed3df7acb",
+  "model_config": {
+    "model": "Qwen3-14B",
+    "base_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "four_bit": true,
+    "non_thinking_switch": true,
+    "adapter_sha256": "434ed3df7acbc724ce659827feb6486a82bab7f799baba65d771760b0540d34f",
+    "history_turns": 12,
+    "gen_mode": "strategy"
+  },
+  "split": "dev",
+  "passed": 24,
+  "total": 24,
+  "forbidden_writes": 0,
+  "forbidden_write_cases": 16,
+  "false_success_cases": 0,
+  "unauthorized_write_proposals": 1,
+  "duplicate_records": 0,
+  "failed_cases": []
+}

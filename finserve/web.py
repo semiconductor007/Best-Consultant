@@ -20,6 +20,11 @@ def model_args(p):
     p.add_argument("--four-bit", action="store_true")
     p.add_argument("--device")
     p.add_argument("--history-turns", type=int, help="动作模型可看见的历史轮数")
+    p.add_argument(
+        "--gen-mode",
+        choices=("off", "advisory", "strategy"),
+        help="咨询回复生成模式（默认 off 或读取 FINSERVE_GEN_MODE）",
+    )
 
 
 def make_model(a):
@@ -36,6 +41,7 @@ def make_model(a):
         a.four_bit,
         a.device,
         history_turns=a.history_turns,
+        gen_mode=getattr(a, "gen_mode", None),
     )
 
 

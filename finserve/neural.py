@@ -1,11 +1,20 @@
 """Transformers/PEFT adapter, imported only when a neural model is requested."""
 
 import hashlib
+import inspect
 import json
+import os
 import threading
 from pathlib import Path
 
-from .protocol import ACTIONS, REPLY_PROMPT, ROUTER_PROMPT, route_messages
+from .handoff_review import HandoffReview, review_messages, vote_from_scores
+from .policy_intent import (
+    CREDENTIAL, HYPOTHESIS, LOCAL_MARKER, OTHER_BUSINESS, case_operation, consultation_topic,
+    record_request, semantic_candidate,
+)
+from .protocol import ACTIONS, POLICY_CHOICES, REPLY_PROMPT, ROUTER_PROMPT, policy_messages, route_messages
+from .scope import EXTERNAL_SERVICE, SCOPE_CODES, scope_messages
+from .submit_review import SubmitReview, review_messages as submit_messages, review_context as submit_context
 
 
 def prompt_ids(tokenizer, messages, budget):
@@ -24,6 +33,9 @@ def prompt_ids(tokenizer, messages, budget):
             and work[2]["role"] == "assistant"
         ):
             del work[1:3]
+            continue
+        if len(work) > 2:
+            del work[1]
             continue
         if work[0]["content"] == ROUTER_PROMPT:
             payload = json.loads(work[-1]["content"])
@@ -99,6 +111,7 @@ class Neural:
         device=None,
         max_length=2048,
         history_turns=None,
+        gen_mode=None,
     ):
         from peft import PeftModel
 
@@ -111,11 +124,18 @@ class Neural:
                 raise ValueError("指定的基础模型版本不匹配训练记录")
             revision = revision or recorded
         self.tokenizer, self.model = load_base(base, revision, four_bit, device)
+        self.last_logit_args = (
+            {"logits_to_keep": 1}
+            if "logits_to_keep" in inspect.signature(self.model.forward).parameters else {}
+        )
         self.name = str(base).replace("\\", "/").split("/")[-1]
         trained_window = info.get("history_turns", 3)
         if adapter and history_turns is not None and history_turns != trained_window:
             raise ValueError("推理的历史窗口与适配器训练配置不同")
         self.history_turns = history_turns or trained_window
+        self.gen_mode = gen_mode or os.environ.get("FINSERVE_GEN_MODE", "off")
+        if self.gen_mode not in {"off", "advisory", "strategy"}:
+            raise ValueError(f"不支持的生成模式: {self.gen_mode}")
         self.metadata = {
             "model": self.name,
             "base_revision": getattr(self.model.config, "_commit_hash", None)
@@ -126,6 +146,8 @@ class Neural:
             "adapter_sha256": None,
             "history_turns": self.history_turns,
         }
+        if self.gen_mode != "off":
+            self.metadata["gen_mode"] = self.gen_mode
         if adapter:
             digest = weight_hash(root / "adapter_model.safetensors")
             if (
@@ -150,22 +172,71 @@ class Neural:
             raise ValueError("模型分词器缺少动作标签")
 
     def decide(self, history, pending, selected, text):
+        last = history[-1] if history else {}
+        local_context = last.get("event") != "scope_guidance" or LOCAL_MARKER.search(text)
+        # Mentioning a card number as a credential is different from asking for a banking service.
+        external = EXTERNAL_SERVICE.search(CREDENTIAL.sub("", text)) or OTHER_BUSINESS.search(text)
+        if local_context and not external:
+            case = case_operation(text)
+            if case:
+                return case
+            topic = consultation_topic(text, history)
+            if topic:
+                return "B"
+            if not record_request(text) and semantic_candidate(text, history):
+                choice = self.classify(policy_messages(text, history))
+                if choice in POLICY_CHOICES:
+                    return "policy_" + POLICY_CHOICES[choice]
+                if HYPOTHESIS.search(text):
+                    # Abstention on a hypothetical local inquiry still cannot authorize an operation.
+                    return "B"
+
+        scope = scope_messages(history, pending, selected, text)
+        if scope is not None:
+            label = self.classify(scope)
+            if label == "B":
+                return "G"
+            if label in SCOPE_CODES:
+                return "scope_" + SCOPE_CODES[label]
+
+        if not EXTERNAL_SERVICE.search(text):
+            record_action = record_request(text)
+            if record_action:
+                return record_action
+            if consultation_topic(text, history):
+                return "B"
+        return self.classify(route_messages(history, pending, selected, text, self.history_turns))
+
+    def review_handoff(self, text, state, route):
+        history = state["history"]
+        primary = vote_from_scores(self.label_scores(review_messages(text, history)), "ABCD")
+        cross = None
+        if route != "G" and primary.agrees("B"):
+            cross = vote_from_scores(self.label_scores(review_messages(text, history, cross=True)), "AB")
+        return HandoffReview(text, state["revision"], route, primary, cross)
+
+    def review_submit(self, text, state):
+        intent = vote_from_scores(self.label_scores(submit_messages(text, state)), "ABCD")
+        execution = None
+        if intent.agrees("B"):
+            execution = vote_from_scores(self.label_scores(submit_messages(text, state, cross=True)), "AB")
+        stage, target = submit_context(text, state)
+        return SubmitReview(text, state["revision"], target, stage, intent, execution)
+
+    def classify(self, messages):
+        scores = self.label_scores(messages)
+        return max(scores, key=scores.get)
+
+    def label_scores(self, messages):
         import torch
 
-        tok = self.tokenizer
-        ids = prompt_ids(
-            tok,
-            route_messages(history, pending, selected, text, self.history_turns),
-            self.max_length - 8,
-        )
+        ids = prompt_ids(self.tokenizer, messages, self.max_length - 8)
         with self.lock, torch.inference_mode():
             dev = self.model.device
             if all(len(v) == 1 for v in self.letters.values()):
                 inp = torch.tensor([ids], device=dev)
-                logits = self.model(input_ids=inp, use_cache=False).logits[0, -1]
-                return max(
-                    self.letters, key=lambda k: float(logits[self.letters[k][0]].item())
-                )
+                logits = self.model(input_ids=inp, use_cache=False, **self.last_logit_args).logits[0, -1]
+                return {key: float(logits[tokens[0]].item()) for key, tokens in self.letters.items()}
             scores = {}
             for k, tail in self.letters.items():
                 seq = torch.tensor([ids + tail], device=dev)
@@ -178,7 +249,7 @@ class Neural:
                 scores[k] = float(
                     logits.gather(1, seq[0, len(ids) :, None]).mean().item()
                 )
-            return max(scores, key=scores.get)
+            return scores
 
     def explain(self, text, evidence):
         import torch
@@ -199,6 +270,28 @@ class Neural:
                 attention_mask=torch.ones_like(inp),
                 do_sample=False,
                 max_new_tokens=72,
+                pad_token_id=self.tokenizer.pad_token_id,
+            )
+        return self.tokenizer.decode(
+            result[0, len(ids) :], skip_special_tokens=True
+        ).strip()
+
+    def generate_reply(self, messages, max_new_tokens=160):
+        import torch
+
+        budget = max(256, self.max_length - max_new_tokens - 16)
+        ids = prompt_ids(self.tokenizer, messages, budget)
+        with self.lock, torch.inference_mode():
+            inp = torch.tensor([ids], device=self.model.device)
+            result = self.model.generate(
+                inp,
+                attention_mask=torch.ones_like(inp),
+                do_sample=False,
+                temperature=None,
+                top_p=None,
+                top_k=None,
+                repetition_penalty=1.08,
+                max_new_tokens=max_new_tokens,
                 pad_token_id=self.tokenizer.pad_token_id,
             )
         return self.tokenizer.decode(

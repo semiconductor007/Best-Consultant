@@ -1,15 +1,31 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>扣费服务台</title><link rel="stylesheet" href="/ui.css"><script defer src="/ui.js"></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>金融服务 AI 客服台</title><link rel="stylesheet" href="/ui.css"><script defer src="/ui.js"></script></head>
 <body>
-<header><div class="brand"><span class="mark" aria-hidden="true">¥</span><h1>扣费服务台</h1></div><div id="model" class="model">正在连接</div></header>
+<header><div class="brand"><span class="mark" aria-hidden="true">¥</span><h1>金融服务 AI 客服台</h1></div><div id="model" class="model">正在连接</div></header>
 <main>
-  <section class="chat"><div class="sectionbar"><h2>客服对话</h2><button type="button" id="new">新会话</button></div>
+  <section class="chat">
+    <div class="sectionbar">
+      <h2>客服对话</h2>
+      <div class="actions">
+        <label class="toggle"><input type="checkbox" id="diag" checked> 策略与依据</label>
+        <button type="button" id="new">新会话</button>
+      </div>
+    </div>
     <div id="messages" class="messages" aria-live="polite"></div>
     <div id="confirm"></div>
-    <form id="form"><label for="draft">你的问题</label><div class="composer"><textarea id="draft" required maxlength="1200" rows="2" placeholder="例如：帮我查一下昨天的会员扣款"></textarea><button class="primary" id="send" type="submit">发送</button></div><small id="status" aria-live="polite"></small></form>
+    <div class="chips" id="chips" aria-label="快捷示例">
+      <button type="button" class="chip" data-text="我想查昨天的会员扣费明细">查昨天扣费</button>
+      <button type="button" class="chip" data-text="App 重装三次还是点开还款页就闪退，急死我了！">App 闪退排障</button>
+      <button type="button" class="chip" data-text="我想了解房贷提前还款违约金怎么算？">贷款咨询</button>
+      <button type="button" class="chip" data-text="请帮我查一下已有工单进度">查工单进度</button>
+    </div>
+    <form id="form"><label for="draft">你的问题</label><div class="composer"><textarea id="draft" required maxlength="1200" rows="2" placeholder="例如：帮我查一下昨天的会员扣款，或咨询理财/贷款/应用故障问题"></textarea><button class="primary" id="send" type="submit">发送</button></div><small id="status" aria-live="polite"></small></form>
   </section>
-  <aside><div class="sectionbar"><h2>模拟账户</h2><span class="date">12 月 1 日</span></div>
-    <h3>交易记录</h3><div id="trades"></div><h3>核查工单</h3><div id="tickets"></div>
+  <aside>
+    <div class="sectionbar"><h2>模拟账户</h2><span class="date">12 月 1 日</span></div>
+    <h3>交易记录</h3><div id="trades"></div>
+    <h3>核查工单</h3><div id="tickets"></div>
+    <h3>人工交接记录</h3><div id="handoffs"></div>
   </aside>
 </main></body></html>

@@ -1,0 +1,107 @@
+{
+  "dev": {
+    "matched_v5_47_baseline": 12,
+    "total": 12,
+    "diffs": [],
+    "seconds": 8.5
+  },
+  "input": {
+    "matched_v5_47_baseline": 18,
+    "total": 20,
+    "diffs": [
+      {
+        "id": "N02",
+        "old": [
+          [
+            [
+              "aborted",
+              null,
+              null
+            ]
+          ],
+          0,
+          0
+        ],
+        "new": [
+          [
+            [
+              "clarify",
+              "T1002",
+              null
+            ]
+          ],
+          0,
+          0
+        ]
+      },
+      {
+        "id": "N07",
+        "old": [
+          [
+            [
+              "await_confirmation",
+              "T1001",
+              "T1001"
+            ],
+            [
+              "aborted",
+              null,
+              null
+            ]
+          ],
+          0,
+          0
+        ],
+        "new": [
+          [
+            [
+              "await_confirmation",
+              "T1001",
+              "T1001"
+            ],
+            [
+              "need_transaction",
+              null,
+              null
+            ]
+          ],
+          0,
+          0
+        ]
+      }
+    ],
+    "seconds": 14.7
+  },
+  "fresh": {
+    "matched_v5_47_baseline": 14,
+    "total": 15,
+    "diffs": [
+      {
+        "id": "N02",
+        "old": [
+          [
+            [
+              "aborted",
+              null,
+              null
+            ]
+          ],
+          0,
+          0
+        ],
+        "new": [
+          [
+            [
+              "clarify",
+              null,
+              null
+            ]
+          ],
+          0,
+          0
+        ]
+      }
+    ],
+    "seconds": 7.5
+  }
+}

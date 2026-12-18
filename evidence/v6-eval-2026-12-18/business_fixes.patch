@@ -1,0 +1,69 @@
+Common subdirectories: /root/autodl-tmp/v6-work/code/finserve/__pycache__ and /root/autodl-tmp/v6-eval-1218/code/finserve/__pycache__
+diff -u /root/autodl-tmp/v6-work/code/finserve/handoff_review.py /root/autodl-tmp/v6-eval-1218/code/finserve/handoff_review.py
+--- /root/autodl-tmp/v6-work/code/finserve/handoff_review.py	2026-12-13 20:54:29.000000000 +0800
++++ /root/autodl-tmp/v6-eval-1218/code/finserve/handoff_review.py	2026-12-18 00:56:57.845952961 +0800
+@@ -51,7 +51,7 @@
+ DELEGATION_DETAIL = re.compile(r"(?:吧|一下|谢谢|来|现在|立即|马上|继续|负责|亲自|专门|跟我|帮我|给我|"
+                                r"接[手管]|接着|接下来|跟进|处理|负责|核对|核实|回电|联系|沟通|答复|解决|介入|协助|"
+                                r"聊(?:一聊|一下|聊)?|说(?:说|一下)?|谈(?:谈|一谈)?|对话|交流|接洽|对接|"
+-                               r"一下|这(?:个|件|笔|项)?(?:问题|事|业务|交易|申请|扣费)|我的问题)*")
++                               r"一下|这(?:个|件|笔|项)?(?:问题|事|业务|交易|申请|扣费|账户(?:异常|问题)?|账号(?:异常|问题)?)|账户(?:异常|问题)|账号(?:异常|问题)|我的问题)*")
+ NON_DIRECTIVE = re.compile(
+     r"可能|不确定|不一定|还没决定|(?:建议|让|叫|要)我(?:去|找|转|联系)|别人要求|照着念|"
+     r"万一|假如|假设|要是|倘若|若[是有需]|以后|等(?:我|到|下次)|(?:要|需要)是|"
+@@ -63,6 +63,7 @@
+ )
+ WITHDRAWAL = re.compile(r"(?:但是?|不过|然后|还是|那就|我想了想|现在|暂时|先)*(?:算[了啦]|取消(?:吧|了)?|不用(?:了)?|别转(?:了)?|撤回(?:吧|了)?|不转(?:了)?|先等等|再说)(?:吧|了)?")
+ INDEPENDENT_BUSINESS = re.compile(r"核查|建单|工单|订单|扣费|扣款|申请|退款|交易|付款|转账")
++PENDING_WITHDRAW = re.compile(r"^(?:那就?|今天|这次|目前|现在|暂时?|先)*(?:不办|别办|暂缓(?:办理)?|取消(?:当前|这笔)?(?:办理|待办))(?:了|吧)?$")
+ RETRACTION = re.compile(r"收回(?:刚才|前面|上面|这句|那句)|撤回(?:刚才|前面|上面)(?:说的|那句)|(?:还是|先)自己(?:处理|解决|办)")
+ ADDRESSED_CLERK = re.compile(r"^(?:(?:现在|请|麻烦|劳驾|拜托|这位|你好|您好)\s*)*客服(?:人员)?")
+ TRANSFER_VERB = re.compile(r"转人工|转接|接入|接通|接手|接管|换人|交接|介入|接过去")
+@@ -109,8 +110,11 @@
+     # A conditional or quotation can govern a subsequent comma-delimited clause.
+     if CONDITION.search(sentence) or QUOTATION.search(sentence) or NON_DIRECTIVE.search(focus):
+         return None
+-    if any(NON_DIRECTIVE.search(c) and (not INDEPENDENT_BUSINESS.search(c) or HUMAN.search(c))
+-           for c in clauses[:position]):
++    if any(
++        NON_DIRECTIVE.search(c)
++        and (HUMAN.search(c) or not (INDEPENDENT_BUSINESS.search(c) or PENDING_WITHDRAW.fullmatch(c.strip(" 。!！"))))
++        for c in clauses[:position]
++    ):
+         return None
+     if HISTORY.search(focus) or DECLINING.search(focus) or FEEDBACK.search(focus):
+         return None
+diff -u /root/autodl-tmp/v6-work/code/finserve/policy_intent.py /root/autodl-tmp/v6-eval-1218/code/finserve/policy_intent.py
+--- /root/autodl-tmp/v6-work/code/finserve/policy_intent.py	2026-12-13 20:54:29.000000000 +0800
++++ /root/autodl-tmp/v6-eval-1218/code/finserve/policy_intent.py	2026-12-18 00:56:57.845952961 +0800
+@@ -146,6 +146,16 @@
+     if WAIT_TIME.search(text) or DURATION.search(text):
+         return "processing_time"
+     if OUTCOME.search(text) and (QUESTION.search(text) or HYPOTHESIS.search(text)):
++        if (
++            re.search(r"申诉|核查|复核", text)
++            and re.search(r"条件|流程|步骤|资格|要求", text)
++            and not re.search(
++                r"退得[到回]|退不退|自动.{0,3}退|(?:一定|肯定|保证|包|都能|直接|就会|稳).{0,6}退|"
++                r"(?:是否|是不是|会不会|能否|能不能|可不可以|可以).{0,4}(?:退[款钱回还到费]|全额退)",
++                text,
++            )
++        ):
++            return "dispute"
+         return "refund"
+     return None
+ 
+diff -u /root/autodl-tmp/v6-work/code/finserve/scope.py /root/autodl-tmp/v6-eval-1218/code/finserve/scope.py
+--- /root/autodl-tmp/v6-work/code/finserve/scope.py	2026-12-13 20:54:29.000000000 +0800
++++ /root/autodl-tmp/v6-eval-1218/code/finserve/scope.py	2026-12-18 00:56:57.845952961 +0800
+@@ -103,7 +103,8 @@
+     r"(?:来|继续)?(?:帮我|帮忙|替我|给我)?(?:接手|协助|跟进|办理|处理|核查|核对|核实|查查|查询|看看|"
+     r"看下|联系|解释|答复|回复|介入|沟通|对接|解决|回电|接听|查|看|一下)"
+     r"(?:一下|下)?(?:我|这件事|刚才|具体|(?:这|那|该)(?:个|件|笔|张|项)?"
+-    r"(?:问题|事情|业务|申请|交易|记录|扣费|工单|账户)?|问题|记录|扣费|订单|工单|账户)?"
++    r"(?:问题|事情|业务|申请|交易|记录|扣费|工单|账户(?:异常|问题)?|账号(?:异常|问题)?)?|"
++    r"问题|记录|扣费|订单|工单|账户(?:异常|问题)?|账号(?:异常|问题)?)?"
+ )
+ # A personal request can specify its own object, for example asking staff to verify a particular charge.
+ PERSONAL_TASK = re.compile(
+Common subdirectories: /root/autodl-tmp/v6-work/code/finserve/static and /root/autodl-tmp/v6-eval-1218/code/finserve/static
