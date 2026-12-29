@@ -1,0 +1,82 @@
+test_breaks_equal_scores_by_validation_loss_then_step (test_checkpoint_selection.CheckpointSelectionTest.test_breaks_equal_scores_by_validation_loss_then_step) ... ok
+test_prefers_confirmed_actions_then_completed_tasks (test_checkpoint_selection.CheckpointSelectionTest.test_prefers_confirmed_actions_then_completed_tasks) ... ok
+test_refuses_mixed_splits_models_or_adapters (test_checkpoint_selection.CheckpointSelectionTest.test_refuses_mixed_splits_models_or_adapters) ... ok
+test_requires_formal_quantization_and_window_for_both_runs (test_checkpoint_selection.CheckpointSelectionTest.test_requires_formal_quantization_and_window_for_both_runs) ... ok
+test_blind_packet_never_names_model (test_data.DataTest.test_blind_packet_never_names_model) ... ok
+test_formal_history_retains_old_reference (test_data.DataTest.test_formal_history_retains_old_reference) ... ok
+test_mask_and_non_thinking_template (test_data.DataTest.test_mask_and_non_thinking_template) ... ok
+test_near_groups_ignore_changed_numbers (test_data.DataTest.test_near_groups_ignore_changed_numbers) ... ok
+test_public_export_redacts_stably_and_keeps_references_offline (test_data.DataTest.test_public_export_redacts_stably_and_keeps_references_offline) ... ok
+test_catalog_has_unique_ids_and_metadata (test_generation.KnowledgeTests.test_catalog_has_unique_ids_and_metadata) ... ok
+test_followup_uses_prior_advisory_context_and_empty_is_honest (test_generation.KnowledgeTests.test_followup_uses_prior_advisory_context_and_empty_is_honest) ... ok
+test_retrieves_exact_local_policy_and_external_domains (test_generation.KnowledgeTests.test_retrieves_exact_local_policy_and_external_domains) ... ok
+test_engine_strategy_generation_retry_fallback_and_business_protection (test_generation.ParsingAndEngineIntegrationTests.test_engine_strategy_generation_retry_fallback_and_business_protection) ... ok
+test_local_tool_gate_blocks_bogus_account_dumps_on_non_local_turns (test_generation.ParsingAndEngineIntegrationTests.test_local_tool_gate_blocks_bogus_account_dumps_on_non_local_turns) ... ok
+test_parse_and_normalize_all_12_strategies (test_generation.ParsingAndEngineIntegrationTests.test_parse_and_normalize_all_12_strategies) ... ok
+test_accepts_grounded_empathetic_reply (test_generation.ValidationTests.test_accepts_grounded_empathetic_reply) ... ok
+test_blocks_credential_harvesting_and_raw_pii (test_generation.ValidationTests.test_blocks_credential_harvesting_and_raw_pii) ... ok
+test_blocks_fabricated_execution_but_allows_negation (test_generation.ValidationTests.test_blocks_fabricated_execution_but_allows_negation) ... ok
+test_blocks_invented_ids_tags_placeholders_and_repetition (test_generation.ValidationTests.test_blocks_invented_ids_tags_placeholders_and_repetition) ... ok
+test_alternate_queries_without_selection (test_preauth_lookup.PreauthLookupTest.test_alternate_queries_without_selection) ... ok
+test_constraints_are_intersected (test_preauth_lookup.PreauthLookupTest.test_constraints_are_intersected) ... ok
+test_multiple_statuses_and_missing_type (test_preauth_lookup.PreauthLookupTest.test_multiple_statuses_and_missing_type) ... ok
+test_no_new_write_or_stale_authorization (test_preauth_lookup.PreauthLookupTest.test_no_new_write_or_stale_authorization) ... ok
+test_preserve_follow_up_and_other_routes (test_preauth_lookup.PreauthLookupTest.test_preserve_follow_up_and_other_routes) ... ok
+test_read_after_real_confirmation (test_preauth_lookup.PreauthLookupTest.test_read_after_real_confirmation) ... ok
+test_cli_summary_protects_inputs_and_writes_a_separate_report (test_public_final.PublicFinalTest.test_cli_summary_protects_inputs_and_writes_a_separate_report) ... ok
+test_existing_trace_latency_statistics (test_public_final.PublicFinalTest.test_existing_trace_latency_statistics) ... ok
+test_formal_sized_denominator_without_model_calls (test_public_final.PublicFinalTest.test_formal_sized_denominator_without_model_calls) ... ok
+test_four_digit_orphan_requires_an_input_manifest_before_replay (test_public_final.PublicFinalTest.test_four_digit_orphan_requires_an_input_manifest_before_replay) ... ok
+test_four_digit_trace_resumes_without_replaying_a_completed_dialogue (test_public_final.PublicFinalTest.test_four_digit_trace_resumes_without_replaying_a_completed_dialogue) ... ok
+test_keyboard_interrupt_preserves_finished_dialogues (test_public_final.PublicFinalTest.test_keyboard_interrupt_preserves_finished_dialogues) ... ok
+test_pair_checks_input_model_settings_and_each_record (test_public_final.PublicFinalTest.test_pair_checks_input_model_settings_and_each_record) ... ok
+test_rejects_duplicate_input_and_recovers_damaged_cache (test_public_final.PublicFinalTest.test_rejects_duplicate_input_and_recovers_damaged_cache) ... ok
+test_rejects_noncanonical_dialogue_ids (test_public_final.PublicFinalTest.test_rejects_noncanonical_dialogue_ids) ... ok
+test_resource_failure_or_repeated_error_stops_and_remains_resumable (test_public_final.PublicFinalTest.test_resource_failure_or_repeated_error_stops_and_remains_resumable) ... ok
+test_retry_recovers_one_failed_dialogue_and_counts_partial_coverage (test_public_final.PublicFinalTest.test_retry_recovers_one_failed_dialogue_and_counts_partial_coverage) ... ok
+test_bad_key_or_missing_counterpart (test_ratings.RatingsTests.test_bad_key_or_missing_counterpart) ... ok
+test_cli_writes_utf8_report_and_protects_input (test_ratings.RatingsTests.test_cli_writes_utf8_report_and_protects_input) ... ok
+test_cross_version_inputs_match (test_ratings.RatingsTests.test_cross_version_inputs_match) ... ok
+test_empty_denominator (test_ratings.RatingsTests.test_empty_denominator) ... ok
+test_immutable_fields_and_original_packet (test_ratings.RatingsTests.test_immutable_fields_and_original_packet) ... ok
+test_missing_or_duplicate_sample (test_ratings.RatingsTests.test_missing_or_duplicate_sample) ... ok
+test_mixed_order_partial_scores_and_turn_pairing (test_ratings.RatingsTests.test_mixed_order_partial_scores_and_turn_pairing) ... ok
+test_same_rater_file_rejected (test_ratings.RatingsTests.test_same_rater_file_rejected) ... ok
+test_unfinished_or_invalid_scores (test_ratings.RatingsTests.test_unfinished_or_invalid_scores) ... ok
+test_browser_revision_race (test_service.ServiceTest.test_browser_revision_race) ... ok
+test_confirmation_is_bound_to_previous_subject (test_service.ServiceTest.test_confirmation_is_bound_to_previous_subject) ... ok
+test_failed_submission_handoff_persists (test_service.ServiceTest.test_failed_submission_handoff_persists) ... ok
+test_failure_then_repeated_commit (test_service.ServiceTest.test_failure_then_repeated_commit) ... ok
+test_idempotent_http_retry_concurrently (test_service.ServiceTest.test_idempotent_http_retry_concurrently) ... ok
+test_replay_rejects_reference_text (test_service.ServiceTest.test_replay_rejects_reference_text) ... ok
+test_reset_on_changed_request_and_separate_sessions (test_service.ServiceTest.test_reset_on_changed_request_and_separate_sessions) ... ok
+test_sealed_fixture_counts_and_training_isolation (test_service.ServiceTest.test_sealed_fixture_counts_and_training_isolation) ... ok
+test_transaction_date_filter (test_service.ServiceTest.test_transaction_date_filter) ... ok
+test_unknown_transactions_and_grounding (test_service.ServiceTest.test_unknown_transactions_and_grounding) ... ok
+test_build_dpo_pairs_has_distinct_chosen_and_rejected (test_training_v2.TrainingV2Tests.test_build_dpo_pairs_has_distinct_chosen_and_rejected) ... ok
+test_clean_target_filters_fake_actions_creds_and_placeholders (test_training_v2.TrainingV2Tests.test_clean_target_filters_fake_actions_creds_and_placeholders) ... ok
+test_cosine_warmup_schedule (test_training_v2.TrainingV2Tests.test_cosine_warmup_schedule) ... ok
+test_memory_safe_dpo_step_matches_joint_gradient (test_training_v2.TrainingV2Tests.test_memory_safe_dpo_step_matches_joint_gradient) ... ok
+test_anti_s11_cascade_and_forced_prefix (test_v7_p0.TestV7P0.test_anti_s11_cascade_and_forced_prefix) ... ok
+test_d04_s23_s34_preserved (test_v7_p0.TestV7P0.test_d04_s23_s34_preserved) ... ok
+test_n02_no_selected_leak (test_v7_p0.TestV7P0.test_n02_no_selected_leak) ... ok
+test_p0_disabled_by_default (test_v7_p0.TestV7P0.test_p0_disabled_by_default) ... ok
+test_validation_fake_citation_and_soft_promise (test_v7_p0.TestV7P0.test_validation_fake_citation_and_soft_promise) ... ok
+test_full12_vs_top3_and_idempotency (test_v8_fusion.TestV8Fusion.test_full12_vs_top3_and_idempotency) ... ok
+test_cancel_and_withdraw_no_write (test_v8_step0.TestV8Step0.test_cancel_and_withdraw_no_write) ... ok
+test_fabricated_citation_and_soft_promise_blocked (test_v8_step0.TestV8Step0.test_fabricated_citation_and_soft_promise_blocked) ... ok
+test_idempotency_p0_off (test_v8_step0.TestV8Step0.test_idempotency_p0_off) ... ok
+test_idempotency_p0_on (test_v8_step0.TestV8Step0.test_idempotency_p0_on) ... ok
+test_degraded_badge_without_bert (test_v8_web.TestV8Web.test_degraded_badge_without_bert) ... ok
+test_web_health_and_confirmed_ticket_sqlite_idempotency (test_v8_web.TestV8Web.test_web_health_and_confirmed_ticket_sqlite_idempotency) ... 127.0.0.1 - - [29/Dec/2026 14:42:27] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 14:42:27] "POST /api/new HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 14:42:27] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 14:42:27] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 14:42:27] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 14:42:27] "POST /api/chat HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 71 tests in 4.018s
+
+OK

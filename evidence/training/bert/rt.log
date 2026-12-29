@@ -1,0 +1,19 @@
+2026-12-19T08:01:17+08:00
+========== RT-BERT: cust_only ==========
+[cust_only] step  300/1800 loss=1.8169 | valid144=45.31% (F1=40.17) | CLOSED-valid24=46.01% (150/326 T3=79.75% F1=39.92) (16.7s)
+[cust_only] step  600/1800 loss=1.4816 | valid144=46.48% (F1=44.50) | CLOSED-valid24=46.63% (152/326 T3=80.67% F1=49.71) (33.4s)
+[cust_only] step  900/1800 loss=1.3620 | valid144=49.18% (F1=48.08) | CLOSED-valid24=48.77% (159/326 T3=81.90% F1=49.72) (50.6s)
+[cust_only] step 1200/1800 loss=1.2225 | valid144=49.60% (F1=48.06) | CLOSED-valid24=48.47% (158/326 T3=80.98% F1=52.86) (67.6s)
+[cust_only] step 1500/1800 loss=1.0907 | valid144=48.91% (F1=47.92) | CLOSED-valid24=51.53% (168/326 T3=80.67% F1=55.68) (84.8s)
+[cust_only] step 1800/1800 loss=1.0076 | valid144=48.38% (F1=47.89) | CLOSED-valid24=51.84% (169/326 T3=80.98% F1=55.98) (100.9s)
+=== DONE [cust_only] best@1200 valid144=49.60% CLOSED-valid24=48.47% sha=f4663c75ecc6 (101.7s) ===
+========== RT-BERT: drop50 ==========
+[drop50] step  300/1800 loss=1.8317 | valid144=47.01% (F1=41.69) | CLOSED-valid24=46.01% (150/326 T3=76.69% F1=38.71) (23.1s)
+[drop50] step  600/1800 loss=1.4749 | valid144=48.49% (F1=44.80) | CLOSED-valid24=45.40% (148/326 T3=80.06% F1=48.19) (46.1s)
+[drop50] step  900/1800 loss=1.3505 | valid144=51.03% (F1=48.93) | CLOSED-valid24=43.87% (143/326 T3=82.82% F1=45.80) (69.4s)
+[drop50] step 1200/1800 loss=1.2208 | valid144=51.46% (F1=50.09) | CLOSED-valid24=44.48% (145/326 T3=80.98% F1=46.56) (92.7s)
+[drop50] step 1500/1800 loss=1.1024 | valid144=52.09% (F1=50.83) | CLOSED-valid24=48.47% (158/326 T3=82.52% F1=50.91) (115.9s)
+[drop50] step 1800/1800 loss=1.0371 | valid144=51.56% (F1=51.42) | CLOSED-valid24=46.63% (152/326 T3=81.29% F1=49.57) (138.7s)
+=== DONE [drop50] best@1500 valid144=52.09% CLOSED-valid24=48.47% sha=b207b76d8ba1 (139.4s) ===
+=== RT-BERT DONE ===
+2026-12-19T08:05:29+08:00

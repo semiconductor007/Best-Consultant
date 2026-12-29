@@ -8,9 +8,17 @@
 
 ![澜屿银行智能客服首页，教学演示环境](evidence/v8-4d-2026-12-29/web/welcome.png)
 
+## 课程提交材料
+
+[可编辑 Word 报告](report/v8-4d-20261229/项目报告.docx) · [PDF 报告](report/v8-4d-20261229/项目报告.pdf) · [完整部署包 ZIP](https://github.com/semiconductor007/Best-Consultant/releases/download/v8-4d-course-20261229/FinServe-V8-4D-20261229.zip) · [下载与校验说明](report/v8-4d-20261229/README.md)
+
+需要完整模型时，请下载 Release 里的 **FinServe-V8-4D-20261229.zip**。解压后进入 FinServe，按包内 README 安装依赖并运行 `python start.py`。包含训练权重、训练日志、运行截图及两种报告。Qwen3-14B 底座可联网下载或离线指定。组号、两位成员的学号与个人分工待补齐。
+
+[四轮对话截图](evidence/acceptance/desktop.png) · [独立部署验收](evidence/acceptance/README.md) · [训练日志](evidence/training/) · [48 段选型对照](evidence/v8-4d-2026-12-29/panel48.md)
+
 ## 快速体验
 
-使用 Python 3.11，在仓库根目录运行 `python -m finserve.web`，打开 [本机网页](http://127.0.0.1:8781/)。默认是规则联调模式。可以先问「我想查昨天的会员扣费明细」，再说「第二笔我不认识，想申请核查，先让我确认一下。」确认后，在右侧查看工单和原交易。启用完整模型需要另备权重。
+使用 Python 3.11，在仓库根目录运行 `python -m finserve.web`，打开 [本机网页](http://127.0.0.1:8781/)。默认是规则联调模式。可以先问「我想查昨天的会员扣费明细」，再说「第二笔我不认识，想申请核查，先让我确认一下。」确认后，在右侧查看工单和原交易。完整模型请使用上方部署包。
 
 ## 课程评测
 

@@ -10,3 +10,5 @@
 *.txt text eol=lf
 *.png binary
 *.safetensors binary
+*.pdf binary
+*.docx binary
