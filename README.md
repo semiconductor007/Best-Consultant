@@ -10,9 +10,9 @@
 
 ## 课程提交材料
 
-[可编辑 Word 报告](report/v8-4d-20261229/项目报告.docx) · [PDF 报告](report/v8-4d-20261229/项目报告.pdf) · [完整部署包 ZIP](https://github.com/semiconductor007/Best-Consultant/releases/download/v8-4d-course-20261229-r2/FinServe-V8-4D-20261229-r2.zip) · [下载与校验说明](report/v8-4d-20261229/README.md)
+[可编辑 Word 报告](report/v8-4d-20261229/项目报告.docx) · [PDF 报告](report/v8-4d-20261229/项目报告.pdf) · [完整部署包 ZIP](https://github.com/semiconductor007/Best-Consultant/releases/download/v8-4d-course-20261229-r3/FinServe-V8-4D-20261229-r3.zip) · [下载与校验说明](report/v8-4d-20261229/README.md)
 
-需要完整模型时，请下载 Release 里的 **FinServe-V8-4D-20261229-r2.zip**。解压后进入 FinServe，按包内 README 安装依赖并运行 `python start.py`。包含训练权重、训练日志、运行截图及两种报告。Qwen3-14B 底座可联网下载或离线指定。组号暂未分配，两位成员的学号与个人分工待补齐。
+需要完整模型时，请下载 Release 里的 **FinServe-V8-4D-20261229-r3.zip**。解压后进入 FinServe，按包内 README 安装依赖并运行 `python start.py`。包含训练权重、训练日志、运行截图及两种报告。Qwen3-14B 底座可联网下载或离线指定。组号暂未分配，两位成员的学号与个人分工待补齐。
 
 [四轮对话截图](evidence/acceptance/desktop.png) · [独立部署验收](evidence/acceptance/README.md) · [训练日志](evidence/training/) · [371 段配对说明](evidence/v8-4d-2026-12-29/course371_comparison.md) · [48 段选型对照](evidence/v8-4d-2026-12-29/panel48.md)
 
