@@ -311,6 +311,35 @@ def _label_text(value):
     return unicodedata.normalize("NFKC", value).casefold().strip()
 
 
+# A transaction type is a constraint, even if no ledger row has that type.
+# Do not fall back to the previously selected charge for a new preauthorization.
+_PREAUTH = re.compile(r"预\s*授\s*权")
+_REVOKED = re.compile(r"撤销|撤消|取消|解除|撤掉")
+_NOT_REVOKED = re.compile(r"(?:尚未|还没|没有|没|未|不曾|并非已|不是已)(?:被|办理|成功)?(?:撤销|撤消|取消|解除|撤掉)|有效中|生效中|冻结中")
+_PREAUTH_READ = re.compile(r"查看|查询|看看|看一下|查一下|查查|列出|调出|明细|流水|记录|查一查|^(?:请|麻烦)?(?:帮我|给我|替我|我想|我要)?(?:查|看)")
+_OTHER_INTENT = re.compile(
+    r"工单|申请|申诉|核查|复核|提交|确认办理|帮我撤|帮我取消|转接|人工|投诉|退款|"
+    r"如何|怎么|为什么|多久|何时|什么时候|能否|能不能|可以吗|是什么意思|什么是|规则|条件|流程|材料|规定|时效|到账时间|"
+    r"不要|不想|不用|先别|别查|别看|不查|不看|暂缓|假如|如果|密码|验证码|诈骗"
+)
+
+
+def preauth_read(text):
+    """Only route explicit record reads here, never a write or a policy question."""
+    return bool(_PREAUTH.search(text) and _PREAUTH_READ.search(text)
+                and not (_OTHER_INTENT.search(text) or TICKET_ID.search(text)))
+
+
+def _preauth_labels(text, labels):
+    """Resolve type and revocation status independently of the exact label spelling."""
+    candidates = {label for label in labels if _PREAUTH.search(label)}
+    if _NOT_REVOKED.search(text):
+        return {s for s in candidates if _NOT_REVOKED.search(s)}
+    if _REVOKED.search(text):
+        return {s for s in candidates if _REVOKED.search(s) and not _NOT_REVOKED.search(s)}
+    return candidates
+
+
 def label_matches(text, trades):
     """Resolve explicit names and unambiguous mentions against this account's labels."""
     text = _label_text(text)
@@ -361,6 +390,9 @@ def label_matches(text, trades):
         name = DESCRIPTION.split(name, maxsplit=1)[0]
         if not name:
             continue
+        if _PREAUTH.fullmatch(name):
+            # "查一下预授权的交易" names a type, not an unknown merchant.
+            continue
         matched = {label for label, parts in tokens.items()
                    if any(part == name or (len(name) >= 2 and part.startswith(name)) for part in parts)}
         if not matched:
@@ -383,6 +415,17 @@ def label_matches(text, trades):
                    any(part.startswith(text[i:match.end()]) for i in range(match.start(), match.end()-1))
                    for label in hits for part in tokens[label]):
             return set()
+    if _PREAUTH.search(text):
+        # A status question asks for both possibilities. Do not treat the
+        # prefix in "是否已撤销" as an explicit selection of revoked records.
+        if re.search(r"(?:是否|有没有)(?:已(?:经)?)?(?:撤销|取消)|(?:撤销|取消)了吗", text):
+            hits = {label for label in hits if not _PREAUTH.search(label)}
+            matching = {label for label in labels if _PREAUTH.search(label)}
+        else:
+            matching = _preauth_labels(text, labels)
+        # Treat an explicitly different merchant as a conflicting constraint.
+        explicit = hits - {"预授权"}
+        return matching & explicit if explicit else matching
     return hits if hits else None
 
 
@@ -465,6 +508,9 @@ def trade_candidates(text, trades, selected, history, *, inherit_selected=True):
         if named:
             base_rows = previous if previous is not None else trades
             ordinal_ids = {row["id"] for i, row in enumerate(base_rows) if i in indices}
+            if _PREAUTH.search(text):
+                # Never let the fallback below reintroduce an unrelated charge.
+                return [row for row in rows if row["id"] in ordinal_ids]
             if ordinal_ids and ordinal_ids <= named:
                 pass  # ordinal confirms named; skip the index filter
             else:

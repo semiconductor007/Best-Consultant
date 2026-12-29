@@ -30,30 +30,46 @@ async function main() {
     const page=await ctx.newPage();
     const errors=[];page.on("pageerror",error=>errors.push(error.message));
     await page.goto(url);
-    await page.waitForFunction(()=>!document.querySelector("#model").textContent.includes("正在连接"));
+    await page.locator("#send:enabled").waitFor();
+    await page.screenshot({path:path.join(out,"welcome.png"),fullPage:true});
     async function send(text){
       const old=await page.locator(".msg.mine").count();
       await page.locator("#draft").fill(text);await page.getByRole("button",{name:"发送",exact:true}).click();
-      await page.waitForFunction(n=>document.querySelectorAll(".msg.mine").length===n+1,old,{timeout:90000});
+      await page.waitForFunction(n=>document.querySelectorAll(".msg.mine").length===n+1 && !document.querySelector("#send").disabled,old,{timeout:90000});
     }
-    await send("我想查昨天的扣款明细");
-    await send(model?"查交易 T1002":"请为 T1002 提交核查");
+    await send("我想查昨天的会员扣费明细");
+    await send(model?"查交易 T1002":"第二笔我不认识，想申请核查，先让我确认一下。");
     if(!model){
       await page.getByRole("button",{name:"确认提交 T1002",exact:true}).click();
       await page.waitForFunction(()=>document.querySelector("#tickets").textContent.includes("K0001"));
-      await send("帮我查一下工单进度");
+      const ticket=page.locator("#tickets button").filter({hasText:"T1002"});
+      assert.equal(await ticket.count(),1);
+      await ticket.click();
+      const detail=page.getByRole("dialog");
+      assert.match(await detail.innerText(),/T1002/);
+      assert.match(await detail.innerText(),/29[.]90/);
+      await page.screenshot({path:path.join(out,"ticket.png"),fullPage:true});
+      await page.locator("#dismiss").click();
+      await send("我想看看我已经撤销的预授权");
     }
     const current=await page.evaluate(async()=>await (await fetch("/api/state")).json());
     assert.equal(current.revision,model?2:4);
     assert.equal(current.tickets.length,model?0:1);
+    if(!model){
+      assert.equal(current.tickets[0].trade,"T1002");
+      assert.deepEqual(current.history.at(-1).receipt.transactions.map(t=>t.id),["T1003"]);
+      assert.equal(current.pending,null);
+    }
     if(model)assert.match(current.model,/lora:/);
     if (process.env.WEB_EXPECT_MODEL) assert.equal(current.model, process.env.WEB_EXPECT_MODEL);
-    await page.screenshot({path:path.join(out,"desktop.png"),fullPage:true,
-      style:".messages{height:auto;max-height:none;overflow:visible;}"});
+    await page.screenshot({path:path.join(out,"desktop.png"),fullPage:true});
     await page.reload();await page.waitForFunction(n=>document.querySelectorAll(".mine").length===n,current.revision);
     await page.setViewportSize({width:390,height:820});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.screenshot({path:path.join(out,"mobile.png"),fullPage:true});
+    await page.locator("#show-account").click();
+    await page.locator("#trades button").filter({hasText:"T1003"}).click();
+    assert.match(await page.getByRole("dialog").innerText(),/已撤销预授权/);
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({model:current.model,turns:current.revision,tickets:current.tickets.length,errors},null,2));
   } finally {

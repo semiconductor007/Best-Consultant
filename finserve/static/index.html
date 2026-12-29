@@ -1,31 +1,222 @@
 <!doctype html>
-<html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>金融服务 AI 客服台</title><link rel="stylesheet" href="/ui.css"><script defer src="/ui.js"></script></head>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f4f8">
+<title>智能客服中心 · 澜屿银行｜教学演示环境</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%230e2a5c'/%3E%3Cstop offset='1' stop-color='%231d5cd4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='11' fill='url(%23g)'/%3E%3Cpath fill='%23fff' d='M7 22.5Q16 9 27 13.5L33.5 19Q22 14.5 7 22.5Z'/%3E%3Cpath fill='%23e7c785' d='M7.5 26.8Q21 17.5 33.5 23Q23 34.5 7.5 26.8Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/ui.css">
+<script defer src="/ui.js"></script>
+</head>
 <body>
-<header><div class="brand"><span class="mark" aria-hidden="true">¥</span><h1>金融服务 AI 客服台</h1></div><div id="model" class="model">正在连接</div></header>
-<main>
-  <section class="chat">
-    <div class="sectionbar">
-      <h2>客服对话</h2>
-      <div class="actions">
-        <label class="toggle"><input type="checkbox" id="diag" checked> 策略与依据</label>
-        <button type="button" id="new">新会话</button>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <linearGradient id="brand-navy" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#0d234d"/>
+    <stop offset="55%" stop-color="#1547a8"/>
+    <stop offset="100%" stop-color="#276ef1"/>
+  </linearGradient>
+  <linearGradient id="brand-wave" x1="0" y1="0" x2="1" y2=".8">
+    <stop offset="0%" stop-color="#4ba7ff"/>
+    <stop offset="100%" stop-color="#1549b3"/>
+  </linearGradient>
+  <linearGradient id="brand-gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f0d599"/>
+    <stop offset="52%" stop-color="#cfa154"/>
+    <stop offset="100%" stop-color="#a9782d"/>
+  </linearGradient>
+  <linearGradient id="bot-bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#0e254f"/>
+    <stop offset="58%" stop-color="#1646a1"/>
+    <stop offset="100%" stop-color="#2366dc"/>
+  </linearGradient>
+  <linearGradient id="bot-shell" x1="0" y1="0" x2=".3" y2="1">
+    <stop offset="0%" stop-color="#ffffff"/>
+    <stop offset="70%" stop-color="#eef5ff"/>
+    <stop offset="100%" stop-color="#cfe0fb"/>
+  </linearGradient>
+  <linearGradient id="bot-visor" x1="0" y1="0" x2=".8" y2="1">
+    <stop offset="0%" stop-color="#081734"/>
+    <stop offset="65%" stop-color="#0e2b61"/>
+    <stop offset="100%" stop-color="#17499e"/>
+  </linearGradient>
+  <symbol id="logo" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#brand-navy)"/>
+    <rect x="2.75" y="2.75" width="42.5" height="42.5" rx="12.25" fill="none" stroke="url(#brand-gold)" stroke-opacity=".48" stroke-width="1.2"/>
+    <path fill="#ffffff" fill-opacity=".96" d="M8.5 24.5C15.5 14 25.5 11.5 34.5 17.2L39.5 21.4C29.5 17.2 19.5 19.2 8.5 24.5Z"/>
+    <path fill="url(#brand-wave)" d="M8.5 28.4C18.2 25.2 24.8 18.6 39.5 24.6C29.5 24.6 22.8 34.5 11.5 31.8Z"/>
+    <path fill="url(#brand-gold)" d="M13.5 34.4C22.4 35.6 30.2 29.8 38.6 29.2C32.4 36.2 23.6 39.2 13.5 34.4Z"/>
+  </symbol>
+  <symbol id="bot" viewBox="0 0 96 96">
+    <rect x="3" y="3" width="90" height="90" rx="28" fill="url(#bot-bg)"/>
+    <rect x="4" y="4" width="88" height="88" rx="27" fill="none" stroke="url(#brand-gold)" stroke-opacity=".45" stroke-width="1.5"/>
+    <circle cx="72" cy="22" r="24" fill="#63b3ff" fill-opacity=".14"/>
+    <path d="M22 46C22 21 74 21 74 46" fill="none" stroke="url(#brand-gold)" stroke-width="3.2" stroke-linecap="round"/>
+    <rect x="16" y="41" width="8" height="16" rx="4" fill="url(#brand-gold)"/>
+    <rect x="72" y="41" width="8" height="16" rx="4" fill="url(#brand-gold)"/>
+    <rect x="22" y="29" width="52" height="40" rx="19" fill="url(#bot-shell)"/>
+    <rect x="28" y="36" width="40" height="25" rx="12.5" fill="url(#bot-visor)"/>
+    <path d="M31 44C35 37 54 36 64 41C51 39.5 39 40.5 31 44Z" fill="#9cd9ff" fill-opacity=".24"/>
+    <path d="M37.5 48.5Q41 43.2 44.5 48.5M51.5 48.5Q55 43.2 58.5 48.5" fill="none" stroke="#8ff2ff" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M44 54.5Q48 57.8 52 54.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M74 54Q74 68 58 68" fill="none" stroke="#e4c27d" stroke-width="2.4" stroke-linecap="round"/>
+    <rect x="53" y="65.5" width="9" height="5" rx="2.5" fill="url(#brand-gold)"/>
+  </symbol>
+</defs>
+</svg>
+
+<header class="mast">
+  <div class="wrap nav">
+    <div class="brand">
+      <svg aria-hidden="true"><use href="#logo"/></svg>
+      <div class="brand-text">
+        <span>澜屿银行</span>
+        <small>LANYU BANK</small>
       </div>
     </div>
-    <div id="messages" class="messages" aria-live="polite"></div>
-    <div id="confirm"></div>
-    <div class="chips" id="chips" aria-label="快捷示例">
-      <button type="button" class="chip" data-text="我想查昨天的会员扣费明细">查昨天扣费</button>
-      <button type="button" class="chip" data-text="App 重装三次还是点开还款页就闪退，急死我了！">App 闪退排障</button>
-      <button type="button" class="chip" data-text="我想了解房贷提前还款违约金怎么算？">贷款咨询</button>
-      <button type="button" class="chip" data-text="请帮我查一下已有工单进度">查工单进度</button>
+    <span class="brandline" aria-hidden="true"></span>
+    <div class="page-title">
+      <h1>智能客服中心</h1>
+      <span class="page-sub">私人财富与零售银行服务台</span>
     </div>
-    <form id="form"><label for="draft">你的问题</label><div class="composer"><textarea id="draft" required maxlength="1200" rows="2" placeholder="例如：帮我查一下昨天的会员扣款，或咨询理财/贷款/应用故障问题"></textarea><button class="primary" id="send" type="submit">发送</button></div><small id="status" aria-live="polite"></small></form>
+    <div class="nav-right">
+      <span class="edu"><i data-i="school"></i><span>教学演示环境</span></span>
+      <button class="plain guide" type="button" id="help" aria-label="服务说明"><i data-i="help"></i><span>服务说明</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="chat panel is-empty" id="chat-panel" aria-label="客服对话">
+    <header class="intro">
+      <svg class="landscape" viewBox="0 0 640 120" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="ribbon-a" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#174ec1" stop-opacity="0"/>
+            <stop offset="55%" stop-color="#1d5ad4" stop-opacity=".08"/>
+            <stop offset="100%" stop-color="#0f3482" stop-opacity=".14"/>
+          </linearGradient>
+          <linearGradient id="ribbon-gold" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#c99b49" stop-opacity="0"/>
+            <stop offset="65%" stop-color="#c99b49" stop-opacity=".22"/>
+            <stop offset="100%" stop-color="#e4c27d" stop-opacity=".42"/>
+          </linearGradient>
+        </defs>
+        <circle cx="520" cy="24" r="96" fill="url(#ribbon-a)"/>
+        <path d="M120 120C220 72 340 112 455 56C528 20 588 30 640 14V120Z" fill="url(#ribbon-a)"/>
+        <path d="M165 118C272 86 355 104 468 58C542 28 594 34 640 22" fill="none" stroke="url(#ribbon-gold)" stroke-width="1.35"/>
+        <path d="M210 120C318 96 402 108 508 72C565 52 606 54 640 46" fill="none" stroke="#1b54c8" stroke-opacity=".11" stroke-width="1"/>
+      </svg>
+      <div class="mascot-wrap">
+        <svg class="mascot" aria-hidden="true"><use href="#bot"/></svg>
+      </div>
+      <div class="identity">
+        <div class="id-top">
+          <h2>小澜</h2>
+          <span id="online" class="waiting">连接中</span>
+          <button type="button" id="engine-pill" class="engine-pill" hidden aria-label="查看模型与运行信息"></button>
+        </div>
+        <span class="id-sub">澜屿智能金融客服助手 · 账单核查 · 工单跟进 · 专业金融咨询</span>
+      </div>
+      <div class="intro-actions">
+        <button class="new" type="button" id="new" disabled><i data-i="plus"></i><span>新会话</span></button>
+        <button class="openAccount" type="button" id="show-account" aria-label="打开我的账户" aria-expanded="false"><i data-i="wallet"></i><span>账户</span></button>
+      </div>
+    </header>
+
+    <div id="messages" role="log" aria-label="聊天记录" aria-live="polite" aria-relevant="additions"></div>
+    <div id="confirm" aria-live="polite"></div>
+
+    <div class="compose">
+      <div class="chips-shell" id="chips-shell">
+        <div id="chips" aria-label="快捷提问">
+          <button class="chip" type="button" data-text="我想查昨天的会员扣费明细"><i data-i="receipt"></i>查昨天扣费</button>
+          <button class="chip" type="button" data-text="请帮我查一下已有工单进度"><i data-i="file"></i>查工单进度</button>
+          <button class="chip" type="button" data-text="我想了解房贷提前还款违约金怎么算？"><i data-i="bank"></i>贷款咨询</button>
+          <button class="chip" type="button" data-text="App 重装三次还是点开还款页就闪退，急死我了！"><i data-i="phone"></i>App 闪退排障</button>
+        </div>
+      </div>
+      <form id="form">
+        <textarea id="draft" rows="2" maxlength="1200" required aria-label="你的问题" placeholder="输入您想咨询的账单、工单或金融服务问题，例如「帮我查昨天的会员扣费明细」…"></textarea>
+        <div class="form-bar">
+          <span class="char-count" id="char-count" aria-hidden="true">0 / 1200</span>
+          <button class="primary" type="submit" id="send" disabled><span>发送</span><i data-i="send"></i></button>
+        </div>
+      </form>
+      <div class="foot">
+        <span id="status" role="status"></span>
+        <span class="keyhint"><kbd>Enter</kbd> 发送 · <kbd>Shift</kbd> + <kbd>Enter</kbd> 换行</span>
+        <label class="diag-toggle" title="显示每轮对话的策略分类、生成模式与参考依据">
+          <input id="diag" type="checkbox">
+          <span class="switch"></span>
+          <span>策略与依据</span>
+        </label>
+      </div>
+    </div>
   </section>
-  <aside>
-    <div class="sectionbar"><h2>模拟账户</h2><span class="date">12 月 1 日</span></div>
-    <h3>交易记录</h3><div id="trades"></div>
-    <h3>核查工单</h3><div id="tickets"></div>
-    <h3>人工交接记录</h3><div id="handoffs"></div>
+
+  <div id="shade" hidden></div>
+
+  <aside id="account" class="panel" aria-label="我的账户">
+    <section class="summary">
+      <svg id="waves" viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="sum-accent" aria-hidden="true"></div>
+      <div class="sumhead">
+        <h2><i data-i="wallet"></i>账户概览</h2>
+        <span class="sim-date"><i data-i="calendar"></i>模拟日期 · 12 月 1 日</span>
+        <button class="closeAccount" type="button" id="hide-account" aria-label="关闭账户"><i data-i="close"></i></button>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span>交易记录</span>
+          <strong id="nt">—</strong>
+        </div>
+        <div class="stat">
+          <span>核查工单</span>
+          <strong id="nk">—</strong>
+        </div>
+        <div class="stat">
+          <span>人工交接</span>
+          <strong id="nh">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="records">
+      <section>
+        <h3><span class="sec-title">交易记录</span><span class="sec-unit">金额（人民币 / 元）</span></h3>
+        <div id="trades"></div>
+      </section>
+      <section>
+        <h3><span class="sec-title">核查工单</span><span class="sec-unit" id="tickets-sub"></span></h3>
+        <div id="tickets"></div>
+      </section>
+      <section>
+        <h3><span class="sec-title">人工交接</span><span class="sec-unit" id="handoffs-sub"></span></h3>
+        <div id="handoffs"></div>
+      </section>
+      <section class="guide-card" id="flow-guide" aria-label="安全办理流程">
+        <div class="guide-head"><i data-i="shield"></i><span>核查办理与安全护栏</span></div>
+        <ol class="flow-steps">
+          <li><em>1</em><strong>查核明细</strong><span>点选交易或提问</span></li>
+          <li><em>2</em><strong>二次确认</strong><span>核对编号再提交</span></li>
+          <li><em>3</em><strong>工单可溯</strong><span>受理进度实时查</span></li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="notice"><i data-i="shield"></i><span>仅供教学演示，账户与交易数据均为虚拟</span></div>
   </aside>
-</main></body></html>
+</main>
+
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="modal-title">
+    <h2 id="detail-title"></h2>
+    <button type="button" aria-label="关闭详情" class="plain modal-close" id="dismiss"><i data-i="close"></i></button>
+  </div>
+  <div id="info"></div>
+</dialog>
+</body>
+</html>

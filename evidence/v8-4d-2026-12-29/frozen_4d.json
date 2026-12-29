@@ -1,0 +1,63 @@
+{
+  "release": "V8-Final",
+  "frozen_at_cst": "2026-12-19 18:06 CST",
+  "model": {
+    "base": "Qwen/Qwen3-14B",
+    "base_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "quantization": "4-bit NF4 double-quant bf16",
+    "non_thinking_switch": true,
+    "history_turns": 12,
+    "gen_mode": "strategy",
+    "adapter_sha256": "434ed3df7acbc724ce659827feb6486a82bab7f799baba65d771760b0540d34f"
+  },
+  "classifier": {
+    "name": "RT-BERT(cust_only)",
+    "ckpt_sha256": "f4663c75ecc68e524867c944f1684dadd42009019790c86b4532cf2acfa27bd2",
+    "device": "cpu",
+    "base": "bert-base-chinese"
+  },
+  "fusion_config": {
+    "FINSERVE_V8_FUSE_MODE": "full12",
+    "FINSERVE_V8_BERT_HIST_MODE": "cust_only",
+    "FINSERVE_V8_T_LLM": 1.0,
+    "FINSERVE_V8_T_BERT": 0.5,
+    "FINSERVE_V8_FUSE_ALPHA": 0.8,
+    "FINSERVE_V7_P0": 0,
+    "FINSERVE_TX_MODE": "rules"
+  },
+  "code_sha256": {
+    "neural.py": "1f47d71369e3cca839b614d43f85ed14fc9fd905b6926ca158939f4d8f2c2ea2",
+    "bert_strategy.py": "af6f8a0e0b1960f986e092d2aa176b725a2130062309d00257cfa00628312a50",
+    "generation.py": "dc6320acfbcf9755fbf9a29830f144fd20ff24288906c358805aae729025755f",
+    "validation.py": "e62d75679429c19ae6eb2494082118cf2a876a496cafe3a06b58a3e1596bf650",
+    "web.py": "4151b2f419d669ab0b1cb383fb18febb502e88976b82d34df3fa8e0ac09ee0da",
+    "static/ui.js": "d550bf522f5420812156e230dded5b778698f21465e3cbf0959c35f0e2f0f06c"
+  },
+  "verified_results": {
+    "unit_tests": "65/65 OK",
+    "web_smoke_5scenarios": "5/5",
+    "step4d_panel48": {
+      "ACC": 46.81,
+      "hits": "279/596",
+      "BERTScore": 63.28,
+      "BLEURT": 46.18,
+      "dev": "24/24",
+      "sealed": "36/36",
+      "V5": "61/61",
+      "tx": "45/47 strict, 47/47 guard, 100% idempotent"
+    },
+    "step6_course371": {
+      "ACC_legacy": 50.11,
+      "hits_legacy": "2406/4801",
+      "ACC_strict_visible": 45.95,
+      "hits_strict": "2206/4801",
+      "Macro_F1": 49.22,
+      "BERTScore": 63.32,
+      "BLEURT": 46.56,
+      "ticket_writes": 0,
+      "handoff_writes": 3,
+      "median_latency_s": 3.801
+    }
+  },
+  "course371_source_sha256": "1e33c8a76f7a0ed633f63939e1e1b6e611078de2a760a5b4b2fd34444b1a282b"
+}

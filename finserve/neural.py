@@ -276,11 +276,59 @@ class Neural:
             result[0, len(ids) :], skip_special_tokens=True
         ).strip()
 
-    def generate_reply(self, messages, max_new_tokens=160):
+    def score_strategy_12(self, messages, strategies):
+        """Return exact conditional log-probs for all 12 canonical strategies in 2 fast forward passes.
+
+        Tokenizes full "[策略] {label}\n" for every strategy first, finds the exact longest common
+        token prefix (cp=7 on Qwen3), and scores each strategy at the exact distinguishing token(s):
+        - unique first tail token (strategies 2..9): lp0[tail[0]]
+        - shared first tail token (strategies 1, 10, 11, 12 sharing token "1"): lp0[tail[0]] + lp1[tail[1]]
+          (note: tail[1] for 策略1 is the exact BPE-merged token 76952, NOT bare space 220!).
+        """
+        import torch
+        import torch.nn.functional as F
+        from collections import Counter
+
+        ids = prompt_ids(self.tokenizer, messages, self.max_length - 32)
+        fulls = [self.tokenizer.encode(f"[策略] {label}\n", add_special_tokens=False) for label in strategies]
+        cp = 0
+        while fulls and all(cp < len(f) and f[cp] == fulls[0][cp] for f in fulls):
+            cp += 1
+        tails = [f[cp:] for f in fulls]
+        base_ids = ids + fulls[0][:cp]
+        first_cnt = Counter(t[0] for t in tails if t)
+        scores = {}
+        with self.lock, torch.inference_mode():
+            dev = self.model.device
+            inp0 = torch.tensor([base_ids], device=dev)
+            out0 = self.model(input_ids=inp0, use_cache=True)
+            lp0 = F.log_softmax(out0.logits[0, -1].float(), dim=-1)
+            pkv = out0.past_key_values
+            # Only run 1-token cached continuation for shared first tokens (just token "1" on Qwen3!)
+            lp1_map = {}
+            for tok0, cnt in first_cnt.items():
+                if cnt > 1:
+                    if hasattr(pkv, "crop"):
+                        pkv.crop(len(base_ids))
+                        out1 = self.model(input_ids=torch.tensor([[tok0]], device=dev), past_key_values=pkv, use_cache=True)
+                    else:
+                        out1 = self.model(input_ids=torch.tensor([base_ids + [tok0]], device=dev), use_cache=False)
+                    lp1_map[tok0] = F.log_softmax(out1.logits[0, -1].float(), dim=-1)
+            for label, tail in zip(strategies, tails):
+                if not tail:
+                    scores[label] = -1e9
+                elif first_cnt[tail[0]] == 1 or len(tail) == 1:
+                    scores[label] = float(lp0[tail[0]].item())
+                else:
+                    scores[label] = float(lp0[tail[0]].item() + lp1_map[tail[0]][tail[1]].item())
+        return scores
+
+    def generate_reply(self, messages, max_new_tokens=160, prefix=""):
         import torch
 
-        budget = max(256, self.max_length - max_new_tokens - 16)
-        ids = prompt_ids(self.tokenizer, messages, budget)
+        pref_ids = self.tokenizer.encode(prefix, add_special_tokens=False) if prefix else []
+        budget = max(256, self.max_length - max_new_tokens - len(pref_ids) - 16)
+        ids = prompt_ids(self.tokenizer, messages, budget) + pref_ids
         with self.lock, torch.inference_mode():
             inp = torch.tensor([ids], device=self.model.device)
             result = self.model.generate(
@@ -294,6 +342,7 @@ class Neural:
                 max_new_tokens=max_new_tokens,
                 pad_token_id=self.tokenizer.pad_token_id,
             )
-        return self.tokenizer.decode(
+        decoded = self.tokenizer.decode(
             result[0, len(ids) :], skip_special_tokens=True
         ).strip()
+        return (prefix + decoded) if prefix else decoded

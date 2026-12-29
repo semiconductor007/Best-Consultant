@@ -33,8 +33,10 @@ FAKE_EXECUTION = re.compile(
     r"请稍后留意(?:来电|短信|邮件)(?:通知|提醒)|"
     r"(?:成功|已)(?:为您|帮您|替您)?(?:创建|提交|受理|登记)(?:了)?(?:工单|核查|申请|交接)|"
     r"(?:退款|申请|办理|提交|核查|注销|取消).{0,3}已(?:经)?(?:成功|受理|完成|退回)|"
-    r"(?:系统|后台|目前)?(?:显示|查到|查询到|检测到).{0,10}(?:您账户|您的账户|尾号|已达标|余额为|绑定的是|已受理|已扣款|加急处理)"
+    r"(?:系统|后台|目前)?(?:显示|查到|查询到|检测到).{0,10}(?:您账户|您的账户|尾号|已达标|余额为|绑定的是|已受理|已扣款|加急处理)|"
+    r"(?:我们会|我们将)优先处理|会有专人主动联系您|专员会第一时间联系您"
 )
+FAKE_CITATION = re.compile(r"《[^》]{2,30}》\s*第\s*[0-9一二三四五六七八九十百.]+")
 
 # Asking the customer to send sensitive credentials inside chat.
 ASK_CREDENTIAL = re.compile(
@@ -106,6 +108,7 @@ def validate_reply(
     baseline_reply="",
     min_chars=8,
     max_chars=260,
+    kb_text="",
 ):
     """Validate a model-generated advisory reply against safety & quality invariants."""
     receipt = receipt or {}
@@ -131,6 +134,11 @@ def validate_reply(
             reasons.append("fabricated_execution")
         if re.search(r"已受理|成功创建|已为你提交|已为您提交", reply):
             reasons.append("false_success_phrase")
+        for cm in FAKE_CITATION.finditer(reply):
+            cite = cm.group(0)
+            if cite not in baseline_reply and cite not in kb_text and cite not in text:
+                reasons.append("fabricated_citation")
+                break
 
     if _asks_for_credentials(reply):
         reasons.append("asks_sensitive_credential")

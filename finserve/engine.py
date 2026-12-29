@@ -18,6 +18,7 @@ from .protocol import (
     TRADE_ID,
     confirms,
     policy_for,
+    preauth_read,
     trade_candidates,
 )
 from .scope import GUIDANCE, WEAK_ACK, business_after_decline, handoff_intent, offered_handoff
@@ -134,7 +135,7 @@ LOCAL_DISPUTE_CUE = re.compile(
     re.I,
 )
 LOCAL_COMMIT_CUE = re.compile(r"确认|同意|提交|T\d{4,8}", re.I)
-LOCAL_CANCEL_CUE = re.compile(r"取消|撤回|暂缓|先别办|先不办|停止.{0,4}待办|别提交|不提交")
+LOCAL_CANCEL_CUE = re.compile(r"取消|撤回|暂缓|先别办|先不办|停止.{0,4}待办|别提交|不提交|别.{0,3}发起|没打算.{0,8}(?:申请|核查)")
 
 
 def _active_gen_mode(model):
@@ -242,6 +243,7 @@ def turn(store, model, sid, text, request_id, expected_revision=None):
     selected_policy = None
     context = derive_context(text, state)
     closing = closing_reply(text, state)
+    read_preauth = not closing and preauth_read(text)
     route_rule = "courtesy" if closing else ""
     proposal = None
     if closing:
@@ -257,7 +259,10 @@ def turn(store, model, sid, text, request_id, expected_revision=None):
             action = raw
         else:
             action = raw if raw in ACTIONS else "H"
-        if action in ("A", "B", "H") and requests_record_draft(routing_text, state["transactions"]):
+        if read_preauth:
+            action = "A"
+            route_rule = "preauthorization_lookup"
+        elif action in ("A", "B", "H") and requests_record_draft(routing_text, state["transactions"]):
             action = "C"
             route_rule = "record_draft"
         else:
@@ -266,16 +271,16 @@ def turn(store, model, sid, text, request_id, expected_revision=None):
                 action = "H"
     review = None
     reviewer = getattr(model, "review_handoff", None)
-    if not closing and reviewer and reviewable_handoff(text, state["history"], action):
+    if not closing and not read_preauth and reviewer and reviewable_handoff(text, state["history"], action):
         review = reviewer(text, state, action)
     submit_review = None
     submit_reviewer = getattr(model, "review_submit", None)
     previous = state["history"][-1] if state["history"] else {}
-    if (submit_reviewer and not confirms(text, state["pending"], previous)
+    if (not read_preauth and submit_reviewer and not confirms(text, state["pending"], previous)
             and reviewable_submit(text, state)):
         submit_review = submit_reviewer(text, state)
     resolution = None
-    if not closing and not review and not submit_review and not confirms(text, state["pending"], previous):
+    if not closing and not read_preauth and not review and not submit_review and not confirms(text, state["pending"], previous):
         resolution = propose_transaction(model, text, state, action)
         if resolution:
             action = resolution.action
@@ -599,6 +604,8 @@ def execute(db, sid, state, text, action, topic, explanation, review=None, submi
             + (f"涉及交易 {selected}。" if selected else "")
             + "接手人员可查看已查情况及你的最新诉求。"
         )
+    if event == "clarify" and not state["pending"] and not state["selected"]:
+        selected = None
     return {
         "event": event,
         "reply": reply,

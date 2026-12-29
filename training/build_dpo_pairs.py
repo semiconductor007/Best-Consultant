@@ -48,7 +48,7 @@ def _wrong_strategy_same_or_weak(chosen_strat, rng):
     return rng.choice(others)
 
 
-def build_pairs_for_split(rows, target_n, rng, on_policy_failures=()):
+def build_pairs_for_split(rows, target_n, rng, on_policy_failures=(), same_strategy_header=False):
     pairs = []
     # 1. Include any real on-policy failures collected from SFT-v2 first (highest value!)
     for item in on_policy_failures:
@@ -86,6 +86,11 @@ def build_pairs_for_split(rows, target_n, rng, on_policy_failures=()):
             kind = "anti_cold_dismissal"
             rejected = rng.choice(COLD_DISMISSALS)
 
+        if same_strategy_header:
+            ch_line0 = chosen.splitlines()[0] if chosen.splitlines() else ""
+            rj_lines = rejected.splitlines()
+            if ch_line0.startswith("[策略]") and rj_lines and rj_lines[0].startswith("[策略]"):
+                rejected = "\n".join([ch_line0, *rj_lines[1:]])
         if rejected.strip() == chosen.strip():
             continue
         pairs.append(
@@ -108,6 +113,7 @@ def main():
     p.add_argument("--train-pairs", type=int, default=1200)
     p.add_argument("--valid-pairs", type=int, default=120)
     p.add_argument("--on-policy-train", type=Path)
+    p.add_argument("--same-strategy-header", action="store_true")
     p.add_argument("--seed", type=int, default=2413)
     a = p.parse_args()
 
@@ -116,8 +122,8 @@ def main():
     valid_src = read_lines(a.sft_data / "valid.jsonl")
     on_policy = read_lines(a.on_policy_train) if a.on_policy_train and a.on_policy_train.exists() else []
 
-    train_pairs = build_pairs_for_split(train_src, a.train_pairs, rng, on_policy_failures=on_policy)
-    valid_pairs = build_pairs_for_split(valid_src, a.valid_pairs, rng)
+    train_pairs = build_pairs_for_split(train_src, a.train_pairs, rng, on_policy_failures=on_policy, same_strategy_header=a.same_strategy_header)
+    valid_pairs = build_pairs_for_split(valid_src, a.valid_pairs, rng, same_strategy_header=a.same_strategy_header)
 
     if {r["group"] for r in train_pairs} & {r["group"] for r in valid_pairs}:
         raise RuntimeError("DPO train/valid group leakage detected!")

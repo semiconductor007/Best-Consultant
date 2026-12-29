@@ -5,6 +5,8 @@ arXiv:2508.04423v1) while keeping all database writes, transaction selection,
 and consent verification strictly isolated in engine.py.
 """
 
+import math
+import os
 import re
 import time
 
@@ -51,6 +53,86 @@ ADVISORY_SYSTEM_PROMPT = (
     "3. 优先依据提供的业务参考资料作答；涉及外部机构实时费率、具体审批时限或未查询到的个人账户状态，须如实说明权限边界并指引官方核实路径；\n"
     "4. 严禁虚构“已为您办理/已退款/已提交/已查到尾号XXXX”，严禁索要密码、短信验证码、身份证号或完整银行卡号。"
 )
+
+V7_P0_LEN_NOTE = (
+    "【长度与阶段要求】回复请控制在 1 到 2 句话、约 25 至 80 字，直奔重点，切勿啰嗦。"
+    "CSC五阶段参考：连接(策略1/2)→识别(策略3/4)→探索(策略5/6/7)→解决(策略8)→维持(策略9/10/11/12)。"
+    "若客户本轮只是简短确认（如“好的/明白了/行”）而未明确告别（如“再见/没有其他问题了”），"
+    "请优先使用 策略9 反馈请求 或 策略10 关系延续，不要提前或重复说“再见”。"
+)
+EXPLICIT_GOODBYE = re.compile(r"再见|拜拜|回头见|就先?到这里|先这样吧?|没有?(?:别的|其他|其它|什么)?(?:问题|疑问|事)了|不用了谢谢|辛苦了再见")
+# SFT-v2 RoleCS training strategy priors (from data-v2/manifest.json) for optional Menon Logit Adjustment.
+ROLECS_SFT_PRIORS = {
+    "策略1 礼貌问候": 0.025, "策略2 确认身份": 0.005, "策略3 重述或转述": 0.088,
+    "策略4 细化问题": 0.119, "策略5 情感管理": 0.163, "策略6 提供建议": 0.190,
+    "策略7 信息传达": 0.208, "策略8 解决实施": 0.034, "策略9 反馈请求": 0.037,
+    "策略10 关系延续": 0.037, "策略11 感谢与告别": 0.071, "策略12 其它": 0.026,
+}
+
+
+_V8_BERT_CACHE = {}
+
+
+def _v8_fuse_mode():
+    return os.environ.get("FINSERVE_V8_FUSE_MODE", "").strip().lower()
+
+
+def _get_v8_bert():
+    ckpt = os.environ.get("FINSERVE_V8_BERT_CKPT", "").strip()
+    if not ckpt:
+        return None
+    if ckpt not in _V8_BERT_CACHE:
+        from .bert_strategy import BertStrategyClassifier
+        _V8_BERT_CACHE[ckpt] = BertStrategyClassifier(ckpt, device="cpu")
+    return _V8_BERT_CACHE[ckpt]
+
+
+def _log_softmax_dict(scores, temp=1.0):
+    t = max(float(temp), 1e-4)
+    vals = {k: float(v) / t for k, v in scores.items()}
+    m = max(vals.values())
+    lse = m + math.log(sum(math.exp(v - m) for v in vals.values()))
+    return {k: v - lse for k, v in vals.items()}
+
+
+def fuse_strategy_v8(llm_scores, bert_scores, mode="full12", alpha=0.5, t_llm=1.0, t_bert=1.0):
+    """Temperature-calibrated full-12 logit fusion (or top-3 rerank backup)."""
+    lp_l = _log_softmax_dict(llm_scores, temp=t_llm)
+    lp_b = _log_softmax_dict(bert_scores, temp=t_bert)
+    a = min(max(float(alpha), 0.0), 1.0)
+    fused = {k: (1.0 - a) * lp_l[k] + a * lp_b[k] for k in CANONICAL_STRATEGIES}
+    if mode == "top3":
+        top3_keys = [k for k, _ in sorted(llm_scores.items(), key=lambda kv: -kv[1])[:3]]
+        chosen = max(top3_keys, key=lambda k: fused[k])
+    else:
+        chosen = max(fused, key=fused.get)
+    return chosen, fused
+
+def _p0_enabled():
+    return os.environ.get("FINSERVE_V7_P0", "0") == "1"
+
+def select_strategy_p0(raw_scores, text, history):
+    """Apply optional Menon Logit Adjustment and anti-策略11 cascade penalty."""
+    tau = float(os.environ.get("FINSERVE_LOGIT_ADJ_TAU", "0.0"))
+    rep_pen = float(os.environ.get("FINSERVE_S11_REPEAT_PENALTY", "4.0"))
+    early_pen = float(os.environ.get("FINSERVE_S11_EARLY_PENALTY", "1.5"))
+    adjusted = dict(raw_scores)
+    penalties = {}
+    if tau != 0.0:
+        for k in adjusted:
+            pi = max(ROLECS_SFT_PRIORS.get(k, 0.01), 1e-4)
+            adjusted[k] = adjusted[k] - tau * math.log(pi)
+    s11 = "策略11 感谢与告别"
+    if s11 in adjusted and not EXPLICIT_GOODBYE.search(text):
+        prior_s11 = any(h.get("strategy") == s11 for h in history)
+        if prior_s11 and rep_pen > 0:
+            adjusted[s11] -= rep_pen
+            penalties["s11_repeat"] = rep_pen
+        elif not prior_s11 and early_pen > 0:
+            adjusted[s11] -= early_pen
+            penalties["s11_early"] = early_pen
+    chosen = max(adjusted, key=adjusted.get)
+    return chosen, adjusted, penalties
 
 STRATEGY_LINE = re.compile(
     r"^\s*(?:(?:\[策略\]|策略\s*[：:])\s*(.+?)|(策略\s*\d{1,2}\s*[\u4e00-\u9fff]{2,8}))\s*$"
@@ -168,6 +250,11 @@ def build_advisory_messages(
         if state_bits:
             system_parts.append("[当前对话状态]\n" + "；".join(state_bits))
 
+    if _p0_enabled():
+        system_parts.append(V7_P0_LEN_NOTE)
+        traj = [h.get("strategy", "") for h in history[-4:] if h.get("strategy")]
+        if traj:
+            system_parts.append("[近期策略轨迹]\n" + " -> ".join(traj))
     system_parts.append("[可参考业务资料]\n" + format_evidence(kb_hits))
 
     if retry_feedback:
@@ -199,6 +286,8 @@ def _feedback_for(reasons):
         hints.append("请精简到 1 到 3 句自然中文，不超过 150 字")
     if "missing_security_boundary" in reasons:
         hints.append("请明确提醒客户切勿在聊天中发送密码、验证码或证件信息")
+    if "fabricated_citation" in reasons:
+        hints.append("请勿编造未在参考资料中出现的具体协议名称或条款编号")
     return "；".join(hints) or "请保持简洁、自然、有依据，严格遵循两行输出格式。"
 
 
@@ -225,6 +314,9 @@ def generate_advisory_reply(
     last_reasons = ()
     predicted_strategy = None
     retry_feedback = ""
+    kb_text = format_evidence(kb_hits)
+    planner_audit = None
+    forced_prefix = ""
 
     for attempt in range(2):
         attempts = attempt + 1
@@ -236,8 +328,57 @@ def generate_advisory_reply(
             history_turns=history_turns,
             retry_feedback=retry_feedback,
         )
+        v8_mode = _v8_fuse_mode()
+        if attempt == 0 and v8_mode in {"cache_only", "full12", "top3"} and mode == "strategy" and hasattr(model, "score_strategy_12"):
+            try:
+                llm_sc = model.score_strategy_12(messages, CANONICAL_STRATEGIES)
+                bert_clf = _get_v8_bert()
+                bert_sc = bert_clf.score_12(text, history) if bert_clf is not None else None
+                llm_top = max(llm_sc, key=llm_sc.get)
+                bert_top = max(bert_sc, key=bert_sc.get) if bert_sc else None
+                planner_audit = {
+                    "v8_mode": v8_mode,
+                    "llm_top": llm_top,
+                    "bert_top": bert_top,
+                    "llm_scores": {k: round(float(v), 4) for k, v in llm_sc.items()},
+                    **({"bert_scores": {k: round(float(v), 4) for k, v in bert_sc.items()}} if bert_sc else {}),
+                }
+                if v8_mode in {"full12", "top3"} and bert_sc is not None:
+                    alpha = float(os.environ.get("FINSERVE_V8_FUSE_ALPHA", "0.5"))
+                    t_llm = float(os.environ.get("FINSERVE_V8_T_LLM", "1.0"))
+                    t_bert = float(os.environ.get("FINSERVE_V8_T_BERT", "1.0"))
+                    chosen_st, fused_sc = fuse_strategy_v8(llm_sc, bert_sc, mode=v8_mode, alpha=alpha, t_llm=t_llm, t_bert=t_bert)
+                    forced_prefix = f"[策略] {chosen_st}\n[回复] "
+                    predicted_strategy = chosen_st
+                    planner_audit["chosen"] = chosen_st
+                    planner_audit["alpha"] = alpha
+                    planner_audit["t_llm"] = t_llm
+                    planner_audit["t_bert"] = t_bert
+                    planner_audit["top3"] = [[k, round(float(v), 4)] for k, v in sorted(fused_sc.items(), key=lambda kv: -kv[1])[:3]]
+            except Exception as exc:
+                planner_audit = {"v8_error": f"{type(exc).__name__}: {exc}"}
+                forced_prefix = ""
+        elif attempt == 0 and _p0_enabled() and mode == "strategy" and hasattr(model, "score_strategy_12"):
+            try:
+                raw_scores = model.score_strategy_12(messages, CANONICAL_STRATEGIES)
+                chosen_st, adj_scores, penalties = select_strategy_p0(raw_scores, text, history)
+                forced_prefix = f"[策略] {chosen_st}\n[回复] "
+                predicted_strategy = chosen_st
+                top3 = sorted(adj_scores.items(), key=lambda kv: -kv[1])[:3]
+                planner_audit = {
+                    "chosen": chosen_st,
+                    "penalties": penalties,
+                    "top3": [[k, round(v, 3)] for k, v in top3],
+                    "raw_top": max(raw_scores, key=raw_scores.get),
+                }
+            except Exception as exc:
+                planner_audit = {"error": f"{type(exc).__name__}: {exc}"}
+                forced_prefix = ""
         try:
-            raw_output = model.generate_reply(messages, max_new_tokens=max_new_tokens)
+            if forced_prefix:
+                raw_output = model.generate_reply(messages, max_new_tokens=max_new_tokens, prefix=forced_prefix)
+            else:
+                raw_output = model.generate_reply(messages, max_new_tokens=max_new_tokens)
         except Exception as exc:
             last_reasons = (f"model_error:{type(exc).__name__}",)
             break
@@ -250,6 +391,7 @@ def generate_advisory_reply(
             event=event,
             receipt=receipt,
             baseline_reply=baseline_reply,
+            kb_text=kb_text,
         )
         if checked.ok:
             canonical = predicted_strategy or canonical_strategy_for_event(event, receipt, baseline_plan)
@@ -267,6 +409,7 @@ def generate_advisory_reply(
                     "fallback": False,
                     "fallback_reasons": [],
                     "gen_latency_s": round(time.perf_counter() - started, 3),
+                    **({"planner": planner_audit} if planner_audit else {}),
                 },
             )
         last_reasons = checked.reasons
@@ -287,5 +430,6 @@ def generate_advisory_reply(
             "fallback": True,
             "fallback_reasons": list(last_reasons),
             "gen_latency_s": round(time.perf_counter() - started, 3),
+            **({"planner": planner_audit} if planner_audit else {}),
         },
     )

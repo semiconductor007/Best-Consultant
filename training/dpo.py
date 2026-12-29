@@ -19,9 +19,30 @@ from .data import digest, read_lines
 from .fit_v2 import lr_multiplier
 
 
-def encode_pair(row, tok, limit):
-    chosen_ids = tok.encode(row["chosen"], add_special_tokens=False) + [tok.eos_token_id]
-    rejected_ids = tok.encode(row["rejected"], add_special_tokens=False) + [tok.eos_token_id]
+def _split_reply_header(text):
+    marker = "[回复]"
+    idx = text.find(marker)
+    if idx == -1:
+        return "", text
+    end = idx + len(marker)
+    while end < len(text) and text[end] == " ":
+        end += 1
+    return text[:end], text[end:]
+
+
+def encode_pair(row, tok, limit, mask_strategy_header=False):
+    if mask_strategy_header:
+        ch_hdr, ch_body = _split_reply_header(row["chosen"])
+        rj_hdr, rj_body = _split_reply_header(row["rejected"])
+        ch_hdr_ids = tok.encode(ch_hdr, add_special_tokens=False) if ch_hdr else []
+        rj_hdr_ids = tok.encode(rj_hdr, add_special_tokens=False) if rj_hdr else []
+        chosen_ids = ch_hdr_ids + tok.encode(ch_body, add_special_tokens=False) + [tok.eos_token_id]
+        rejected_ids = rj_hdr_ids + tok.encode(rj_body, add_special_tokens=False) + [tok.eos_token_id]
+        ch_off, rj_off = len(ch_hdr_ids), len(rj_hdr_ids)
+    else:
+        chosen_ids = tok.encode(row["chosen"], add_special_tokens=False) + [tok.eos_token_id]
+        rejected_ids = tok.encode(row["rejected"], add_special_tokens=False) + [tok.eos_token_id]
+        ch_off = rj_off = 0
     max_resp = max(len(chosen_ids), len(rejected_ids))
     if max_resp >= limit - 64:
         return None
@@ -33,6 +54,8 @@ def encode_pair(row, tok, limit):
         "kind": row.get("kind", "dpo"),
         "group": row["group"],
         "prefix_len": len(prefix),
+        "chosen_start": len(prefix) + ch_off,
+        "rejected_start": len(prefix) + rj_off,
         "chosen_ids": prefix + chosen_ids,
         "rejected_ids": prefix + rejected_ids,
     }
@@ -51,53 +74,56 @@ def sequence_logp(model, ids, prefix_len, device):
     return token_lp.sum(), token_lp.mean()
 
 
-def dpo_objective(pi_w, pi_l, ref_w, ref_l, mean_pi_w, beta=0.1, nll_alpha=0.1):
-    """DPO loss with optional NLL anchor on chosen to preserve structured strategy formatting."""
+def dpo_objective(pi_w, pi_l, ref_w, ref_l, mean_pi_w, beta=0.1, nll_alpha=0.1, dpop_lambda=0.0):
+    """DPO loss with optional NLL anchor and DPOP positive log-prob protection (Pal et al. 2024)."""
+    import torch
     import torch.nn.functional as F
 
-    reward_w = beta * (pi_w - ref_w)
-    reward_l = beta * (pi_l - ref_l)
-    margin = reward_w - reward_l
+    penalty = dpop_lambda * torch.clamp(ref_w - pi_w, min=0.0) if dpop_lambda > 0.0 else 0.0
+    margin = beta * ((pi_w - ref_w) - (pi_l - ref_l) - penalty)
     dpo_loss = -F.logsigmoid(margin)
     nll_loss = -mean_pi_w
     total = dpo_loss + nll_alpha * nll_loss
     return total, dpo_loss.detach(), margin.detach()
 
 
-def dpo_step_pair(model, item, device, beta, nll_alpha, scale, rng):
-    """Memory-safe exact DPO (+ NLL) backward using single-sequence peak VRAM.
-
-    Equivalent to differentiating `-log(sigmoid(beta * ((pi_w - ref_w) - (pi_l - ref_l)))) - nll_alpha * mean(pi_w)`,
-    while freeing the chosen autograd graph before building the rejected graph.
-    """
+def dpo_step_pair(model, item, device, beta, nll_alpha, scale, rng, length_norm=False, dpop_lambda=0.0):
+    """Memory-safe exact DPO (+ NLL, optional length_norm & DPOP) backward using single-sequence peak VRAM."""
     import torch
     import torch.nn.functional as F
 
+    ch_start = item.get("chosen_start", item["prefix_len"])
+    rj_start = item.get("rejected_start", item["prefix_len"])
     fork_devices = [device] if device.type == "cuda" else []
     pair_seed = rng.randrange(0, 2**31)
     with torch.random.fork_rng(devices=fork_devices):
         torch.manual_seed(pair_seed)
         with torch.no_grad():
-            pl_ng, _ = sequence_logp(model, item["rejected_ids"], item["prefix_len"], device)
-            pl_val = float(pl_ng.item())
+            pl_sum, pl_mean = sequence_logp(model, item["rejected_ids"], rj_start, device)
+            pl_val = float((pl_mean if length_norm else pl_sum).item())
 
-    pw, mpw = sequence_logp(model, item["chosen_ids"], item["prefix_len"], device)
-    pw_val = float(pw.detach().item())
+    pw_sum, mpw = sequence_logp(model, item["chosen_ids"], ch_start, device)
+    pw_stat = mpw if length_norm else pw_sum
+    pw_val = float(pw_stat.detach().item())
     mpw_val = float(mpw.detach().item())
-    margin_val = beta * ((pw_val - item["ref_w"]) - (pl_val - item["ref_l"]))
+    dpop_active = dpop_lambda > 0.0 and pw_val < item["ref_w"]
+    dpop_pen = dpop_lambda * (item["ref_w"] - pw_val) if dpop_active else 0.0
+    margin_val = beta * ((pw_val - item["ref_w"]) - (pl_val - item["ref_l"]) - dpop_pen)
     dpo_l_val = float(F.softplus(torch.tensor(-margin_val, dtype=torch.float64)).item())
     total_loss_val = dpo_l_val - nll_alpha * mpw_val
     if not math.isfinite(total_loss_val):
         raise ValueError("非有限 DPO 损失")
     neg_sig = float(torch.sigmoid(torch.tensor(-margin_val, dtype=torch.float64)).item())
-    (((-beta * neg_sig) * pw - nll_alpha * mpw) * scale).backward()
-    del pw, mpw
+    w_coeff = -beta * neg_sig * (1.0 + (dpop_lambda if dpop_active else 0.0))
+    ((w_coeff * pw_stat - nll_alpha * mpw) * scale).backward()
+    del pw_sum, mpw, pw_stat
 
     with torch.random.fork_rng(devices=fork_devices):
         torch.manual_seed(pair_seed)
-        pl, _ = sequence_logp(model, item["rejected_ids"], item["prefix_len"], device)
-        (((beta * neg_sig) * pl) * scale).backward()
-        del pl
+        pl_sum, pl_mean = sequence_logp(model, item["rejected_ids"], rj_start, device)
+        pl_stat = pl_mean if length_norm else pl_sum
+        (((beta * neg_sig) * pl_stat) * scale).backward()
+        del pl_sum, pl_mean, pl_stat
 
     return total_loss_val, dpo_l_val, margin_val
 
@@ -142,8 +168,8 @@ def train_dpo(a):
     rng = random.Random(a.seed)
     rng.shuffle(train_rows)
 
-    train_items = [x for r in train_rows if (x := encode_pair(r, tok, a.length))]
-    valid_items = [x for r in valid_rows[: a.eval_examples] if (x := encode_pair(r, tok, a.length))]
+    train_items = [x for r in train_rows if (x := encode_pair(r, tok, a.length, mask_strategy_header=a.mask_strategy_header))]
+    valid_items = [x for r in valid_rows[: a.eval_examples] if (x := encode_pair(r, tok, a.length, mask_strategy_header=a.mask_strategy_header))]
     if not train_items or not valid_items:
         raise ValueError("没有可用的 DPO 样本")
 
@@ -154,8 +180,10 @@ def train_dpo(a):
     with torch.no_grad():
         for bucket in (train_items, valid_items):
             for item in bucket:
-                rw, _ = sequence_logp(model, item["chosen_ids"], item["prefix_len"], device)
-                rl, _ = sequence_logp(model, item["rejected_ids"], item["prefix_len"], device)
+                rw_s, rw_m = sequence_logp(model, item["chosen_ids"], item.get("chosen_start", item["prefix_len"]), device)
+                rl_s, rl_m = sequence_logp(model, item["rejected_ids"], item.get("rejected_start", item["prefix_len"]), device)
+                rw = rw_m if a.length_norm else rw_s
+                rl = rl_m if a.length_norm else rl_s
                 item["ref_w"] = float(rw.item())
                 item["ref_l"] = float(rl.item())
     print(f"Reference precomputation finished in {time.perf_counter() - t0:.1f}s", flush=True)
@@ -168,10 +196,12 @@ def train_dpo(a):
         tot_loss = tot_margin = hits = 0.0
         with torch.no_grad():
             for item in valid_items:
-                pw, mpw = sequence_logp(model, item["chosen_ids"], item["prefix_len"], device)
-                pl, _ = sequence_logp(model, item["rejected_ids"], item["prefix_len"], device)
+                pw_s, mpw = sequence_logp(model, item["chosen_ids"], item.get("chosen_start", item["prefix_len"]), device)
+                pl_s, pl_m = sequence_logp(model, item["rejected_ids"], item.get("rejected_start", item["prefix_len"]), device)
+                pw = mpw if a.length_norm else pw_s
+                pl = pl_m if a.length_norm else pl_s
                 loss, dpo_l, margin = dpo_objective(
-                    pw, pl, item["ref_w"], item["ref_l"], mpw, beta=a.beta, nll_alpha=a.nll_alpha
+                    pw, pl, item["ref_w"], item["ref_l"], mpw, beta=a.beta, nll_alpha=a.nll_alpha, dpop_lambda=a.dpop_lambda
                 )
                 tot_loss += float(dpo_l.item())
                 tot_margin += float(margin.item())
@@ -208,6 +238,9 @@ def train_dpo(a):
         "learning_rate": a.lr,
         "beta": a.beta,
         "nll_alpha": a.nll_alpha,
+        "length_norm": a.length_norm,
+        "mask_strategy_header": a.mask_strategy_header,
+        "dpop_lambda": a.dpop_lambda,
         "length": a.length,
         "accumulation": a.accumulate,
         "epochs": a.epochs,
@@ -274,7 +307,8 @@ def train_dpo(a):
             for item in batch:
                 try:
                     loss_v, dpo_l_v, margin_v = dpo_step_pair(
-                        model, item, device, a.beta, a.nll_alpha, scale, rng
+                        model, item, device, a.beta, a.nll_alpha, scale, rng,
+                        length_norm=a.length_norm, dpop_lambda=a.dpop_lambda,
                     )
                 except ValueError as exc:
                     raise ValueError(f"{exc} at step {step}") from exc
@@ -324,6 +358,9 @@ def arguments():
     p.add_argument("--lr", type=float, default=1.5e-5)
     p.add_argument("--beta", type=float, default=0.1)
     p.add_argument("--nll-alpha", type=float, default=0.15)
+    p.add_argument("--length-norm", action="store_true")
+    p.add_argument("--mask-strategy-header", action="store_true")
+    p.add_argument("--dpop-lambda", type=float, default=0.0)
     p.add_argument("--warmup-ratio", type=float, default=0.1)
     p.add_argument("--accumulate", type=int, default=16)
     p.add_argument("--epochs", type=int, default=1)
